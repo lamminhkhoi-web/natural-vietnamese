@@ -1,0 +1,32 @@
+{
+  "genres": [
+    {
+      "id": "academic", "name": "Chính luận / Học thuật / Tài liệu",
+      "aliases": ["học thuật", "chính luận", "tài liệu", "báo cáo"],
+      "tone": "Chính xác, mạch lạc, khách quan.",
+      "keep": "Thuật ngữ nhất quán, quan hệ nhân quả rõ.",
+      "avoid": "Tính từ sáo rỗng, từ Hán-Việt nặng và tối nghĩa."
+    },
+    {
+      "id": "lecture", "name": "Bài giảng / Hướng dẫn / Giải thích",
+      "aliases": ["bài giảng", "hướng dẫn", "giải thích"],
+      "tone": "Sáng rõ, dễ tiếp thu, thân thiện mà chuẩn mực.",
+      "keep": "Đủ hư từ nối nhịp (“thứ”, “từ… đến…”, “đã/sẽ”, “là”, “giữa”), ví dụ cụ thể.",
+      "avoid": "Câu cụt như ghi chú, tiếng lóng gượng (“dân lý thuyết”)."
+    },
+    {
+      "id": "fiction", "name": "Tiểu thuyết / Kể chuyện / Tóm tắt văn học",
+      "aliases": ["tiểu thuyết", "kể chuyện", "truyện", "văn học", "tóm tắt văn học"],
+      "tone": "Mềm mại, có nhịp điệu, gợi cảm xúc.",
+      "keep": "Từ giàu hình ảnh, chuyển ý uyển chuyển.",
+      "avoid": "Giọng khô như văn bản kỹ thuật."
+    },
+    {
+      "id": "work", "name": "Giao tiếp công việc (email, tin nhắn, CSKH)",
+      "aliases": ["giao tiếp công việc", "công việc", "email", "tin nhắn", "cskh", "chăm sóc khách hàng"],
+      "tone": "Lịch sự, rõ việc, ấm mà không suồng sã.",
+      "keep": "Việc chính nói ngay mấy câu đầu, xưng hô theo vai (“em – anh/chị”, “mình – bạn”, “bên em” khi nói thay cửa hàng), “ạ”, “nhé” đúng chỗ, ai làm gì và hạn nào thật rõ.",
+      "avoid": "Câu chào dịch sát (“Tôi hy vọng email này tìm thấy bạn khoẻ mạnh”), câu mẫu tổng đài (“rất tiếc vì sự bất tiện này”), xin lỗi vòng vo."
+    }
+  ]
+}

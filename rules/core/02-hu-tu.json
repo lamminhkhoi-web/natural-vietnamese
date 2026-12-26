@@ -1,0 +1,136 @@
+{
+  "rules": [
+    {
+      "id": "HT-1", "pillar": "hu-tu", "title": "“Có/thôi” ngụ ý ít, “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "Đứng trước hoặc sau con số, “có” và “thôi” cho thấy người nói thấy ít hay rẻ; “những” và “cơ / cơ đấy” (miền Nam: “tới” và “lận”) cho thấy họ thấy nhiều hay đắt. Giữ nhất quán một vùng trong cùng câu, không trộn lẫn.",
+      "examples": [
+        { "good": "Vé xem phim có 50 nghìn thôi.", "note": "Miền Bắc: người nói thấy rẻ." },
+        { "good": "Vé xem phim những 200 nghìn cơ.", "note": "Miền Bắc: người nói thấy đắt." },
+        { "good": "Vé xem phim có 50 ngàn thôi.", "note": "Miền Nam: người nói thấy rẻ." },
+        { "good": "Vé xem phim tới 200 ngàn lận.", "note": "Miền Nam: người nói thấy mắc." }
+      ],
+      "exceptions": [
+        "Giữ thống nhất từ vùng miền: Bắc (nghìn, những, cơ, đắt) hoặc Nam (ngàn, tới, lận, mắc), không trộn kiểu “200 nghìn lận”."
+      ],
+      "keywords": ["có", "thôi", "những", "cơ", "tới", "lận", "nghìn", "ngàn", "đắt", "mắc", "số lượng", "vùng miền"],
+      "preset": { "full": "Chọn hư từ theo thái độ với con số: “có/thôi” ngụ ý ít; “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều. Giữ nhất quán Bắc/Nam trong cùng đoạn.", "short": "Để ý sắc thái: “có/thôi” ít, “những/cơ” (Nam: “tới/lận”) nhiều, “bị” không mong muốn, “được” đáng mừng." },
+      "sources": ["tu-cau-sai", "noi-oan", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "HT-2", "pillar": "hu-tu", "title": "“Mà” có thể ngầm chê", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "“X mà Y” thường ngầm bảo rằng X vốn không được Y. Khi khen hay quảng cáo, chữ “mà” dễ biến lời khen thành lời chê.",
+      "examples": [
+        { "bad": "Hàng Việt mà bền.", "good": "Hàng Việt bền.", "note": "Câu đầu ngầm bảo hàng Việt vốn không bền." }
+      ],
+      "exceptions": ["Khi thật sự muốn nói điều trái với kỳ vọng: “Trời mưa mà nó vẫn đi.”"],
+      "detect": [
+        { "pattern": "\\b(?:thuốc|hàng|đồ|sản phẩm)\\s+\\w+\\s+mà\\s+(?:lại\\s+)?(?:hiệu quả|tốt|bền|ngon|đẹp|xịn)\\b", "severity": "hint", "message": "“Mà” ở đây ngầm chê, xem có đúng ý không." }
+      ],
+      "keywords": ["mà", "phản quảng cáo", "hàm ý", "ngược kỳ vọng"],
+      "preset": { "full": "Cẩn thận với “mà” khi khen: “hàng Việt mà bền” ngầm bảo hàng Việt vốn không bền.", "short": "Đừng dùng “mà” khi khen (“hàng Việt mà bền” là ngầm chê)." },
+      "sources": ["tu-cau-sai", "noi-oan"], "status": "approved"
+    },
+    {
+      "id": "HT-3", "pillar": "hu-tu", "title": "“Bị” và “được” cho biết người viết đứng về phía nào", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "“Bị” coi sự việc là không mong muốn, “được” coi là đáng mừng. Chọn theo phía mà câu văn đứng về.",
+      "examples": [
+        { "good": "Đội nhà bị gỡ hoà ở phút cuối.", "note": "Tiếc cho đội nhà." },
+        { "good": "Đội khách gỡ hoà được ở phút cuối.", "note": "Mừng cho đội khách." }
+      ],
+      "keywords": ["bị", "được", "thái độ"],
+      "preset": { "full": "“Bị” coi sự việc là không mong muốn, “được” coi là đáng mừng. Chọn theo phía mà câu văn đứng về." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "HT-4", "pillar": "hu-tu", "title": "“Chỉ còn” nhấn ít, “đã… đến” nhấn nhiều", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "Cùng một sự thật, “chỉ còn” hướng người đọc vào phần ít còn lại, “đã… đến” hướng vào phần nhiều đã đạt.",
+      "examples": [
+        { "good": "Chỉ còn hai chương chưa đọc.", "note": "Nhấn phần còn ít." },
+        { "good": "Đã đọc đến mười tám chương.", "note": "Nhấn phần đã nhiều." }
+      ],
+      "keywords": ["chỉ còn", "đã đến", "nhấn mạnh"],
+      "preset": { "full": "“Chỉ còn” nhấn phần ít còn lại, “đã… đến” nhấn phần nhiều đã đạt." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "HT-5", "pillar": "hu-tu", "title": "Đừng tuỳ tiện cắt “lại, thì, là, mà”", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "“Lại” có thể báo việc đã từng xảy ra hoặc trái lẽ thường. “Thì, là, mà” giữ nhịp và quan hệ giữa các vế. Chỉ bỏ khi đọc lên thấy nghĩa và nhịp vẫn nguyên.",
+      "examples": [
+        { "good": "Mùa lũ lại về.", "note": "Ngầm báo năm trước cũng có lũ." },
+        { "good": "Càng khuyên nó lại càng lì.", "note": "Trái với lẽ thường." }
+      ],
+      "keywords": ["lại", "thì", "là", "mà", "tiền giả định", "lặp từ"],
+      "preset": { "full": "Không cắt “lại, thì, là, mà” chỉ vì sợ lặp, vì bỏ đi có thể mất nhịp hoặc sai nghĩa.", "short": "Không cắt “thì, là, mà, lại” chỉ vì sợ lặp từ." },
+      "sources": ["noi-oan", "tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "HT-6", "pillar": "hu-tu", "title": "Hỏi “để làm gì” đáp “để”, hỏi “vì sao” đáp “vì”", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "Câu trả lời phải khớp từ hỏi: mục đích thì dùng “để”, nguyên nhân thì dùng “vì”.",
+      "examples": [
+        { "bad": "Ghi nhật ký để làm gì? Vì nhớ lâu hơn.", "good": "Ghi nhật ký để làm gì? Để nhớ lâu hơn." }
+      ],
+      "keywords": ["để làm gì", "vì sao", "tại sao", "để", "vì"],
+      "preset": { "full": "Hỏi mục đích thì đáp bằng “để”, hỏi nguyên nhân thì đáp bằng “vì”." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "HT-7", "pillar": "hu-tu", "title": "Đừng ý nào cũng chuyển bằng “Tuy nhiên,”", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "“However” không phải lúc nào cũng là “Tuy nhiên,”. Văn kể, văn nói thử “Có điều,”, “Nhưng…”, “Chỉ có cái là…” cho mềm.",
+      "examples": [
+        { "bad": "Quán này ngon. Tuy nhiên, chờ hơi lâu. Tuy nhiên, tôi vẫn ghé mỗi tuần.", "good": "Quán này ngon. Có điều, chờ hơi lâu. Nhưng tôi vẫn ghé mỗi tuần." }
+      ],
+      "exceptions": ["Chính luận, học thuật và báo cáo giữ “Tuy nhiên,” hoặc “Nhưng…”, không dùng “Có điều,”, chỉ tránh lặp dày."],
+      "detect": [
+        { "pattern": "\\bTuy nhiên,[^\\n]{1,300}?\\bTuy nhiên,", "severity": "hint", "message": "“Tuy nhiên,” lặp gần nhau, thử “Có điều,”, “Nhưng…”." }
+      ],
+      "keywords": ["tuy nhiên", "có điều", "nhưng", "however", "chuyển ý"],
+      "preset": { "full": "Đừng ý nào cũng chuyển bằng “Tuy nhiên,”. “Có điều,” chỉ dùng trong văn kể, văn nói, không đưa vào chính luận, học thuật." },
+      "sources": ["ashfall-1"], "status": "approved"
+    },
+    {
+      "id": "HT-8", "pillar": "hu-tu", "title": "Tiểu từ cuối câu làm lời nói có hồn", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "Lời thoại, độc thoại nội tâm và lời giảng cần “nào, nhé, đây, quá, mà, chứ” để nghe ra thái độ. Chọn theo người nói và người nghe, đừng câu nào cũng gắn. Văn học thuật, chính luận thì hầu như không dùng.",
+      "examples": [
+        { "bad": "“Đứng yên, con trai!”", "good": "“Đứng yên nào, con!”" },
+        { "bad": "Căn phòng này. Tôi ghét nó.", "good": "Như căn phòng này đây. Giờ tôi ghét nó quá." }
+      ],
+      "keywords": ["nào", "nhé", "đây", "quá", "nữa", "chứ", "tiểu từ", "tình thái", "lời thoại"],
+      "preset": { "full": "Lời thoại, độc thoại nội tâm và lời giảng nên có tiểu từ cuối câu (“nào, nhé, đây, quá”) hợp người nói, nhưng đừng câu nào cũng gắn. Văn học thuật thì tránh." },
+      "sources": ["girl-moon", "big-picture"], "status": "approved"
+    },
+    {
+      "id": "HT-9", "pillar": "hu-tu", "title": "“Chúng ta” gộp người nghe, “chúng tôi” thì không", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "“We” có hai nghĩa. “Chúng ta” tính cả người nghe, “chúng tôi” (hay “bên em”, “tụi mình”) chỉ nói về phía người nói. Trước khi viết, hỏi: người nghe có cùng làm việc này không?",
+      "examples": [
+        { "bad": "Cảm ơn bạn đã góp ý, chúng ta sẽ phản hồi kết quả vào ngày mai.", "good": "Cảm ơn bạn đã góp ý, chúng tôi sẽ phản hồi kết quả vào ngày mai.", "note": "Khách không cùng đi phản hồi." },
+        { "bad": "Chúng tôi cùng xem lại bài hôm trước nhé các bạn.", "good": "Chúng ta cùng xem lại bài hôm trước nhé các bạn.", "note": "Người nghe cùng xem." }
+      ],
+      "keywords": ["we", "us", "our", "chúng ta", "chúng tôi", "bên em", "tụi mình", "đại từ"],
+      "preset": { "full": "“Chúng ta” gộp cả người nghe, “chúng tôi” thì không: trả lời khách thì viết “chúng tôi sẽ phản hồi”, không viết “chúng ta sẽ phản hồi”." },
+      "sources": ["bien-tap"], "status": "approved"
+    },
+    {
+      "id": "HT-10", "pillar": "hu-tu", "title": "Chọn “he/she” theo quan hệ, vùng miền và thái độ người kể", "kind": "nuance",
+      "genres": ["fiction"], "medium": "any",
+      "statement": "Ngôi thứ ba phải chọn theo vai vế (“dì ấy”, “thím ấy”), tuổi tác, bối cảnh và thái độ người kể. “Ả ta”, “con mụ”, “gã”, “hắn” chỉ dùng khi người kể tỏ rõ thái độ. “Ảnh, chỉ, ổng, bả” dành cho lời thoại hoặc người kể giọng Nam.",
+      "examples": [
+        { "bad": "Chiều nay cả nhà sang thăm dì Sáu. Cô ấy mới ốm dậy.", "good": "Chiều nay cả nhà sang thăm dì Sáu. Dì ấy mới ốm dậy.", "note": "Gọi đúng vai vế trong nhà." },
+        { "good": "Ả ta bước vào phòng khách với nụ cười hiểm độc.", "note": "Người kể ra mặt ghét nhân vật." },
+        { "good": "“Ổng đi từ sáng, bả đâu có hay.”", "note": "Lời thoại miền Nam." }
+      ],
+      "exceptions": ["Truyện giữ điểm nhìn khách quan thì gọi cả nhân vật phản diện bằng “cô ta”, “ông ta” hoặc bằng tên, để người đọc tự phán xét.", "“Nàng” hợp truyện cổ trang, truyện hiện đại dùng “cô”, “cô ấy”."],
+      "keywords": ["she", "he", "her", "him", "cô ấy", "cô ta", "ả ta", "hắn", "gã", "nàng", "dì ấy", "vai vế", "phản diện", "chính diện", "miền nam", "bả", "chỉ", "ảnh", "ổng"],
+      "preset": { "full": "Chọn “he/she” theo vai vế (“dì ấy”), bối cảnh và thái độ người kể: “ả ta”, “gã”, “hắn” chỉ khi người kể tỏ thái độ, “ảnh, chỉ, ổng, bả” cho lời thoại hoặc người kể giọng Nam." },
+      "sources": ["bien-tap"], "status": "approved"
+    }
+  ]
+}

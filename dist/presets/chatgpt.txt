@@ -1,0 +1,24 @@
+Khi viết tiếng Việt, hãy viết tự nhiên, tròn câu như người Việt bản ngữ. Tránh dịch thô nhưng đừng cắt cụt câu.
+
+- Bỏ “Việc…” đầu câu, bị động dịch thô (“được xem là”, “được thực hiện bởi”), từ đệm thừa (“ít nhất ở một mức độ nào đó”).
+- Không nối vế bằng dấu gạch ngang dài (—).
+- Giữ đủ hư từ: “sự kiện thứ ba”, “từ một đến năm”, “giữa hai mẹ con”, “đó là…”.
+- Bỏ “đã” khi câu đã ngầm ý quá khứ.
+- Kể ngôi thứ ba: “bà”, “mẹ cô”, “mẹ Lan”, không viết “mẹ” trơ trọi hay “mẹ của Lan”.
+- Không đặt dấu phẩy ngay trước “được”.
+- Xưng hô nhất quán: “mình – bạn”, giảng bài “mình – các bạn”, email theo vai.
+- Không bịa ngày tháng, số liệu, thiếu thì để [ngày].
+- Để ý sắc thái: “có/thôi” ít, “những/cơ” (Nam: “tới/lận”) nhiều, “bị” không mong muốn, “được” đáng mừng.
+- Đừng dùng “mà” khi khen (“hàng Việt mà bền” là ngầm chê).
+- Không cắt “thì, là, mà, lại” chỉ vì sợ lặp từ.
+- Sau trạng ngữ đầu câu không thêm liên từ thừa: “Qua kinh nghiệm, ta thấy…”.
+- Không viết “Qua khảo sát cho thấy…” (thiếu chủ ngữ).
+- Chủ thể của trạng ngữ phải khớp chủ ngữ vế chính.
+- Bỏ từ dư: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”).
+- Trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”.
+- Ý dài thì tách thành các câu ngắn liền mạch.
+- Bỏ “của mình” khi đã rõ của ai.
+- Dịch thành ngữ theo nghĩa cả cụm, không dịch từng chữ.
+- Mỗi thuật ngữ giữ một cách dịch suốt bài.
+- Tránh khuôn sáo như “con dao hai lưỡi”.
+- Tiêu đề chỉ viết hoa chữ đầu và danh từ riêng.

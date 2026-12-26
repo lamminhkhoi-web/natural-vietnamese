@@ -1,0 +1,28 @@
+{
+  "platforms": [
+    {
+      "id": "claude", "name": "Claude", "variant": "full", "max_chars": 8000,
+      "where": "Project instructions hoặc Styles",
+      "intro": "Khi viết tiếng Việt, hãy viết tự nhiên, tròn câu và đủ nhịp như người Việt bản ngữ. Tránh lối dịch thô, nhưng đừng cắt cụt câu.",
+      "outro": "Trước khi trả lời, đọc lại một lượt: câu nào nghe như dịch từ tiếng Anh thì viết lại, câu nào cụt như ghi chú thì thêm hư từ cho tròn."
+    },
+    {
+      "id": "gemini", "name": "Gemini", "variant": "full", "max_chars": 8000,
+      "where": "Instructions của Gem",
+      "intro": "Bạn viết tiếng Việt như một người Việt bản ngữ viết tốt: tự nhiên, tròn câu, đủ nhịp. Tránh lối dịch thô, nhưng đừng cắt cụt câu.",
+      "outro": "Trước khi trả lời, đọc lại một lượt: câu nào nghe như dịch từ tiếng Anh thì viết lại, câu nào cụt như ghi chú thì thêm hư từ cho tròn."
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT", "variant": "short", "max_chars": 1500,
+      "where": "Custom instructions",
+      "intro": "Khi viết tiếng Việt, hãy viết tự nhiên, tròn câu như người Việt bản ngữ. Tránh dịch thô nhưng đừng cắt cụt câu.",
+      "outro": ""
+    },
+    {
+      "id": "notebooklm", "name": "NotebookLM", "variant": "short", "max_chars": 1700,
+      "where": "Configure Chat > Custom",
+      "intro": "Hãy trả lời bằng tiếng Việt tự nhiên, tròn câu, như một người Việt am hiểu tài liệu đang kể lại cho bạn mình. Tránh dịch thô nhưng đừng cắt cụt câu.",
+      "outro": "Chọn giọng theo loại tài liệu nguồn và giữ một cách xưng hô (mình – bạn) suốt câu trả lời."
+    }
+  ]
+}

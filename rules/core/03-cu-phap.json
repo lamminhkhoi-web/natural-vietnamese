@@ -1,0 +1,217 @@
+{
+  "rules": [
+    {
+      "id": "CS-1", "pillar": "cu-phap", "title": "Không thêm liên từ sau trạng ngữ đầu câu", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Sau trạng ngữ mở đầu bằng “qua, trong, với, theo”, vào thẳng câu chính, không thêm “cho nên”.",
+      "examples": [
+        { "bad": "Qua nhiều lần thử cho nên nhóm đã tìm ra công thức.", "good": "Qua nhiều lần thử, nhóm đã tìm ra công thức." }
+      ],
+      "detect": [
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Qua|Trong|Với|Theo)\\b[^,.!?\\n]{3,60},?\\s+cho nên\\b", "severity": "warning", "message": "Bỏ “cho nên” sau trạng ngữ." }
+      ],
+      "keywords": ["cho nên", "trạng ngữ", "liên từ thừa"],
+      "preset": { "full": "Sau trạng ngữ đầu câu không thêm liên từ: “Qua kinh nghiệm, ta thấy…”, không viết “Qua kinh nghiệm cho nên ta thấy…”.", "short": "Sau trạng ngữ đầu câu không thêm liên từ thừa: “Qua kinh nghiệm, ta thấy…”." },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "CS-2", "pillar": "cu-phap", "title": "Trạng ngữ không làm chủ ngữ", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "“Trong/Qua/Với…” mở đầu là trạng ngữ, không thể làm chủ ngữ cho “đòi hỏi”, “cho thấy”. Bỏ giới từ hoặc thêm chủ ngữ.",
+      "examples": [
+        { "bad": "Qua khảo sát cho thấy sinh viên ngủ rất ít.", "good": "Khảo sát cho thấy sinh viên ngủ rất ít." },
+        { "bad": "Trong hoàn cảnh ấy đòi hỏi mọi người phải bình tĩnh.", "good": "Hoàn cảnh ấy đòi hỏi mọi người phải bình tĩnh." }
+      ],
+      "detect": [
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Qua|Trong|Với|Theo)\\b[^,.!?\\n]{3,60}\\s(?:đòi hỏi|cho thấy)\\b", "severity": "warning", "message": "Câu thiếu chủ ngữ: bỏ giới từ đầu câu hoặc thêm chủ ngữ." }
+      ],
+      "keywords": ["qua cho thấy", "trong đòi hỏi", "thiếu chủ ngữ"],
+      "preset": { "full": "Trạng ngữ không làm chủ ngữ: “Khảo sát cho thấy…”, không viết “Qua khảo sát cho thấy…”.", "short": "Không viết “Qua khảo sát cho thấy…” (thiếu chủ ngữ)." },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "CS-3", "pillar": "cu-phap", "title": "Không nối cụm “Là…” mở đầu bằng “nên/nhưng/và”", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Cụm “Là…” mở đầu nối với câu chính bằng dấu phẩy. Muốn dùng “nên” thì đưa chủ ngữ lên trước.",
+      "examples": [
+        { "bad": "Là chị cả nên Hoa phải lo cho các em.", "good": "Là chị cả, Hoa phải lo cho các em." },
+        { "good": "Hoa là chị cả nên phải lo cho các em." }
+      ],
+      "detect": [
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Là)\\s[^,.!?\\n]{3,60},?\\s(?:nên|nhưng)\\s", "severity": "warning", "message": "Thay “nên/nhưng” bằng dấu phẩy, hoặc đưa chủ ngữ lên trước “là”." }
+      ],
+      "keywords": ["là nên", "động ngữ trạng ngữ"],
+      "preset": { "full": "Cụm “Là…” mở đầu đi với dấu phẩy: “Là chị cả, Hoa phải lo cho các em” hoặc “Hoa là chị cả nên phải lo…”." },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "CS-4", "pillar": "cu-phap", "title": "Không đặt “Muốn…” trước động từ gây khiến", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Sau “Muốn…” là câu có chủ ngữ của chính người muốn, không dùng “buộc”.",
+      "examples": [
+        { "bad": "Muốn đậu buộc em phải ôn đều.", "good": "Muốn đậu, em phải ôn đều." }
+      ],
+      "detect": [
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Muốn)\\s[^,.!?\\n]{2,60},?\\sbuộc\\s", "severity": "warning", "message": "Bỏ “buộc”: “Muốn…, ta phải…”." }
+      ],
+      "keywords": ["muốn buộc", "gây khiến"],
+      "preset": { "full": "“Muốn thành công, ta phải…”, không viết “Muốn thành công buộc ta phải…”." },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "CS-5", "pillar": "cu-phap", "title": "Chủ thể ngầm của trạng ngữ phải khớp chủ ngữ", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Người làm hành động trong trạng ngữ phải là chủ ngữ của vế chính. Không khớp thì đưa chủ ngữ lên đầu.",
+      "examples": [
+        { "bad": "Vừa bước vào nhà, điện thoại tôi reo.", "good": "Tôi vừa bước vào nhà thì điện thoại reo." }
+      ],
+      "keywords": ["chủ ngữ", "dangling modifier", "trạng ngữ"],
+      "preset": { "full": "Chủ thể của trạng ngữ phải khớp chủ ngữ vế chính: “Tôi vừa bước vào nhà thì điện thoại reo”, không viết “Vừa bước vào nhà, điện thoại tôi reo”.", "short": "Chủ thể của trạng ngữ phải khớp chủ ngữ vế chính." },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "CS-6", "pillar": "cu-phap", "title": "Bỏ sở hữu thừa khi tả tư thế", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Tả tư thế của chính chủ ngữ thì không cần nói bộ phận cơ thể là của ai.",
+      "examples": [
+        { "bad": "Tay cô ôm bó hoa, cô bước lên sân khấu.", "good": "Tay ôm bó hoa, cô bước lên sân khấu." }
+      ],
+      "detect": [
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Tay|Chân|Mắt|Miệng|Đầu|Vai|Lưng)\\s+(nó|anh|cô|ông|bà|chị|em|hắn|tôi)\\s[^,.!?\\n]+,\\s*\\1\\b", "severity": "hint", "message": "Bỏ đại từ sau bộ phận cơ thể." }
+      ],
+      "keywords": ["tay nó", "tư thế", "sở hữu", "his hand"],
+      "preset": { "full": "Tả tư thế thì bỏ sở hữu thừa: “Tay ôm bó hoa, cô bước lên sân khấu.”" },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "CS-7", "pillar": "cu-phap", "title": "Giới từ đúng chỗ: bỏ “về” thừa, giữ “trong trường hợp”", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Bổ ngữ trực tiếp đưa lên đầu câu không cần “về”. Ngược lại, “trường hợp” làm trạng ngữ thì cần “trong”.",
+      "examples": [
+        { "bad": "Về vấn đề này, chúng tôi đã giải quyết xong.", "good": "Vấn đề này chúng tôi đã giải quyết xong." },
+        { "bad": "Trường hợp không có tôi ở nhà, cứ gửi cho hàng xóm.", "good": "Trong trường hợp không có tôi ở nhà, cứ gửi cho hàng xóm." }
+      ],
+      "detect": [
+        { "pattern": "\\bVề (?:vấn đề|việc|chuyện) (?:này|đó|ấy),?\\s+(?:\\w+\\s+){1,3}(?:đã )?giải quyết\\b", "severity": "hint", "message": "“Giải quyết” cần bổ ngữ trực tiếp, bỏ “về”." },
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Trường hợp) (?:không|có|nếu)\\b", "severity": "hint", "message": "Thêm “Trong” trước “trường hợp” khi làm trạng ngữ." }
+      ],
+      "keywords": ["về vấn đề này", "trong trường hợp", "giới từ"],
+      "preset": { "full": "Không thêm “về” trước bổ ngữ trực tiếp (“Vấn đề này ta đã giải quyết xong”), nhưng giữ “trong” ở “trong trường hợp…”." },
+      "sources": ["so-tay-sua-loi"], "status": "approved"
+    },
+    {
+      "id": "VD-1", "pillar": "cu-phap", "title": "Bỏ giới từ và từ đồng nghĩa đã nằm trong từ Hán-Việt", "kind": "cut",
+      "genres": ["all"], "medium": "written",
+      "statement": "Nhiều từ Hán-Việt đã chứa sẵn nghĩa của giới từ hay danh từ đi kèm: “đề cập”, “du nhập”, “phát hiện”, “chuyên gia”. Đừng nói hai lần.",
+      "examples": [
+        { "bad": "Bài viết đề cập đến giá nhà.", "good": "Bài viết đề cập giá nhà." },
+        { "bad": "Trào lưu này du nhập vào Việt Nam từ lâu.", "good": "Trào lưu này du nhập Việt Nam từ lâu." },
+        { "bad": "Họ phát hiện ra một lỗi nhỏ.", "good": "Họ phát hiện một lỗi nhỏ." },
+        { "bad": "Các nhà chuyên gia đều đồng ý.", "good": "Các chuyên gia đều đồng ý." },
+        { "bad": "Một nhà khoa học gia lên tiếng.", "good": "Một nhà khoa học lên tiếng." },
+        { "bad": "Chuyện xảy ra cách đây vài hôm trở về trước.", "good": "Chuyện xảy ra cách đây vài hôm." },
+        { "bad": "Sở dĩ anh đến muộn vì kẹt xe.", "good": "Sở dĩ anh đến muộn là vì kẹt xe." }
+      ],
+      "exceptions": ["“Đề cập đến”, “phát hiện ra” rất phổ biến trong lời nói, không cần sửa khi viết lời thoại hay văn nói."],
+      "detect": [
+        { "pattern": "\\bđề cập (?:đến|tới)\\b", "severity": "hint", "message": "“Đề cập” đã đủ nghĩa, có thể bỏ “đến/tới”." },
+        { "pattern": "\\bdu nhập vào\\b", "severity": "hint", "message": "“Nhập” đã là “vào”, có thể bỏ “vào”." },
+        { "pattern": "\\bphát hiện ra\\b", "severity": "hint", "message": "Có thể bỏ “ra”." },
+        { "pattern": "\\bnhà chuyên gia\\b", "severity": "warning", "message": "“Gia” đã là “nhà”: “chuyên gia”." },
+        { "pattern": "\\bnhà khoa học gia\\b", "severity": "warning", "message": "“Nhà khoa học” hoặc “khoa học gia”." },
+        { "pattern": "\\bcách đây [^,.!?\\n]{2,30} trở về trước\\b", "severity": "warning", "message": "“Cách đây” đã đủ, bỏ “trở về trước”." },
+        { "pattern": "\\bsở dĩ\\b(?![^.!?\\n]*\\blà (?:vì|do|bởi|nhờ)\\b)[^.!?\\n]*\\b(?:vì|do)\\b", "severity": "warning", "message": "Dùng trọn “sở dĩ… là vì…” hoặc bỏ “sở dĩ”." }
+      ],
+      "keywords": ["đề cập", "đề cập đến", "du nhập", "phát hiện ra", "chuyên gia", "khoa học gia", "cách đây", "sở dĩ", "viết dư"],
+      "preset": { "full": "Trong văn viết, bỏ từ dư quanh từ Hán-Việt: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”), “các chuyên gia” (bỏ “nhà”). Viết trọn “sở dĩ… là vì…”.", "short": "Bỏ từ dư: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”)." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "VD-2", "pillar": "cu-phap", "title": "Bỏ đại từ phản thân kiểu tiếng Anh", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Tiếng Việt không cần “ở mình”, “của mình” khi chủ ngữ đã rõ, và không cần “đó là việc” để nối phần giải thích.",
+      "examples": [
+        { "bad": "Cậu bé không tự tin ở mình.", "good": "Cậu bé không tự tin." },
+        { "bad": "Nhớ giữ mồm giữ miệng của mình.", "good": "Nhớ giữ mồm giữ miệng." },
+        { "bad": "Quy định này chặn một lỗ hổng, đó là việc một người tự ký duyệt cho mình.", "good": "Quy định này không cho phép một người tự ký duyệt cho mình." }
+      ],
+      "detect": [
+        { "pattern": "\\btự tin (?:ở|vào|về) (?:chính )?mình\\b", "severity": "hint", "message": "“Tự” đã là “mình”, có thể bỏ." },
+        { "pattern": "\\bgiữ mồm giữ miệng của\\b", "severity": "warning", "message": "Bỏ “của mình”." },
+        { "pattern": ",\\s*đó là việc\\b", "severity": "warning", "message": "Bỏ “đó là việc”, viết lại vế sau." }
+      ],
+      "keywords": ["của mình", "ở mình", "tự tin", "đó là việc", "himself", "his", "her"],
+      "preset": { "full": "Bỏ đại từ phản thân kiểu tiếng Anh (“không tự tin ở mình” thành “không tự tin”) và cụm nối “, đó là việc…”." },
+      "sources": ["tu-cau-sai", "party-politics"], "status": "approved"
+    },
+    {
+      "id": "CU-1", "pillar": "cu-phap", "title": "Dùng đúng cặp hô ứng, không chập cấu trúc", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Giữ trọn cặp: “không chỉ… mà còn…” (hai vế cùng hướng, ngược hướng thì dùng “nhưng”), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.",
+      "examples": [
+        { "bad": "Bạn nên nghỉ sớm đi.", "good": "Bạn nên nghỉ sớm." },
+        { "bad": "Đó không phải là mất mát mà còn là bài học.", "good": "Đó không chỉ là mất mát mà còn là bài học." },
+        { "bad": "Chạy bộ không chỉ tốt cho tim mà nếu tập sai cách, nó còn hại gối.", "good": "Chạy bộ tốt cho tim, nhưng tập sai cách thì hại gối.", "note": "Một lợi một hại là ngược hướng." },
+        { "bad": "Phải minh bạch thì càng được tin.", "good": "Phải minh bạch mới được tin." },
+        { "bad": "Hai chị Mai lẫn chị Đào đều vắng.", "good": "Cả chị Mai lẫn chị Đào đều vắng." },
+        { "bad": "Ngay cả giáo viên không được báo trước.", "good": "Ngay cả giáo viên cũng không được báo trước." }
+      ],
+      "detect": [
+        { "pattern": "\\b(?:anh|chị|em|bạn|cô|chú|bác|con|cậu)\\s+nên\\s+[^.,!?\\n]{2,40}\\sđi\\s*[.!]", "severity": "hint", "message": "Chọn “nên…” hoặc “… đi!”, không dùng cả hai." },
+        { "pattern": "\\bkhông phải(?! chỉ)\\b[^.!?\\n]*\\bmà còn\\b", "severity": "warning", "message": "Cặp đúng là “không chỉ… mà còn…” hoặc “không phải… mà là…”." },
+        { "pattern": "\\bkhông chỉ\\b[^.!?\\n]*\\bmà,? (?:nếu|ở (?:một )?(?:mức độ|góc độ|khía cạnh))\\b", "severity": "hint", "message": "Hai vế có ngược hướng không? Một lợi một hại thì dùng “nhưng”." },
+        { "pattern": "\\bphải\\b[^.,!?\\n]{1,40}\\bthì càng\\b", "severity": "warning", "message": "Dùng “phải… mới…” hoặc “càng… càng…”." },
+        { "pattern": "\\bhai\\b[^.!?\\n]{2,50}\\blẫn\\b[^.!?\\n]{1,40}\\bđều\\b", "severity": "warning", "message": "Dùng “cả A lẫn B đều” hoặc “hai… A và B đều”." },
+        { "pattern": "\\bngay cả\\b(?! khi\\b| nếu\\b| trong\\b| với\\b)(?![^.!?\\n]*\\b(?:cũng|còn|vẫn|đều)\\b)", "severity": "hint", "message": "“Ngay cả…” thường đi với “cũng”." }
+      ],
+      "keywords": ["không chỉ mà còn", "không phải mà còn", "càng càng", "phải mới", "cả lẫn đều", "ngay cả cũng", "hô ứng", "chập cấu trúc"],
+      "preset": { "full": "Dùng trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai vế ngược hướng thì dùng “nhưng”. Không chập cấu trúc (“nên… đi”).", "short": "Trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "TC-1", "pillar": "cu-phap", "title": "Tách câu dài, giữ bổ ngữ gần động từ", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Câu quá dài thì tìm mạch nhân quả hoặc thời gian rồi tách thành hai đến bốn câu. Đừng để bổ ngữ đứng xa động từ chính.",
+      "examples": [
+        { "bad": "Cô tặng người bạn đã giúp mình suốt những ngày nằm viện một cuốn sách.", "good": "Cô tặng một cuốn sách cho người bạn đã giúp mình suốt những ngày nằm viện." }
+      ],
+      "detect": [
+        { "max_sentence_words": 50, "severity": "hint", "message": "Câu dài, thử tách theo mạch nhân quả hoặc thời gian." }
+      ],
+      "keywords": ["tách câu", "câu dài", "bổ ngữ"],
+      "preset": { "full": "Ý dài nhiều vế thì tách theo mạch nhân quả hoặc thời gian. Giữ bổ ngữ gần động từ: “tặng một cuốn sách cho người bạn đã giúp mình”.", "short": "Ý dài thì tách thành các câu ngắn liền mạch." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "VD-3", "pillar": "cu-phap", "title": "Bớt “của mình”", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Tiếng Anh bắt buộc có “my, his, her”, tiếng Việt thì không. Đã rõ của ai thì bỏ “của mình”.",
+      "examples": [
+        { "bad": "Cô ấy giấu nỗi buồn của mình để chăm lo cho công việc của mình.", "good": "Cô ấy giấu nỗi buồn để chăm lo cho công việc." },
+        { "bad": "Cô gấp cuốn sổ của mình lại rồi nhìn ra khu vườn của mình.", "good": "Cô gấp cuốn sổ lại rồi nhìn ra vườn." },
+        { "bad": "Ông trả lời bằng giọng dịu dàng nhất của mình.", "good": "Ông trả lời bằng giọng dịu dàng nhất." }
+      ],
+      "exceptions": ["Giữ khi cần phân biệt của mình với của người khác: “Nó ăn phần của mình rồi ăn luôn phần của em.”"],
+      "detect": [
+        { "pattern": "\\bcủa mình\\b[^\\n]{0,120}?\\bcủa mình\\b", "severity": "hint", "message": "“Của mình” lặp gần nhau, bỏ bớt chỗ đã rõ của ai." },
+        { "pattern": "\\bgiọng [^,.!?\\n]{2,30} nhất của mình\\b", "severity": "hint", "message": "Có thể bỏ “của mình”." }
+      ],
+      "keywords": ["của mình", "my", "his", "her", "their", "sở hữu"],
+      "preset": { "full": "Bỏ “của mình” khi đã rõ của ai: “Cô gấp cuốn sổ lại”, không viết “Cô gấp cuốn sổ của mình lại”.", "short": "Bỏ “của mình” khi đã rõ của ai." },
+      "sources": ["there-there", "ashfall-1", "girl-moon"], "status": "approved"
+    },
+    {
+      "id": "CS-8", "pillar": "cu-phap", "title": "Đặt xuôi: từ chính trước, từ bổ nghĩa sau", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "Ghép hai từ vốn đứng độc lập được, kể cả từ Hán-Việt, thì từ chính đi trước, từ bổ nghĩa theo sau. Trật tự ngược chỉ có bên trong một từ ghép Hán-Việt cố định như “nhân tâm”, “hải cảng”.",
+      "examples": [
+        { "bad": "Báo cáo đề xuất mới giải pháp cho phòng kinh doanh.", "good": "Báo cáo đề xuất giải pháp mới cho phòng kinh doanh." },
+        { "bad": "Nước này theo cộng hoà chế độ.", "good": "Nước này theo chế độ cộng hoà." }
+      ],
+      "exceptions": ["Đảo ngữ có chủ ý trong thơ văn.", "Từ ghép cố định đã quen tai."],
+      "keywords": ["đặt xuôi", "trật tự từ", "hán việt", "word order", "tính từ"],
+      "preset": { "full": "Từ chính trước, từ bổ nghĩa sau, kể cả với từ Hán-Việt: “chế độ cộng hoà”, không viết “cộng hoà chế độ”." },
+      "sources": ["van-pham"], "status": "approved"
+    }
+  ]
+}

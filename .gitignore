@@ -1,0 +1,32 @@
+# Copyrighted source books & reference PDFs — NEVER commit to GitHub!
+*.pdf
+*.epub
+*.mobi
+
+# Raw extracted text from copyrighted books
+extracted_raw/
+*.raw.txt
+
+# Local Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Generated working files
+dist-preview/
+evals/outputs/
+evals/prompts/
+
+# Internal working notes: contain book quotes or the local PDF list
+CLAUDE.md
+draft-vietnamese-guide-*.md
+vietnamese-guide-v*.md
+/presets-v*.md
+bilingual-findings-*.md
+inventory_report.*
+scripts/inventory_pdfs.py
+rules/incoming/merged/

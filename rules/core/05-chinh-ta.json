@@ -1,0 +1,36 @@
+{
+  "rules": [
+    {
+      "id": "CT-1", "pillar": "chinh-ta", "title": "Không viết hoa mỗi chữ kiểu tiếng Anh", "kind": "syntax",
+      "genres": ["all"], "medium": "written",
+      "statement": "Câu và tiêu đề tiếng Việt chỉ viết hoa chữ đầu và danh từ riêng, không viết hoa từng chữ như tiêu đề tiếng Anh.",
+      "examples": [
+        { "bad": "Năm Cách Để Ngủ Ngon Hơn", "good": "Năm cách để ngủ ngon hơn" }
+      ],
+      "exceptions": ["Tên tác phẩm, tên thương hiệu thì giữ như chủ nhân viết."],
+      "detect": [
+        { "pattern": "(?-i:\\b[^\\W\\d_a-zà-ỹđ]\\w* (?:Của|Và|Cho|Là|Để|Những|Các|Trong|Với|Được|Sẽ|Khi|Từ) [^\\W\\d_a-zà-ỹđ])", "severity": "hint", "message": "Có vẻ viết hoa từng chữ kiểu tiếng Anh. Nếu không phải tên riêng thì viết thường." }
+      ],
+      "keywords": ["viết hoa", "title case", "tiêu đề", "capitalization"],
+      "preset": { "full": "Câu và tiêu đề chỉ viết hoa chữ đầu và danh từ riêng: “Năm cách để ngủ ngon hơn”.", "short": "Tiêu đề chỉ viết hoa chữ đầu và danh từ riêng." },
+      "sources": ["big-picture"], "status": "approved"
+    },
+    {
+      "id": "CT-2", "pillar": "chinh-ta", "title": "Không ghép cụm bằng gạch nối kiểu tiếng Anh", "kind": "syntax",
+      "genres": ["all"], "medium": "any",
+      "statement": "“Pre-X”, “post-X” và những chuỗi nối bằng gạch ngang ngắn nên diễn ra thành “trước…”, “sau…”, “kiểu…”.",
+      "examples": [
+        { "bad": "Đó là thế giới trước-trận-động-đất.", "good": "Đó là thế giới trước trận động đất." },
+        { "bad": "Anh nhìn tôi bằng ánh mắt tôi-biết-ngay-mà.", "good": "Anh nhìn tôi như muốn nói: “Biết ngay mà.”" }
+      ],
+      "exceptions": ["Tên riêng và phiên âm: “Lê-nin”, “Hà Nội - Huế”.", "Từ đã quen dùng như “hậu COVID-19”, viết không gạch sau “hậu”."],
+      "detect": [
+        { "pattern": "\\b[^\\W\\d_]+(?:-[^\\W\\d_]+){3,}\\b", "severity": "hint", "message": "Chuỗi gạch nối kiểu tiếng Anh, diễn ra thành cụm bình thường." },
+        { "pattern": "\\b(?:trước|sau|hậu|tiền)-[^\\W\\d_]+", "severity": "hint", "message": "Dịch sát “pre-/post-”, viết “trước…”, “sau…”." }
+      ],
+      "keywords": ["gạch nối", "pre-", "post-", "hyphen", "trước", "sau", "hậu"],
+      "preset": { "full": "Không ghép cụm bằng gạch nối kiểu “pre-X”, “post-X”: viết “thế giới trước trận động đất”." },
+      "sources": ["ashfall-1"], "status": "approved"
+    }
+  ]
+}

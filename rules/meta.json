@@ -1,0 +1,29 @@
+{
+  "name": "natural-vietnamese",
+  "version": "1.0.0",
+  "license": "CC-BY-NC-SA-4.0",
+  "copyright": "Copyright (c) 2026 natural-vietnamese contributors",
+  "pillars": [
+    { "id": "can-bang", "title": "Cân bằng hai chiều", "summary": "Cắt lối dịch thô nhưng không cắt cụt câu." },
+    { "id": "hu-tu", "title": "Hư từ và hàm ý", "summary": "Hư từ mang thái độ của người nói, đổi một chữ là đổi ý." },
+    { "id": "cu-phap", "title": "Cú pháp sạch", "summary": "Tránh lỗi trạng ngữ, viết dư, chập cấu trúc và hô ứng lệch." },
+    { "id": "tu-vung", "title": "Từ vựng và thành ngữ", "summary": "Chọn đúng nghĩa, đúng sắc thái, tránh khuôn sáo." },
+    { "id": "chinh-ta", "title": "Chính tả và trình bày", "summary": "Viết hoa và dấu nối theo lối tiếng Việt." }
+  ],
+  "sources": [
+    { "id": "party-politics", "title": "Party Politics in America ↔ Chính Trị Đảng Phái Tại Hoa Kỳ", "author": "Marjorie Randon Hershey" },
+    { "id": "so-tay-sua-loi", "title": "Sổ Tay Sửa Lỗi Hành Văn", "author": "Cao Xuân Hạo, Trần Thị Tuyết Mai" },
+    { "id": "tu-cau-sai", "title": "Từ Câu Sai Đến Câu Hay", "author": "Nguyễn Đức Dân" },
+    { "id": "noi-oan", "title": "Nỗi Oan Thì, Là, Mà", "author": "Nguyễn Đức Dân" },
+    { "id": "test-notebooklm", "title": "Thử nghiệm NotebookLM với Một Đời Không Đủ" },
+    { "id": "test-claude", "title": "Thử nghiệm Claude với bài Một câu chuyện, hai cách kể" },
+    { "id": "bien-tap", "title": "Góp ý của Tổng biên tập dự án" },
+    { "id": "there-there", "title": "There There ↔ Không Nhà", "author": "Tommy Orange; Phan Thu Hà dịch" },
+    { "id": "ashfall-1", "title": "Ashfall ↔ Tàn Tro 1", "author": "Mike Mullin" },
+    { "id": "girl-moon", "title": "The Girl Who Drank the Moon ↔ Cô Bé Uống Ánh Trăng", "author": "Kelly Barnhill; Hồng Quyên dịch" },
+    { "id": "big-picture", "title": "The Big Picture ↔ Một Đời Không Đủ", "author": "Douglas Kennedy" },
+    { "id": "huong-sac", "title": "Hương Sắc Trong Vườn Văn", "author": "Nguyễn Hiến Lê" },
+    { "id": "van-pham", "title": "Văn Phạm Việt Nam Giản Dị Và Thực Dụng", "author": "Bùi Đức Tịnh" },
+    { "id": "hoang-phe", "title": "Từ Điển Tiếng Việt", "author": "Hoàng Phê chủ biên" }
+  ]
+}

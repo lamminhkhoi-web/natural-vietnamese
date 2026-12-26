@@ -1,0 +1,276 @@
+{
+  "rules": [
+    {
+      "id": "CB-1", "pillar": "can-bang", "title": "Bỏ “Việc…” khi chỉ để danh từ hoá", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Đừng mở câu bằng “Việc + động từ” chỉ để biến động từ thành chủ ngữ. Dùng thẳng động từ hoặc nêu rõ ai làm.",
+      "examples": [
+        { "bad": "Việc đọc sách mỗi ngày giúp bạn tập trung hơn.", "good": "Đọc sách mỗi ngày giúp bạn tập trung hơn." },
+        { "bad": "Bà nhớ mùa lụt ấy giống như việc người ta nhớ một vết sẹo.", "good": "Bà nhớ mùa lụt ấy như người ta nhớ một vết sẹo." }
+      ],
+      "exceptions": ["“Việc này”, “việc nhà”, “việc làm” là danh từ thật, giữ nguyên."],
+      "detect": [
+        { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Việc)\\s+(?!này\\b|đó\\b|ấy\\b|kia\\b|gì\\b|nào\\b|nhà\\b|làm\\b|nước\\b|công\\b|riêng\\b|chung\\b)\\w+", "severity": "warning", "message": "“Việc…” đầu câu thường thừa, thử dùng thẳng động từ." },
+        { "pattern": "\\b(?:giống như|giống|cũng như) việc\\b", "severity": "hint", "message": "So sánh thường không cần “việc”, thử “như…”." }
+      ],
+      "keywords": ["việc", "danh từ hoá", "nominalization"],
+      "preset": { "full": "Bỏ “Việc…” ở đầu câu, dùng thẳng động từ: “Đọc sách mỗi ngày giúp bạn tập trung hơn.”", "short": "Bỏ “Việc…” đầu câu, bị động dịch thô (“được xem là”, “được thực hiện bởi”), từ đệm thừa (“ít nhất ở một mức độ nào đó”)." },
+      "sources": ["party-politics", "ashfall-1"], "status": "approved"
+    },
+    {
+      "id": "CB-2", "pillar": "can-bang", "title": "Bỏ bị động dịch thô", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Tránh “được xem là”, “được thực hiện bởi”. Đưa người làm lên làm chủ ngữ, hoặc dùng “là”.",
+      "examples": [
+        { "bad": "Khảo sát được thực hiện bởi nhóm sinh viên năm cuối.", "good": "Nhóm sinh viên năm cuối thực hiện khảo sát." },
+        { "bad": "Huế được xem là thành phố của những cơn mưa dài.", "good": "Huế là thành phố của những cơn mưa dài." },
+        { "bad": "Bọn em chỉ làm điều được bảo.", "good": "Bọn em chỉ làm theo lời dặn thôi.", "note": "do what we’re told" }
+      ],
+      "exceptions": ["“Được” đệm nhịp trong văn nói vẫn giữ, xem CB-13.", "Khi cần nói rõ đó chỉ là đánh giá của người khác, dùng “nhiều người xem… là…”."],
+      "detect": [
+        { "pattern": "\\bđược (?:xem|coi) (?:là|như)\\b", "severity": "warning", "message": "Bị động dịch thô, thử dùng “là” hoặc nêu ai xem như vậy." },
+        { "pattern": "\\bđược\\s+(?:\\w+\\s+){1,3}bởi\\b", "severity": "warning", "message": "“được… bởi” là khuôn bị động tiếng Anh, đưa người làm lên đầu câu." },
+        { "pattern": "\\b(?:điều|việc|những gì)\\s+(?:\\w+\\s+){0,3}được bảo\\b", "severity": "warning", "message": "“Điều được bảo” dịch sát “what we’re told”, thử “làm theo lệnh”, “làm theo lời dặn”." }
+      ],
+      "keywords": ["được bảo", "what we're told", "được xem là", "được coi là", "được thực hiện bởi", "bị động", "passive", "is considered"],
+      "preset": { "full": "Bỏ bị động dịch thô (“được xem là”, “được thực hiện bởi”): dùng “là” hoặc đưa người làm lên đầu câu." },
+      "sources": ["party-politics", "girl-moon"], "status": "approved"
+    },
+    {
+      "id": "CB-3", "pillar": "can-bang", "title": "Bỏ từ đệm rào đón vô nghĩa, giữ khi có chủ đích ngữ cảnh", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Chỉ bỏ những cụm rào đón dịch sát vô nghĩa như “ít nhất ở một mức độ nào đó” hoặc “bằng cách” khi nói thẳng được. Giữ “ở một mức độ nào đó” khi người viết cố ý trung hoà hai luồng ý kiến, xoa dịu, hoặc mở đường cho vế phản biện (“Nhưng…”, “Tuy nhiên…”, “Thế nhưng…”).",
+      "examples": [
+        { "bad": "Nhóm tình nguyện có tham gia dự án ít nhất ở một mức độ nào đó.", "good": "Nhóm tình nguyện có tham gia dự án ở những mức độ khác nhau.", "note": "Rào đón thừa, không thêm ý nghĩa." },
+        { "good": "Ở một mức độ nào đó, cả hai bên đều có lý. Thế nhưng chúng ta vẫn cần một hướng thứ ba.", "note": "Giữ lại vì cụm này giúp xoa dịu hai bên và mở ý phản biện." }
+      ],
+      "exceptions": [
+        "Giữ “ở một mức độ nào đó” trong ngữ cảnh ngoại giao, dung hoà hai quan điểm hoặc mở đầu một vế phản biện."
+      ],
+      "detect": [
+        { "pattern": "\\bít nhất ở một mức độ nào đó\\b", "severity": "hint", "message": "Cụm rào đón “ít nhất ở một mức độ nào đó” thường thừa; xem có thể bỏ hoặc nói cụ thể hơn không." }
+      ],
+      "keywords": ["ở một mức độ nào đó", "bằng cách", "to some extent", "at least to some degree", "dung hoà"],
+      "preset": { "full": "Chỉ bỏ từ đệm khi thật sự thừa (“ít nhất ở một mức độ nào đó”, “bằng cách”); giữ “ở một mức độ nào đó” nếu đang dung hoà hai bên hoặc mở ý phản biện." },
+      "sources": ["party-politics", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-4", "pillar": "can-bang", "title": "Phá cụm xen giữa câu", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Đừng chèn cụm phụ cắt đôi câu như “, ở một bên, … ở phía bên kia,”. Chuyển cụm đó ra đầu hoặc cuối câu, hoặc tách câu.",
+      "examples": [
+        { "bad": "Cuộc tranh luận diễn ra giữa, ở một bên, phụ huynh và, ở phía bên kia, nhà trường.", "good": "Cuộc tranh luận diễn ra giữa phụ huynh và nhà trường." }
+      ],
+      "detect": [
+        { "pattern": ",\\s*ở (?:một bên|phía bên kia)\\s*,", "severity": "warning", "message": "Cụm xen giữa dịch từ “on the one hand… on the other”, viết liền lại." }
+      ],
+      "keywords": ["ở một bên", "ở phía bên kia", "on the one hand", "xen giữa"],
+      "preset": { "full": "Không chèn cụm xen giữa kiểu “, ở một bên, … ở phía bên kia,”." },
+      "sources": ["party-politics"], "status": "approved"
+    },
+    {
+      "id": "CB-5", "pillar": "can-bang", "title": "Thay cụm Hán-Việt trừu tượng nặng nề", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Khi có từ quen thuộc nói được cùng ý thì dùng từ đó, đừng chồng các từ Hán-Việt trừu tượng.",
+      "examples": [
+        { "bad": "Tinh thần ấy bao hàm và thẩm thấu mọi sinh hoạt của làng.", "good": "Tinh thần ấy có mặt trong mọi sinh hoạt của làng." }
+      ],
+      "exceptions": ["Thuật ngữ chuyên ngành đã ổn định thì giữ."],
+      "detect": [
+        { "pattern": "\\bbao hàm và thẩm thấu\\b", "severity": "warning", "message": "Cụm Hán-Việt nặng, thử “có mặt trong”, “thấm vào”." }
+      ],
+      "keywords": ["hán việt", "trừu tượng", "bao hàm", "thẩm thấu"],
+      "preset": { "full": "Có từ quen thuộc nói được cùng ý thì dùng, đừng chồng từ Hán-Việt trừu tượng." },
+      "sources": ["party-politics"], "status": "approved"
+    },
+    {
+      "id": "CB-6", "pillar": "can-bang", "title": "Tránh lạm dụng dấu gạch ngang dài", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Đừng dùng dấu “—” để nối vế. Dùng dấu phẩy, dấu hai chấm, từ nối hoặc tách câu.",
+      "examples": [
+        { "bad": "Anh ấy chọn ở lại — một quyết định không dễ dàng.", "good": "Anh ấy chọn ở lại, dù quyết định đó không dễ dàng." }
+      ],
+      "exceptions": ["Gạch đầu dòng lời thoại trong truyện."],
+      "detect": [
+        { "pattern": "(?<=\\S)[ \\t]*—", "severity": "warning", "message": "Dấu “—” giữa câu, thử dấu phẩy, dấu hai chấm hoặc tách câu." }
+      ],
+      "keywords": ["—", "gạch ngang", "em dash"],
+      "preset": { "full": "Không dùng dấu gạch ngang dài (—) để nối vế, thay bằng dấu phẩy, từ nối hoặc tách câu.", "short": "Không nối vế bằng dấu gạch ngang dài (—)." },
+      "sources": ["test-claude"], "status": "approved"
+    },
+    {
+      "id": "CB-7", "pillar": "can-bang", "title": "Giữ “thứ” khi nói thứ tự", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "Nói thứ tự thì giữ chữ “thứ”. “Sự kiện ba” nghe như nhãn ghi chú, không phải một câu văn.",
+      "examples": [
+        { "bad": "Đến sự kiện ba, người đọc mới hiểu vì sao cô bỏ đi.", "good": "Đến sự kiện thứ ba, người đọc mới hiểu vì sao cô bỏ đi." }
+      ],
+      "exceptions": ["“Chương ba”, “bước hai”, “phần một” là cách gọi quen thuộc, không cần “thứ”."],
+      "detect": [
+        { "pattern": "\\b(?:sự kiện|câu chuyện|nguyên nhân|lý do) (?:hai|ba|bốn|năm|sáu)\\b", "severity": "hint", "message": "Nếu đang nói thứ tự thì thêm “thứ”." }
+      ],
+      "keywords": ["thứ", "thứ ba", "thứ tự", "ordinal"],
+      "preset": { "full": "Giữ “thứ” khi nói thứ tự: “sự kiện thứ ba”, không viết “sự kiện ba”.", "short": "Giữ đủ hư từ: “sự kiện thứ ba”, “từ một đến năm”, “giữa hai mẹ con”, “đó là…”." },
+      "sources": ["test-claude", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-8", "pillar": "can-bang", "title": "Giữ cặp giới từ “từ… đến…”, “giữa”", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "Giữ trọn cặp “từ… đến…” và chữ “giữa” khi nói về quan hệ hai bên.",
+      "examples": [
+        { "bad": "Đánh số một đến năm.", "good": "Đánh số từ một đến năm." },
+        { "bad": "Hai mẹ con đã xảy ra chuyện gì?", "good": "Giữa hai mẹ con đã xảy ra chuyện gì?" }
+      ],
+      "keywords": ["từ đến", "giữa", "giới từ"],
+      "preset": { "full": "Giữ trọn cặp giới từ: “từ một đến năm”, “giữa hai mẹ con đã xảy ra chuyện gì?”." },
+      "sources": ["test-claude", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-9", "pillar": "can-bang", "title": "Dùng “đã”, “sẽ” khi cần rõ thời điểm", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "Giữ “đã”, “sẽ” khi câu cần làm rõ mốc thời gian. Bỏ “đã” khi cả câu đã ngầm ý quá khứ.",
+      "examples": [
+        { "bad": "Một xấp thư mà bà đã viết nhưng chưa gửi.", "good": "Một xấp thư mà bà viết nhưng chưa gửi.", "note": "“Chưa gửi” đã đủ cho biết thư viết rồi." },
+        { "good": "Người đọc đã biết kết cục nên sẽ thắc mắc vì sao cô ở lại." }
+      ],
+      "keywords": ["đã", "sẽ", "đang", "thì quá khứ", "tense"],
+      "preset": { "full": "Giữ “đã”, “sẽ” khi cần rõ thời điểm, bỏ “đã” khi câu đã ngầm ý quá khứ: “một xấp thư mà bà viết nhưng chưa gửi”.", "short": "Bỏ “đã” khi câu đã ngầm ý quá khứ." },
+      "sources": ["test-claude", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-10", "pillar": "can-bang", "title": "Giữ “là” và câu tròn chủ vị", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "Khi định nghĩa hay kết luận, giữ “là” hoặc “đó là” để câu đủ chủ vị.",
+      "examples": [
+        { "bad": "Hai thứ tự trùng nhau: phim tuyến tính.", "good": "Hai thứ tự trùng nhau thì đó là phim tuyến tính." },
+        { "good": "Cháu ghé để nhắn cậu là tối nay bà về trễ.", "note": "“Là” nối lời nhắn cho mềm." }
+      ],
+      "keywords": ["là", "đó là", "định nghĩa", "chủ vị"],
+      "preset": { "full": "Giữ “là” khi định nghĩa: “Hai thứ tự trùng nhau thì đó là phim tuyến tính.”" },
+      "sources": ["test-claude", "noi-oan"], "status": "approved"
+    },
+    {
+      "id": "CB-11", "pillar": "can-bang", "title": "Giữ đúng điểm nhìn, bớt chữ “của”", "kind": "voice",
+      "genres": ["all"], "medium": "any",
+      "statement": "Kể ở ngôi thứ ba thì dùng “bà”, “mẹ cô”, “mẹ Lan”. Viết “mẹ” đứng một mình dễ lệch thành lời nhân vật. Quan hệ thân thuộc không cần “của”.",
+      "examples": [
+        { "bad": "Mẹ của Lan cất xấp thư vào ngăn kéo.", "good": "Mẹ Lan cất xấp thư vào ngăn kéo." },
+        { "bad": "Lan mở ngăn kéo và thấy thư mẹ viết.", "good": "Lan mở ngăn kéo và thấy thư mẹ cô viết.", "note": "Người kể đứng ngoài câu chuyện." }
+      ],
+      "exceptions": ["Lời thoại, hoặc đoạn cố ý kể theo giọng nhân vật."],
+      "detect": [
+        { "pattern": "\\b(?:mẹ|bố|cha|anh trai|chị gái|em trai|em gái) của (?-i:[A-ZĐÂÁÀẢÃẠÊÔƠƯ])\\w*", "severity": "hint", "message": "Quan hệ thân thuộc thường bỏ được “của”: “mẹ Lan”." }
+      ],
+      "keywords": ["của", "mẹ", "mẹ của", "bà", "ngôi thứ ba", "pov", "điểm nhìn"],
+      "preset": { "full": "Giữ đúng điểm nhìn: kể ở ngôi thứ ba thì viết “bà”, “mẹ cô”, “mẹ Lan”, không để “mẹ” đứng trơ trọi và không viết “mẹ của Lan”.", "short": "Kể ngôi thứ ba: “bà”, “mẹ cô”, “mẹ Lan”, không viết “mẹ” trơ trọi hay “mẹ của Lan”." },
+      "sources": ["test-claude", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-12", "pillar": "can-bang", "title": "Tránh lặp hai câu song song theo công thức", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Hai câu liền nhau cùng khuôn “Nếu… thì…” nên gộp thành một câu, nối bằng “còn”.",
+      "examples": [
+        { "bad": "Nếu hai thứ tự trùng nhau thì đó là phim tuyến tính. Nếu hai thứ tự lệch nhau thì đó là phim phi tuyến tính.", "good": "Hai thứ tự trùng nhau thì đó là phim tuyến tính, còn lệch nhau thì là phim phi tuyến tính." }
+      ],
+      "detect": [
+        { "pattern": "\\bNếu (\\w+ \\w+)[^.!?]*[.!?]\\s+Nếu \\1\\b", "severity": "hint", "message": "Hai câu “Nếu…” cùng khuôn, thử gộp bằng “còn”." }
+      ],
+      "keywords": ["nếu", "còn", "song song", "lặp cấu trúc"],
+      "preset": { "full": "Hai câu cùng khuôn đứng liền nhau thì gộp lại bằng “còn”: “trùng nhau thì đó là phim tuyến tính, còn lệch nhau thì là phim phi tuyến tính”." },
+      "sources": ["test-claude", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-13", "pillar": "can-bang", "title": "“Được” và dấu phẩy: văn viết khác văn nói", "kind": "nuance",
+      "genres": ["all"], "medium": "any",
+      "statement": "Văn viết có dấu phẩy thì bỏ “được”. Văn nói và bài giảng thì bỏ dấu phẩy, giữ “được” cho mềm nhịp. Không đặt dấu phẩy ngay trước “được”.",
+      "examples": [
+        { "bad": "Năm sự kiện, được xếp theo đúng thứ tự thời gian.", "good": "Năm sự kiện, xếp theo đúng thứ tự thời gian.", "note": "Văn viết." },
+        { "good": "Năm sự kiện được xếp theo đúng thứ tự thời gian.", "note": "Văn nói, bài giảng." }
+      ],
+      "detect": [
+        { "pattern": ",\\s*được\\s+(?!không\\b|chứ\\b|chưa\\b|rồi\\b|thôi\\b|cái\\b)\\w+", "severity": "hint", "message": "Có dấu phẩy thì thường bỏ “được”, giữ “được” thì bỏ dấu phẩy." }
+      ],
+      "keywords": ["được", "dấu phẩy", "được xếp"],
+      "preset": { "full": "Văn viết có dấu phẩy thì bỏ “được” (“năm sự kiện, xếp theo đúng thứ tự”), văn nói thì giữ “được” và bỏ dấu phẩy (“năm sự kiện được xếp theo đúng thứ tự”).", "short": "Không đặt dấu phẩy ngay trước “được”." },
+      "sources": ["test-claude", "bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-14", "pillar": "can-bang", "title": "Giữ “mà” để chuyển ý cho mềm", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "Trong câu kể, “mà” nối danh từ với phần bổ nghĩa giúp câu mềm hơn. Đừng cắt chỉ vì nghĩ nó thừa.",
+      "examples": [
+        { "bad": "Một xấp thư bà viết chưa gửi.", "good": "Một xấp thư mà bà viết nhưng chưa gửi." }
+      ],
+      "exceptions": ["“Mà” mang hàm ý ngược kỳ vọng thì theo HT-2."],
+      "keywords": ["mà", "chuyển mềm"],
+      "preset": { "full": "Trong câu kể, giữ “mà” cho mềm khi nối danh từ với phần bổ nghĩa." },
+      "sources": ["bien-tap", "noi-oan"], "status": "approved"
+    },
+    {
+      "id": "CB-15", "pillar": "can-bang", "title": "Xưng hô nhất quán theo đối tượng", "kind": "voice",
+      "genres": ["all"], "medium": "any",
+      "statement": "Trao đổi một với một thì “mình – bạn”, giảng bài hay chia sẻ với nhóm thì “mình – các bạn”. Đã chọn thì giữ đến hết bài.",
+      "examples": [
+        { "bad": "Mình sẽ giải thích cho các bạn. Quý vị hãy xem hình đầu tiên.", "good": "Mình sẽ giải thích cho các bạn. Các bạn xem hình đầu tiên nhé." },
+        { "bad": "Mẹ để con rửa bát cho. Tôi rảnh mà.", "good": "Mẹ để con rửa bát cho. Con rảnh mà.", "note": "Lời thoại của cùng một nhân vật." }
+      ],
+      "exceptions": ["Nhân vật đổi xưng hô có chủ ý, như lúc giận mẹ mà xưng “tôi”.", "Email và tin nhắn công việc xưng hô theo vai: “em – anh/chị”, “bên em – anh/chị”.", "Người dùng đã chọn cách xưng hô khác thì theo người dùng."],
+      "keywords": ["xưng hô", "mình", "bạn", "các bạn", "đại từ"],
+      "preset": { "full": "Xưng hô nhất quán: “mình – bạn” khi trao đổi một với một, “mình – các bạn” khi giảng bài, theo vai (“em – anh/chị”) trong email công việc, trừ khi người dùng xưng hô khác.", "short": "Xưng hô nhất quán: “mình – bạn”, giảng bài “mình – các bạn”, email theo vai." },
+      "sources": ["bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-16", "pillar": "can-bang", "title": "Gọi nhóm người theo quan hệ", "kind": "voice",
+      "genres": ["all"], "medium": "any",
+      "statement": "“We”, “they” không phải lúc nào cũng là “chúng tôi”, “họ”. Khi biết họ là gì của nhau, gọi theo quan hệ: “mẹ con tôi”, “hai anh em”, “vợ chồng họ”.",
+      "examples": [
+        { "bad": "Tôi ở với bố. Chúng tôi ít khi nói chuyện.", "good": "Tôi ở với bố. Bố con tôi ít khi nói chuyện." },
+        { "bad": "Anh ấy và vợ rất hợp nhau, họ mở chung một tiệm bánh nhỏ.", "good": "Vợ chồng anh ấy rất hợp nhau, mở chung một tiệm bánh nhỏ." }
+      ],
+      "exceptions": ["Nhóm không có quan hệ thân thuộc, hoặc văn bản học thuật."],
+      "keywords": ["we", "they", "chúng tôi", "họ", "mẹ con tôi", "hai anh em", "vợ chồng", "đại từ"],
+      "preset": { "full": "Gọi nhóm người theo quan hệ khi đã rõ: “bố con tôi”, “hai anh em”, “vợ chồng họ”, thay vì lặp “chúng tôi”, “họ”." },
+      "sources": ["ashfall-1"], "status": "approved"
+    },
+    {
+      "id": "CB-17", "pillar": "can-bang", "title": "Đưa điều quan trọng lên đầu câu", "kind": "voice",
+      "genres": ["all"], "medium": "any",
+      "statement": "Tiếng Anh nhấn bằng ngữ điệu hay bằng chữ “alone”, “only” giữa câu. Tiếng Việt thường đưa hẳn điều cần nhấn lên đầu.",
+      "examples": [
+        { "bad": "Tôi thức một mình trong căn nhà đêm đó.", "good": "Đêm đó, cả nhà chỉ có mình tôi còn thức." },
+        { "bad": "Tôi tin chị ấy nhất trong cả nhóm.", "good": "Cả nhóm, tôi tin chị ấy nhất." }
+      ],
+      "exceptions": ["Câu thứ hai trong mỗi cặp chỉ hơn khi thật sự cần nhấn."],
+      "keywords": ["nhấn mạnh", "trọng tâm", "chỉ có mình", "alone", "only"],
+      "preset": { "full": "Cần nhấn điều gì thì đưa lên đầu câu: “Cả nhóm, tôi tin chị ấy nhất.”" },
+      "sources": ["ashfall-1"], "status": "approved"
+    },
+    {
+      "id": "CB-18", "pillar": "can-bang", "title": "Không tự bịa ngày tháng, số liệu", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền.",
+      "examples": [
+        { "bad": "Em xin nghỉ thứ Năm, ngày 24/04.", "good": "Em xin nghỉ thứ Năm, ngày [ngày].", "note": "Đề chỉ cho biết thứ Năm." }
+      ],
+      "exceptions": ["Chi tiết hư cấu trong truyện, hoặc ví dụ minh hoạ tự đặt trong bài giảng."],
+      "keywords": ["bịa", "ngày tháng", "số liệu", "ngoặc vuông", "placeholder", "hallucination"],
+      "preset": { "full": "Không tự bịa ngày tháng, số liệu không có trong đề, thiếu thì để ngoặc vuông: [ngày].", "short": "Không bịa ngày tháng, số liệu, thiếu thì để [ngày]." },
+      "sources": ["bien-tap"], "status": "approved"
+    },
+    {
+      "id": "CB-19", "pillar": "can-bang", "title": "Giữ trọn cụm từ cố định quen tai", "kind": "keep",
+      "genres": ["all"], "medium": "any",
+      "statement": "Khi rút gọn câu, đừng bớt chữ trong cụm từ cố định. “Thuở ban đầu” cắt thành “thuở đầu” thì câu cụt và hụt nhịp.",
+      "examples": [
+        { "bad": "Cô nhớ lại những buổi chiều vui đùa thuở đầu.", "good": "Cô nhớ lại những buổi chiều vui đùa thuở ban đầu." }
+      ],
+      "exceptions": ["Thơ có ràng buộc số tiếng, hoặc tiêu đề rất ngắn, miễn đọc lên vẫn thuận tai."],
+      "detect": [
+        { "pattern": "\\bthuở đầu\\b", "severity": "hint", "message": "“Thuở đầu” hơi cụt, thường viết trọn “thuở ban đầu”." }
+      ],
+      "keywords": ["thuở đầu", "thuở ban đầu", "cụm từ cố định", "nhịp câu"],
+      "preset": { "full": "Giữ trọn cụm từ cố định: “thuở ban đầu”, không rút thành “thuở đầu”." },
+      "sources": ["bien-tap"], "status": "approved"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rules": [
+    {
+      "id": "TV-101",
+      "pillar": "tu-vung",
+      "title": "Tên quy tắc ngắn gọn",
+      "kind": "lexical",
+      "genres": ["fiction"],
+      "medium": "any",
+      "statement": "Nêu quy tắc và lý do trong một, hai câu.",
+      "examples": [
+        { "bad": "Câu chưa ổn, tự viết.", "good": "Câu đã sửa, tự viết.", "note": "Ghi chú nếu cần" }
+      ],
+      "exceptions": [],
+      "detect": [],
+      "keywords": ["cụm từ tiếng Anh hoặc tiếng Việt để tra"],
+      "preset": { "full": "Một dòng để đưa vào preset." },
+      "sources": ["there-there"],
+      "status": "review"
+    }
+  ]
+}

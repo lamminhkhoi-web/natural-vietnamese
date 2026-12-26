@@ -1,0 +1,167 @@
+{
+  "rules": [
+    {
+      "id": "TV-1", "pillar": "tu-vung", "title": "Không dịch sát thành ngữ, cụm cố định và từ ghép", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "Dịch theo nghĩa của cả cụm: “clear with” là thông qua ý kiến, “it is tempting to” là dễ muốn, “in the first place” là ngay từ đầu, “saddle X with Y” là bắt X gánh Y. Từ ghép cũng vậy: “monkey bars” là khung leo ở sân chơi.",
+      "examples": [
+        { "bad": "Kế hoạch phải được làm rõ với trưởng phòng trước.", "good": "Kế hoạch phải thông qua trưởng phòng trước.", "note": "clear with" },
+        { "bad": "Tại sao anh nhận lời đầu tiên?", "good": "Sao ngay từ đầu anh lại nhận lời?", "note": "in the first place" },
+        { "bad": "Bọn trẻ đu trên những thanh khỉ.", "good": "Bọn trẻ đu trên khung leo.", "note": "monkey bars" }
+      ],
+      "keywords": ["monkey bars", "từ ghép", "clear with", "it is tempting to", "in the first place", "saddle with", "idiom", "thành ngữ"],
+      "preset": { "full": "Không dịch sát thành ngữ: “clear with” là thông qua ý kiến, “it is tempting to” là dễ muốn, “in the first place” là ngay từ đầu.", "short": "Dịch thành ngữ theo nghĩa cả cụm, không dịch từng chữ." },
+      "sources": ["party-politics", "there-there"], "status": "approved"
+    },
+    {
+      "id": "TV-2", "pillar": "tu-vung", "title": "Kiểm tra sắc thái và bối cảnh của từ", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "Tránh từ lệch sắc thái: “thâu tóm” khác “quy tụ”, “ngoan cố” khác “dai dẳng”, “đôn đốc” khác “vận động”. Không áp khái niệm hành chính Việt Nam lên bối cảnh nước ngoài.",
+      "examples": [
+        { "bad": "Hội thảo thâu tóm nhiều nhà nghiên cứu trẻ.", "good": "Hội thảo quy tụ nhiều nhà nghiên cứu trẻ." },
+        { "bad": "Hội đồng nhân dân thành phố Chicago họp hôm qua.", "good": "Hội đồng thành phố Chicago họp hôm qua." }
+      ],
+      "keywords": ["thâu tóm", "quy tụ", "ngoan cố", "đôn đốc", "vận động", "hội đồng nhân dân", "công chức", "sắc thái"],
+      "preset": { "full": "Kiểm tra sắc thái từ (“quy tụ”, không phải “thâu tóm”) và không áp khái niệm hành chính Việt Nam lên bối cảnh nước ngoài." },
+      "sources": ["party-politics"], "status": "approved"
+    },
+    {
+      "id": "TV-3", "pillar": "tu-vung", "title": "Phân biệt từ gần nghĩa, giữ thuật ngữ nhất quán", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "“Elect” (bầu, đưa đắc cử) khác “select” (chọn, đề cử). Đã chọn một cách dịch thuật ngữ thì dùng đến hết bài.",
+      "examples": [
+        { "bad": "Đại hội đảng bầu ứng viên, rồi cử tri chọn tổng thống.", "good": "Đại hội đảng chọn ứng viên, rồi cử tri bầu tổng thống." }
+      ],
+      "keywords": ["elect", "select", "thuật ngữ", "nhất quán"],
+      "preset": { "full": "Giữ mỗi thuật ngữ một cách dịch suốt bài, phân biệt từ gần nghĩa (“elect” là bầu, “select” là chọn).", "short": "Mỗi thuật ngữ giữ một cách dịch suốt bài." },
+      "sources": ["party-politics"], "status": "approved"
+    },
+    {
+      "id": "TV-4", "pillar": "tu-vung", "title": "Lược từ đôi và lượng từ dịch thô", "kind": "cut",
+      "genres": ["all"], "medium": "any",
+      "statement": "“The women and men who…” chỉ cần “những người…”, “a small number of” chỉ cần “một vài”.",
+      "examples": [
+        { "bad": "Những người phụ nữ và đàn ông làm ca đêm.", "good": "Những người làm ca đêm." },
+        { "bad": "Chúng ta có một số lượng nhỏ lựa chọn.", "good": "Chúng ta có một vài lựa chọn." }
+      ],
+      "exceptions": ["Khi giới tính là nội dung cần nói."],
+      "detect": [
+        { "pattern": "\\bnhững người (?:phụ nữ và (?:những người )?đàn ông|đàn ông và (?:những người )?phụ nữ)\\b", "severity": "hint", "message": "Nếu không bàn về giới thì “những người” là đủ." },
+        { "pattern": "\\bmột số lượng (?:nhỏ|lớn)\\b", "severity": "hint", "message": "Thử “một vài”, “nhiều”." }
+      ],
+      "keywords": ["women and men", "a small number of", "một số lượng nhỏ", "một số lượng lớn", "lượng từ"],
+      "preset": { "full": "Lược lượng từ dịch thô: “một vài lựa chọn”, không viết “một số lượng nhỏ các lựa chọn”." },
+      "sources": ["party-politics"], "status": "approved"
+    },
+    {
+      "id": "TV-5", "pillar": "tu-vung", "title": "Tránh khuôn sáo mòn", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "Hạn chế “con dao hai lưỡi”, “mặt trái của tấm huy chương”, tựa đề “vài suy nghĩ về…”, “thấy gì qua…”, và chuỗi “đẩy mạnh, tăng cường”. Nói thẳng điều cụ thể.",
+      "examples": [
+        { "bad": "Mạng xã hội là con dao hai lưỡi.", "good": "Mạng xã hội giúp ta giữ liên lạc nhưng cũng dễ làm ta mất tập trung." },
+        { "bad": "Nhưng đó cũng là mặt trái của tấm huy chương.", "good": "Nhưng nổi tiếng rồi thì anh không còn được yên." },
+        { "bad": "Thấy gì qua mùa tuyển sinh năm nay?", "good": "Mùa tuyển sinh năm nay, điểm chuẩn ngành sư phạm tăng mạnh." },
+        { "bad": "Vài suy nghĩ về giờ học văn.", "good": "Giờ học văn cần nhiều thời gian đọc hơn." }
+      ],
+      "detect": [
+        { "pattern": "\\bcon dao hai lưỡi\\b", "severity": "warning", "message": "Khuôn sáo, nói rõ lợi gì và hại gì." },
+        { "pattern": "\\bmặt trái của tấm huy chương\\b", "severity": "warning", "message": "Khuôn sáo, nói rõ mặt trái là gì." },
+        { "pattern": "\\bthấy gì qua\\b", "severity": "hint", "message": "Tựa đề khuôn sáo, nêu thẳng điều thấy được." },
+        { "pattern": "\\bvài suy nghĩ về\\b", "severity": "hint", "message": "Tựa đề khuôn sáo, nêu thẳng ý chính." }
+      ],
+      "keywords": ["con dao hai lưỡi", "mặt trái của tấm huy chương", "thấy gì qua", "vài suy nghĩ về", "đẩy mạnh", "tăng cường", "khuôn sáo", "cliché"],
+      "preset": { "full": "Tránh khuôn sáo (“con dao hai lưỡi”, “mặt trái của tấm huy chương”, “thấy gì qua…”), nói thẳng điều cụ thể.", "short": "Tránh khuôn sáo như “con dao hai lưỡi”." },
+      "sources": ["tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "TV-6", "pillar": "tu-vung", "title": "Chuyển thành ngữ nước ngoài sang hình ảnh Việt", "kind": "lexical",
+      "genres": ["fiction"], "medium": "any",
+      "statement": "Trong văn kể chuyện, có thể thay thành ngữ nước ngoài bằng hình ảnh tương đương của tiếng Việt nếu hợp nhân vật và bối cảnh.",
+      "examples": [
+        { "bad": "Trời mưa mèo và chó.", "good": "Trời mưa như trút.", "note": "raining cats and dogs" }
+      ],
+      "exceptions": ["Văn bản học thuật thì diễn nghĩa thẳng.", "Đừng gán hình ảnh quá thuần Việt cho nhân vật và bối cảnh nước ngoài."],
+      "keywords": ["raining cats and dogs", "thành ngữ", "idiom", "hình ảnh"],
+      "preset": { "full": "Khi kể chuyện, chuyển thành ngữ nước ngoài sang hình ảnh Việt tương đương nếu hợp bối cảnh (“mưa như trút”)." },
+      "sources": ["party-politics"], "status": "approved"
+    },
+    {
+      "id": "TV-7", "pillar": "tu-vung", "title": "Chọn từ cụ thể thay cho từ quá rộng", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "Nhiều từ đơn như “bàn”, “trắng”, “đi” nghĩa rất rộng. Khi bối cảnh cho biết rõ hơn thì dùng từ ghép: “bàn ăn”, “trắng nõn”, “đi vào”.",
+      "examples": [
+        { "bad": "Bệnh nhân nằm trên bàn chờ bác sĩ tới.", "good": "Bệnh nhân nằm trên bàn mổ chờ bác sĩ tới." },
+        { "bad": "Tóc bà đã trắng.", "good": "Tóc bà đã bạc trắng." }
+      ],
+      "exceptions": ["Câu trước đã nói rõ loại nào rồi thì dùng lại từ đơn cho gọn.", "Không thêm chi tiết mà bản gốc hoặc người dùng không cho biết."],
+      "keywords": ["cụ thể", "từ ghép", "bàn", "trắng", "đi", "từ láy"],
+      "preset": { "full": "Chọn từ cụ thể thay cho từ quá rộng khi bối cảnh cho phép: “bàn mổ”, “bạc trắng”, “đi vào”." },
+      "sources": ["van-pham"], "status": "approved"
+    },
+    {
+      "id": "TV-8", "pillar": "tu-vung", "title": "Khẩu ngữ: dịch thái độ, đừng dịch chữ", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "Những chữ đệm như “though”, “basically”, “let them” mang thái độ hơn là nghĩa. Tìm câu người Việt sẽ nói trong tình huống đó: “nhưng”, “coi như”, “kệ”, “để mặc”.",
+      "examples": [
+        { "bad": "Mặc dù vậy, tôi không hút thuốc.", "good": "Nhưng tôi không hút thuốc.", "note": "I don’t smoke, though." },
+        { "bad": "Về cơ bản thì tôi mất việc rồi.", "good": "Coi như tôi mất việc rồi.", "note": "I basically lost my job." },
+        { "bad": "Hãy cứ để họ cười.", "good": "Kệ cho họ cười.", "note": "Let them laugh. Giọng bất cần, không phải lời mời." }
+      ],
+      "exceptions": ["“Về cơ bản” trong báo cáo, khi thật sự muốn nói “phần chính”."],
+      "detect": [
+        { "pattern": "\\bvề cơ bản thì\\b", "severity": "hint", "message": "Dịch sát “basically”, thử “coi như”, “nói chung” hoặc bỏ." },
+        { "pattern": "(?-i:Mặc dù vậy), \\w+ không\\b", "severity": "hint", "message": "Có thể là “though” dịch sát, thử “Nhưng…”." },
+        { "pattern": "\\bhãy cứ để\\b", "severity": "hint", "message": "Nếu giọng bất cần hay mỉa mai, thử “kệ”, “để mặc”." }
+      ],
+      "keywords": ["though", "basically", "let them", "về cơ bản", "mặc dù vậy", "hãy cứ để", "coi như", "kệ", "khẩu ngữ"],
+      "preset": { "full": "Khẩu ngữ thì dịch thái độ, không dịch chữ: “basically” là “coi như”, “though” cuối câu là “nhưng” đầu câu, “let them” giọng bất cần là “kệ”." },
+      "sources": ["there-there"], "status": "approved"
+    },
+    {
+      "id": "TV-9", "pillar": "tu-vung", "title": "Dùng từ gợi hình, gợi thanh khi kể chuyện", "kind": "lexical",
+      "genres": ["fiction"], "medium": "any",
+      "statement": "Tiếng Việt có kho từ láy và động từ gợi hình, gợi thanh rất giàu. Một từ đúng chỗ thay được cả cụm trạng từ dịch từ tiếng Anh.",
+      "examples": [
+        { "bad": "Ông tìm kính trong bóng tối một cách vụng về.", "good": "Ông quờ quạng tìm kính trong bóng tối." },
+        { "bad": "Mưa rơi nhẹ và đều trên mái tôn.", "good": "Mưa rả rích trên mái tôn." }
+      ],
+      "exceptions": ["Mỗi đoạn vài từ là đủ, dồn nhiều quá thành làm dáng.", "Đừng ghép hai hình ảnh không đi với nhau cho kêu: “nỗi nhớ mục nghẽn” không gợi ra được gì, “nỗi nhớ nghẹn lại” thì có."],
+      "detect": [
+        { "pattern": "\\bmột cách (?:vụng về|chậm chạp|nhẹ nhàng|lặng lẽ|vội vã|giận dữ|buồn bã)\\b", "severity": "hint", "message": "“Một cách + tính từ” dịch từ “-ly”, thử một động từ hay từ láy gợi hình." }
+      ],
+      "keywords": ["từ láy", "tượng hình", "tượng thanh", "gợi hình", "một cách", "adverb", "quờ quạng"],
+      "preset": { "full": "Dùng từ láy và động từ gợi hình, gợi thanh thay cho “một cách + tính từ”: “quờ quạng tìm kính”, “mưa rả rích”. Hình ảnh phải có nghĩa, đừng ghép gượng." },
+      "sources": ["big-picture"], "status": "approved"
+    },
+    {
+      "id": "TV-10", "pillar": "tu-vung", "title": "Cảm xúc nằm ở lòng, ở ruột", "kind": "lexical",
+      "genres": ["fiction"], "medium": "any",
+      "statement": "Người Việt đặt tâm tư ở “lòng”, “bụng”, “ruột”, “gan”. Ẩn dụ nội tâm của tiếng Anh thường chuyển về đó được.",
+      "examples": [
+        { "bad": "Trái tim cô vỡ thành từng mảnh khi nghe tin.", "good": "Nghe tin, cô đau như đứt từng khúc ruột." },
+        { "bad": "Trong tâm trí mình, anh biết chị nói đúng.", "good": "Trong bụng, anh biết chị nói đúng." }
+      ],
+      "exceptions": ["Đứt ruột là nỗi đau rất nặng, thường là mất người thân. Nỗi buồn nhẹ thì “se lòng”, “nao lòng”.", "“Trái tim” vẫn dùng được, không cần thay hết.", "Chỉ dùng lối nói có thật, đừng chế ẩn dụ mới mà đọc lên không hiểu."],
+      "keywords": ["lòng", "ruột", "bụng", "gan", "trái tim", "heart", "ẩn dụ"],
+      "preset": { "full": "Chuyển ẩn dụ nội tâm về “lòng”, “bụng”, “ruột” khi hợp mức độ cảm xúc: “nao lòng”, “trong bụng biết là…”." },
+      "sources": ["big-picture", "tu-cau-sai"], "status": "approved"
+    },
+    {
+      "id": "TV-11", "pillar": "tu-vung", "title": "Không gắn động từ máy móc vào cảm xúc, ký ức", "kind": "lexical",
+      "genres": ["all"], "medium": "any",
+      "statement": "“Vận hành”, “kích hoạt”, “tối ưu” là chữ của máy móc, hệ thống. Nói về cảm xúc hay ký ức thì dùng “nhớ lại”, “gợi lại”, “khơi dậy”.",
+      "examples": [
+        { "bad": "Cảnh phim cho thấy cách trí nhớ của người thất tình vận hành.", "good": "Cảnh phim cho thấy người thất tình nhớ lại chuyện cũ ra sao." },
+        { "bad": "Bản nhạc đó kích hoạt nỗi buồn trong cô ấy.", "good": "Bản nhạc đó gợi lại nỗi buồn trong cô ấy." }
+      ],
+      "exceptions": ["Khoa học thần kinh, kỹ thuật và quản trị hệ thống vẫn dùng “vận hành”, “kích hoạt” bình thường."],
+      "detect": [
+        { "pattern": "\\b(?:trí nhớ|ký ức|tâm lý|cảm xúc|tình cảm)\\b[^.\\n]{0,30}\\bvận hành\\b", "severity": "hint", "message": "“Vận hành” nghe máy móc, thử nói cụ thể người ta nhớ hay cảm thấy ra sao." },
+        { "pattern": "\\bkích hoạt (?:nỗi |niềm |sự )?(?:buồn|vui|nhớ|giận|sợ|yêu|đau|ký ức|cảm xúc)\\b", "severity": "hint", "message": "Thử “gợi lại”, “khơi dậy”." }
+      ],
+      "keywords": ["vận hành", "kích hoạt", "tối ưu", "trí nhớ", "ký ức", "cảm xúc"],
+      "preset": { "full": "Không gắn động từ máy móc (“vận hành”, “kích hoạt”) vào cảm xúc, ký ức: dùng “nhớ lại”, “gợi lại”, “khơi dậy”." },
+      "sources": ["bien-tap"], "status": "approved"
+    }
+  ]
+}

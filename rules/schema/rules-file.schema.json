@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "natural-vietnamese: file quy tắc",
+  "description": "Mọi file trong rules/core/ và rules/incoming/ đều theo khuôn này.",
+  "type": "object",
+  "required": ["rules"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "pillar", "title", "kind", "genres", "medium", "statement", "examples", "sources", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]{2,3}-[0-9]+$", "description": "Không đổi sau khi đã duyệt." },
+          "pillar": { "type": "string", "pattern": "^[a-z-]+$", "description": "id trụ cột trong meta.json" },
+          "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+          "kind": { "type": "string", "enum": ["cut", "keep", "nuance", "syntax", "lexical", "voice"] },
+          "genres": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "[\"all\"] hoặc id trong genres.json" },
+          "medium": { "type": "string", "enum": ["any", "written", "spoken"] },
+          "statement": { "type": "string", "minLength": 10, "maxLength": 600 },
+          "examples": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["good"],
+              "additionalProperties": false,
+              "properties": {
+                "bad": { "type": "string", "minLength": 1, "maxLength": 200 },
+                "good": { "type": "string", "minLength": 1, "maxLength": 200 },
+                "note": { "type": "string", "maxLength": 200 }
+              }
+            }
+          },
+          "exceptions": { "type": "array", "items": { "type": "string", "maxLength": 300 } },
+          "detect": {
+            "type": "array",
+            "description": "Mỗi mục có đúng một trong hai: pattern (regex Python, không phân biệt hoa thường) hoặc max_sentence_words.",
+            "items": {
+              "type": "object",
+              "required": ["severity", "message"],
+              "additionalProperties": false,
+              "properties": {
+                "pattern": { "type": "string", "minLength": 1 },
+                "max_sentence_words": { "type": "integer", "minimum": 10 },
+                "severity": { "type": "string", "enum": ["warning", "hint"], "description": "warning: gần như chắc là lỗi; hint: nên xem lại, có thể đúng" },
+                "message": { "type": "string", "minLength": 3, "maxLength": 200 }
+              }
+            }
+          },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "preset": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "full": { "type": "string", "maxLength": 400 },
+              "short": { "type": "string", "maxLength": 160 }
+            }
+          },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "id trong meta.json > sources" },
+          "status": { "type": "string", "enum": ["approved", "review"], "description": "Chỉ approved mới vào dist/. Quy tắc mới luôn bắt đầu ở review." }
+        }
+      }
+    }
+  }
+}

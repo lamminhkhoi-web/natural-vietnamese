@@ -1,0 +1,2617 @@
+{
+ "name": "natural-vietnamese",
+ "version": "1.0.0",
+ "license": "CC-BY-NC-SA-4.0",
+ "copyright": "Copyright (c) 2026 natural-vietnamese contributors",
+ "pillars": [
+  {
+   "id": "can-bang",
+   "title": "Cân bằng hai chiều",
+   "summary": "Cắt lối dịch thô nhưng không cắt cụt câu."
+  },
+  {
+   "id": "hu-tu",
+   "title": "Hư từ và hàm ý",
+   "summary": "Hư từ mang thái độ của người nói, đổi một chữ là đổi ý."
+  },
+  {
+   "id": "cu-phap",
+   "title": "Cú pháp sạch",
+   "summary": "Tránh lỗi trạng ngữ, viết dư, chập cấu trúc và hô ứng lệch."
+  },
+  {
+   "id": "tu-vung",
+   "title": "Từ vựng và thành ngữ",
+   "summary": "Chọn đúng nghĩa, đúng sắc thái, tránh khuôn sáo."
+  },
+  {
+   "id": "chinh-ta",
+   "title": "Chính tả và trình bày",
+   "summary": "Viết hoa và dấu nối theo lối tiếng Việt."
+  }
+ ],
+ "genres": [
+  {
+   "id": "academic",
+   "name": "Chính luận / Học thuật / Tài liệu",
+   "aliases": [
+    "học thuật",
+    "chính luận",
+    "tài liệu",
+    "báo cáo"
+   ],
+   "tone": "Chính xác, mạch lạc, khách quan.",
+   "keep": "Thuật ngữ nhất quán, quan hệ nhân quả rõ.",
+   "avoid": "Tính từ sáo rỗng, từ Hán-Việt nặng và tối nghĩa."
+  },
+  {
+   "id": "lecture",
+   "name": "Bài giảng / Hướng dẫn / Giải thích",
+   "aliases": [
+    "bài giảng",
+    "hướng dẫn",
+    "giải thích"
+   ],
+   "tone": "Sáng rõ, dễ tiếp thu, thân thiện mà chuẩn mực.",
+   "keep": "Đủ hư từ nối nhịp (“thứ”, “từ… đến…”, “đã/sẽ”, “là”, “giữa”), ví dụ cụ thể.",
+   "avoid": "Câu cụt như ghi chú, tiếng lóng gượng (“dân lý thuyết”)."
+  },
+  {
+   "id": "fiction",
+   "name": "Tiểu thuyết / Kể chuyện / Tóm tắt văn học",
+   "aliases": [
+    "tiểu thuyết",
+    "kể chuyện",
+    "truyện",
+    "văn học",
+    "tóm tắt văn học"
+   ],
+   "tone": "Mềm mại, có nhịp điệu, gợi cảm xúc.",
+   "keep": "Từ giàu hình ảnh, chuyển ý uyển chuyển.",
+   "avoid": "Giọng khô như văn bản kỹ thuật."
+  },
+  {
+   "id": "work",
+   "name": "Giao tiếp công việc (email, tin nhắn, CSKH)",
+   "aliases": [
+    "giao tiếp công việc",
+    "công việc",
+    "email",
+    "tin nhắn",
+    "cskh",
+    "chăm sóc khách hàng"
+   ],
+   "tone": "Lịch sự, rõ việc, ấm mà không suồng sã.",
+   "keep": "Việc chính nói ngay mấy câu đầu, xưng hô theo vai (“em – anh/chị”, “mình – bạn”, “bên em” khi nói thay cửa hàng), “ạ”, “nhé” đúng chỗ, ai làm gì và hạn nào thật rõ.",
+   "avoid": "Câu chào dịch sát (“Tôi hy vọng email này tìm thấy bạn khoẻ mạnh”), câu mẫu tổng đài (“rất tiếc vì sự bất tiện này”), xin lỗi vòng vo."
+  }
+ ],
+ "sources": [
+  {
+   "id": "party-politics",
+   "title": "Party Politics in America ↔ Chính Trị Đảng Phái Tại Hoa Kỳ",
+   "author": "Marjorie Randon Hershey"
+  },
+  {
+   "id": "so-tay-sua-loi",
+   "title": "Sổ Tay Sửa Lỗi Hành Văn",
+   "author": "Cao Xuân Hạo, Trần Thị Tuyết Mai"
+  },
+  {
+   "id": "tu-cau-sai",
+   "title": "Từ Câu Sai Đến Câu Hay",
+   "author": "Nguyễn Đức Dân"
+  },
+  {
+   "id": "noi-oan",
+   "title": "Nỗi Oan Thì, Là, Mà",
+   "author": "Nguyễn Đức Dân"
+  },
+  {
+   "id": "test-notebooklm",
+   "title": "Thử nghiệm NotebookLM với Một Đời Không Đủ"
+  },
+  {
+   "id": "test-claude",
+   "title": "Thử nghiệm Claude với bài Một câu chuyện, hai cách kể"
+  },
+  {
+   "id": "bien-tap",
+   "title": "Góp ý của Tổng biên tập dự án"
+  },
+  {
+   "id": "there-there",
+   "title": "There There ↔ Không Nhà",
+   "author": "Tommy Orange; Phan Thu Hà dịch"
+  },
+  {
+   "id": "ashfall-1",
+   "title": "Ashfall ↔ Tàn Tro 1",
+   "author": "Mike Mullin"
+  },
+  {
+   "id": "girl-moon",
+   "title": "The Girl Who Drank the Moon ↔ Cô Bé Uống Ánh Trăng",
+   "author": "Kelly Barnhill; Hồng Quyên dịch"
+  },
+  {
+   "id": "big-picture",
+   "title": "The Big Picture ↔ Một Đời Không Đủ",
+   "author": "Douglas Kennedy"
+  },
+  {
+   "id": "huong-sac",
+   "title": "Hương Sắc Trong Vườn Văn",
+   "author": "Nguyễn Hiến Lê"
+  },
+  {
+   "id": "van-pham",
+   "title": "Văn Phạm Việt Nam Giản Dị Và Thực Dụng",
+   "author": "Bùi Đức Tịnh"
+  },
+  {
+   "id": "hoang-phe",
+   "title": "Từ Điển Tiếng Việt",
+   "author": "Hoàng Phê chủ biên"
+  }
+ ],
+ "rules": [
+  {
+   "id": "CB-1",
+   "pillar": "can-bang",
+   "title": "Bỏ “Việc…” khi chỉ để danh từ hoá",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Đừng mở câu bằng “Việc + động từ” chỉ để biến động từ thành chủ ngữ. Dùng thẳng động từ hoặc nêu rõ ai làm.",
+   "examples": [
+    {
+     "bad": "Việc đọc sách mỗi ngày giúp bạn tập trung hơn.",
+     "good": "Đọc sách mỗi ngày giúp bạn tập trung hơn."
+    },
+    {
+     "bad": "Bà nhớ mùa lụt ấy giống như việc người ta nhớ một vết sẹo.",
+     "good": "Bà nhớ mùa lụt ấy như người ta nhớ một vết sẹo."
+    }
+   ],
+   "exceptions": [
+    "“Việc này”, “việc nhà”, “việc làm” là danh từ thật, giữ nguyên."
+   ],
+   "detect": [
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Việc)\\s+(?!này\\b|đó\\b|ấy\\b|kia\\b|gì\\b|nào\\b|nhà\\b|làm\\b|nước\\b|công\\b|riêng\\b|chung\\b)\\w+",
+     "severity": "warning",
+     "message": "“Việc…” đầu câu thường thừa, thử dùng thẳng động từ."
+    },
+    {
+     "pattern": "\\b(?:giống như|giống|cũng như) việc\\b",
+     "severity": "hint",
+     "message": "So sánh thường không cần “việc”, thử “như…”."
+    }
+   ],
+   "keywords": [
+    "việc",
+    "danh từ hoá",
+    "nominalization"
+   ],
+   "preset": {
+    "full": "Bỏ “Việc…” ở đầu câu, dùng thẳng động từ: “Đọc sách mỗi ngày giúp bạn tập trung hơn.”",
+    "short": "Bỏ “Việc…” đầu câu, bị động dịch thô (“được xem là”, “được thực hiện bởi”), từ đệm thừa (“ít nhất ở một mức độ nào đó”)."
+   },
+   "sources": [
+    "party-politics",
+    "ashfall-1"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-2",
+   "pillar": "can-bang",
+   "title": "Bỏ bị động dịch thô",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Tránh “được xem là”, “được thực hiện bởi”. Đưa người làm lên làm chủ ngữ, hoặc dùng “là”.",
+   "examples": [
+    {
+     "bad": "Khảo sát được thực hiện bởi nhóm sinh viên năm cuối.",
+     "good": "Nhóm sinh viên năm cuối thực hiện khảo sát."
+    },
+    {
+     "bad": "Huế được xem là thành phố của những cơn mưa dài.",
+     "good": "Huế là thành phố của những cơn mưa dài."
+    },
+    {
+     "bad": "Bọn em chỉ làm điều được bảo.",
+     "good": "Bọn em chỉ làm theo lời dặn thôi.",
+     "note": "do what we’re told"
+    }
+   ],
+   "exceptions": [
+    "“Được” đệm nhịp trong văn nói vẫn giữ, xem CB-13.",
+    "Khi cần nói rõ đó chỉ là đánh giá của người khác, dùng “nhiều người xem… là…”."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bđược (?:xem|coi) (?:là|như)\\b",
+     "severity": "warning",
+     "message": "Bị động dịch thô, thử dùng “là” hoặc nêu ai xem như vậy."
+    },
+    {
+     "pattern": "\\bđược\\s+(?:\\w+\\s+){1,3}bởi\\b",
+     "severity": "warning",
+     "message": "“được… bởi” là khuôn bị động tiếng Anh, đưa người làm lên đầu câu."
+    },
+    {
+     "pattern": "\\b(?:điều|việc|những gì)\\s+(?:\\w+\\s+){0,3}được bảo\\b",
+     "severity": "warning",
+     "message": "“Điều được bảo” dịch sát “what we’re told”, thử “làm theo lệnh”, “làm theo lời dặn”."
+    }
+   ],
+   "keywords": [
+    "được bảo",
+    "what we're told",
+    "được xem là",
+    "được coi là",
+    "được thực hiện bởi",
+    "bị động",
+    "passive",
+    "is considered"
+   ],
+   "preset": {
+    "full": "Bỏ bị động dịch thô (“được xem là”, “được thực hiện bởi”): dùng “là” hoặc đưa người làm lên đầu câu."
+   },
+   "sources": [
+    "party-politics",
+    "girl-moon"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-3",
+   "pillar": "can-bang",
+   "title": "Bỏ từ đệm rào đón vô nghĩa, giữ khi có chủ đích ngữ cảnh",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Chỉ bỏ những cụm rào đón dịch sát vô nghĩa như “ít nhất ở một mức độ nào đó” hoặc “bằng cách” khi nói thẳng được. Giữ “ở một mức độ nào đó” khi người viết cố ý trung hoà hai luồng ý kiến, xoa dịu, hoặc mở đường cho vế phản biện (“Nhưng…”, “Tuy nhiên…”, “Thế nhưng…”).",
+   "examples": [
+    {
+     "bad": "Nhóm tình nguyện có tham gia dự án ít nhất ở một mức độ nào đó.",
+     "good": "Nhóm tình nguyện có tham gia dự án ở những mức độ khác nhau.",
+     "note": "Rào đón thừa, không thêm ý nghĩa."
+    },
+    {
+     "good": "Ở một mức độ nào đó, cả hai bên đều có lý. Thế nhưng chúng ta vẫn cần một hướng thứ ba.",
+     "note": "Giữ lại vì cụm này giúp xoa dịu hai bên và mở ý phản biện."
+    }
+   ],
+   "exceptions": [
+    "Giữ “ở một mức độ nào đó” trong ngữ cảnh ngoại giao, dung hoà hai quan điểm hoặc mở đầu một vế phản biện."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bít nhất ở một mức độ nào đó\\b",
+     "severity": "hint",
+     "message": "Cụm rào đón “ít nhất ở một mức độ nào đó” thường thừa; xem có thể bỏ hoặc nói cụ thể hơn không."
+    }
+   ],
+   "keywords": [
+    "ở một mức độ nào đó",
+    "bằng cách",
+    "to some extent",
+    "at least to some degree",
+    "dung hoà"
+   ],
+   "preset": {
+    "full": "Chỉ bỏ từ đệm khi thật sự thừa (“ít nhất ở một mức độ nào đó”, “bằng cách”); giữ “ở một mức độ nào đó” nếu đang dung hoà hai bên hoặc mở ý phản biện."
+   },
+   "sources": [
+    "party-politics",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-4",
+   "pillar": "can-bang",
+   "title": "Phá cụm xen giữa câu",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Đừng chèn cụm phụ cắt đôi câu như “, ở một bên, … ở phía bên kia,”. Chuyển cụm đó ra đầu hoặc cuối câu, hoặc tách câu.",
+   "examples": [
+    {
+     "bad": "Cuộc tranh luận diễn ra giữa, ở một bên, phụ huynh và, ở phía bên kia, nhà trường.",
+     "good": "Cuộc tranh luận diễn ra giữa phụ huynh và nhà trường."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": ",\\s*ở (?:một bên|phía bên kia)\\s*,",
+     "severity": "warning",
+     "message": "Cụm xen giữa dịch từ “on the one hand… on the other”, viết liền lại."
+    }
+   ],
+   "keywords": [
+    "ở một bên",
+    "ở phía bên kia",
+    "on the one hand",
+    "xen giữa"
+   ],
+   "preset": {
+    "full": "Không chèn cụm xen giữa kiểu “, ở một bên, … ở phía bên kia,”."
+   },
+   "sources": [
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-5",
+   "pillar": "can-bang",
+   "title": "Thay cụm Hán-Việt trừu tượng nặng nề",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Khi có từ quen thuộc nói được cùng ý thì dùng từ đó, đừng chồng các từ Hán-Việt trừu tượng.",
+   "examples": [
+    {
+     "bad": "Tinh thần ấy bao hàm và thẩm thấu mọi sinh hoạt của làng.",
+     "good": "Tinh thần ấy có mặt trong mọi sinh hoạt của làng."
+    }
+   ],
+   "exceptions": [
+    "Thuật ngữ chuyên ngành đã ổn định thì giữ."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bbao hàm và thẩm thấu\\b",
+     "severity": "warning",
+     "message": "Cụm Hán-Việt nặng, thử “có mặt trong”, “thấm vào”."
+    }
+   ],
+   "keywords": [
+    "hán việt",
+    "trừu tượng",
+    "bao hàm",
+    "thẩm thấu"
+   ],
+   "preset": {
+    "full": "Có từ quen thuộc nói được cùng ý thì dùng, đừng chồng từ Hán-Việt trừu tượng."
+   },
+   "sources": [
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-6",
+   "pillar": "can-bang",
+   "title": "Tránh lạm dụng dấu gạch ngang dài",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Đừng dùng dấu “—” để nối vế. Dùng dấu phẩy, dấu hai chấm, từ nối hoặc tách câu.",
+   "examples": [
+    {
+     "bad": "Anh ấy chọn ở lại — một quyết định không dễ dàng.",
+     "good": "Anh ấy chọn ở lại, dù quyết định đó không dễ dàng."
+    }
+   ],
+   "exceptions": [
+    "Gạch đầu dòng lời thoại trong truyện."
+   ],
+   "detect": [
+    {
+     "pattern": "(?<=\\S)[ \\t]*—",
+     "severity": "warning",
+     "message": "Dấu “—” giữa câu, thử dấu phẩy, dấu hai chấm hoặc tách câu."
+    }
+   ],
+   "keywords": [
+    "—",
+    "gạch ngang",
+    "em dash"
+   ],
+   "preset": {
+    "full": "Không dùng dấu gạch ngang dài (—) để nối vế, thay bằng dấu phẩy, từ nối hoặc tách câu.",
+    "short": "Không nối vế bằng dấu gạch ngang dài (—)."
+   },
+   "sources": [
+    "test-claude"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-7",
+   "pillar": "can-bang",
+   "title": "Giữ “thứ” khi nói thứ tự",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Nói thứ tự thì giữ chữ “thứ”. “Sự kiện ba” nghe như nhãn ghi chú, không phải một câu văn.",
+   "examples": [
+    {
+     "bad": "Đến sự kiện ba, người đọc mới hiểu vì sao cô bỏ đi.",
+     "good": "Đến sự kiện thứ ba, người đọc mới hiểu vì sao cô bỏ đi."
+    }
+   ],
+   "exceptions": [
+    "“Chương ba”, “bước hai”, “phần một” là cách gọi quen thuộc, không cần “thứ”."
+   ],
+   "detect": [
+    {
+     "pattern": "\\b(?:sự kiện|câu chuyện|nguyên nhân|lý do) (?:hai|ba|bốn|năm|sáu)\\b",
+     "severity": "hint",
+     "message": "Nếu đang nói thứ tự thì thêm “thứ”."
+    }
+   ],
+   "keywords": [
+    "thứ",
+    "thứ ba",
+    "thứ tự",
+    "ordinal"
+   ],
+   "preset": {
+    "full": "Giữ “thứ” khi nói thứ tự: “sự kiện thứ ba”, không viết “sự kiện ba”.",
+    "short": "Giữ đủ hư từ: “sự kiện thứ ba”, “từ một đến năm”, “giữa hai mẹ con”, “đó là…”."
+   },
+   "sources": [
+    "test-claude",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-8",
+   "pillar": "can-bang",
+   "title": "Giữ cặp giới từ “từ… đến…”, “giữa”",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Giữ trọn cặp “từ… đến…” và chữ “giữa” khi nói về quan hệ hai bên.",
+   "examples": [
+    {
+     "bad": "Đánh số một đến năm.",
+     "good": "Đánh số từ một đến năm."
+    },
+    {
+     "bad": "Hai mẹ con đã xảy ra chuyện gì?",
+     "good": "Giữa hai mẹ con đã xảy ra chuyện gì?"
+    }
+   ],
+   "keywords": [
+    "từ đến",
+    "giữa",
+    "giới từ"
+   ],
+   "preset": {
+    "full": "Giữ trọn cặp giới từ: “từ một đến năm”, “giữa hai mẹ con đã xảy ra chuyện gì?”."
+   },
+   "sources": [
+    "test-claude",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-9",
+   "pillar": "can-bang",
+   "title": "Dùng “đã”, “sẽ” khi cần rõ thời điểm",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Giữ “đã”, “sẽ” khi câu cần làm rõ mốc thời gian. Bỏ “đã” khi cả câu đã ngầm ý quá khứ.",
+   "examples": [
+    {
+     "bad": "Một xấp thư mà bà đã viết nhưng chưa gửi.",
+     "good": "Một xấp thư mà bà viết nhưng chưa gửi.",
+     "note": "“Chưa gửi” đã đủ cho biết thư viết rồi."
+    },
+    {
+     "good": "Người đọc đã biết kết cục nên sẽ thắc mắc vì sao cô ở lại."
+    }
+   ],
+   "keywords": [
+    "đã",
+    "sẽ",
+    "đang",
+    "thì quá khứ",
+    "tense"
+   ],
+   "preset": {
+    "full": "Giữ “đã”, “sẽ” khi cần rõ thời điểm, bỏ “đã” khi câu đã ngầm ý quá khứ: “một xấp thư mà bà viết nhưng chưa gửi”.",
+    "short": "Bỏ “đã” khi câu đã ngầm ý quá khứ."
+   },
+   "sources": [
+    "test-claude",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-10",
+   "pillar": "can-bang",
+   "title": "Giữ “là” và câu tròn chủ vị",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Khi định nghĩa hay kết luận, giữ “là” hoặc “đó là” để câu đủ chủ vị.",
+   "examples": [
+    {
+     "bad": "Hai thứ tự trùng nhau: phim tuyến tính.",
+     "good": "Hai thứ tự trùng nhau thì đó là phim tuyến tính."
+    },
+    {
+     "good": "Cháu ghé để nhắn cậu là tối nay bà về trễ.",
+     "note": "“Là” nối lời nhắn cho mềm."
+    }
+   ],
+   "keywords": [
+    "là",
+    "đó là",
+    "định nghĩa",
+    "chủ vị"
+   ],
+   "preset": {
+    "full": "Giữ “là” khi định nghĩa: “Hai thứ tự trùng nhau thì đó là phim tuyến tính.”"
+   },
+   "sources": [
+    "test-claude",
+    "noi-oan"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-11",
+   "pillar": "can-bang",
+   "title": "Giữ đúng điểm nhìn, bớt chữ “của”",
+   "kind": "voice",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Kể ở ngôi thứ ba thì dùng “bà”, “mẹ cô”, “mẹ Lan”. Viết “mẹ” đứng một mình dễ lệch thành lời nhân vật. Quan hệ thân thuộc không cần “của”.",
+   "examples": [
+    {
+     "bad": "Mẹ của Lan cất xấp thư vào ngăn kéo.",
+     "good": "Mẹ Lan cất xấp thư vào ngăn kéo."
+    },
+    {
+     "bad": "Lan mở ngăn kéo và thấy thư mẹ viết.",
+     "good": "Lan mở ngăn kéo và thấy thư mẹ cô viết.",
+     "note": "Người kể đứng ngoài câu chuyện."
+    }
+   ],
+   "exceptions": [
+    "Lời thoại, hoặc đoạn cố ý kể theo giọng nhân vật."
+   ],
+   "detect": [
+    {
+     "pattern": "\\b(?:mẹ|bố|cha|anh trai|chị gái|em trai|em gái) của (?-i:[A-ZĐÂÁÀẢÃẠÊÔƠƯ])\\w*",
+     "severity": "hint",
+     "message": "Quan hệ thân thuộc thường bỏ được “của”: “mẹ Lan”."
+    }
+   ],
+   "keywords": [
+    "của",
+    "mẹ",
+    "mẹ của",
+    "bà",
+    "ngôi thứ ba",
+    "pov",
+    "điểm nhìn"
+   ],
+   "preset": {
+    "full": "Giữ đúng điểm nhìn: kể ở ngôi thứ ba thì viết “bà”, “mẹ cô”, “mẹ Lan”, không để “mẹ” đứng trơ trọi và không viết “mẹ của Lan”.",
+    "short": "Kể ngôi thứ ba: “bà”, “mẹ cô”, “mẹ Lan”, không viết “mẹ” trơ trọi hay “mẹ của Lan”."
+   },
+   "sources": [
+    "test-claude",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-12",
+   "pillar": "can-bang",
+   "title": "Tránh lặp hai câu song song theo công thức",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Hai câu liền nhau cùng khuôn “Nếu… thì…” nên gộp thành một câu, nối bằng “còn”.",
+   "examples": [
+    {
+     "bad": "Nếu hai thứ tự trùng nhau thì đó là phim tuyến tính. Nếu hai thứ tự lệch nhau thì đó là phim phi tuyến tính.",
+     "good": "Hai thứ tự trùng nhau thì đó là phim tuyến tính, còn lệch nhau thì là phim phi tuyến tính."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "\\bNếu (\\w+ \\w+)[^.!?]*[.!?]\\s+Nếu \\1\\b",
+     "severity": "hint",
+     "message": "Hai câu “Nếu…” cùng khuôn, thử gộp bằng “còn”."
+    }
+   ],
+   "keywords": [
+    "nếu",
+    "còn",
+    "song song",
+    "lặp cấu trúc"
+   ],
+   "preset": {
+    "full": "Hai câu cùng khuôn đứng liền nhau thì gộp lại bằng “còn”: “trùng nhau thì đó là phim tuyến tính, còn lệch nhau thì là phim phi tuyến tính”."
+   },
+   "sources": [
+    "test-claude",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-13",
+   "pillar": "can-bang",
+   "title": "“Được” và dấu phẩy: văn viết khác văn nói",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Văn viết có dấu phẩy thì bỏ “được”. Văn nói và bài giảng thì bỏ dấu phẩy, giữ “được” cho mềm nhịp. Không đặt dấu phẩy ngay trước “được”.",
+   "examples": [
+    {
+     "bad": "Năm sự kiện, được xếp theo đúng thứ tự thời gian.",
+     "good": "Năm sự kiện, xếp theo đúng thứ tự thời gian.",
+     "note": "Văn viết."
+    },
+    {
+     "good": "Năm sự kiện được xếp theo đúng thứ tự thời gian.",
+     "note": "Văn nói, bài giảng."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": ",\\s*được\\s+(?!không\\b|chứ\\b|chưa\\b|rồi\\b|thôi\\b|cái\\b)\\w+",
+     "severity": "hint",
+     "message": "Có dấu phẩy thì thường bỏ “được”, giữ “được” thì bỏ dấu phẩy."
+    }
+   ],
+   "keywords": [
+    "được",
+    "dấu phẩy",
+    "được xếp"
+   ],
+   "preset": {
+    "full": "Văn viết có dấu phẩy thì bỏ “được” (“năm sự kiện, xếp theo đúng thứ tự”), văn nói thì giữ “được” và bỏ dấu phẩy (“năm sự kiện được xếp theo đúng thứ tự”).",
+    "short": "Không đặt dấu phẩy ngay trước “được”."
+   },
+   "sources": [
+    "test-claude",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-14",
+   "pillar": "can-bang",
+   "title": "Giữ “mà” để chuyển ý cho mềm",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Trong câu kể, “mà” nối danh từ với phần bổ nghĩa giúp câu mềm hơn. Đừng cắt chỉ vì nghĩ nó thừa.",
+   "examples": [
+    {
+     "bad": "Một xấp thư bà viết chưa gửi.",
+     "good": "Một xấp thư mà bà viết nhưng chưa gửi."
+    }
+   ],
+   "exceptions": [
+    "“Mà” mang hàm ý ngược kỳ vọng thì theo HT-2."
+   ],
+   "keywords": [
+    "mà",
+    "chuyển mềm"
+   ],
+   "preset": {
+    "full": "Trong câu kể, giữ “mà” cho mềm khi nối danh từ với phần bổ nghĩa."
+   },
+   "sources": [
+    "bien-tap",
+    "noi-oan"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-15",
+   "pillar": "can-bang",
+   "title": "Xưng hô nhất quán theo đối tượng",
+   "kind": "voice",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Trao đổi một với một thì “mình – bạn”, giảng bài hay chia sẻ với nhóm thì “mình – các bạn”. Đã chọn thì giữ đến hết bài.",
+   "examples": [
+    {
+     "bad": "Mình sẽ giải thích cho các bạn. Quý vị hãy xem hình đầu tiên.",
+     "good": "Mình sẽ giải thích cho các bạn. Các bạn xem hình đầu tiên nhé."
+    },
+    {
+     "bad": "Mẹ để con rửa bát cho. Tôi rảnh mà.",
+     "good": "Mẹ để con rửa bát cho. Con rảnh mà.",
+     "note": "Lời thoại của cùng một nhân vật."
+    }
+   ],
+   "exceptions": [
+    "Nhân vật đổi xưng hô có chủ ý, như lúc giận mẹ mà xưng “tôi”.",
+    "Email và tin nhắn công việc xưng hô theo vai: “em – anh/chị”, “bên em – anh/chị”.",
+    "Người dùng đã chọn cách xưng hô khác thì theo người dùng."
+   ],
+   "keywords": [
+    "xưng hô",
+    "mình",
+    "bạn",
+    "các bạn",
+    "đại từ"
+   ],
+   "preset": {
+    "full": "Xưng hô nhất quán: “mình – bạn” khi trao đổi một với một, “mình – các bạn” khi giảng bài, theo vai (“em – anh/chị”) trong email công việc, trừ khi người dùng xưng hô khác.",
+    "short": "Xưng hô nhất quán: “mình – bạn”, giảng bài “mình – các bạn”, email theo vai."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-16",
+   "pillar": "can-bang",
+   "title": "Gọi nhóm người theo quan hệ",
+   "kind": "voice",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“We”, “they” không phải lúc nào cũng là “chúng tôi”, “họ”. Khi biết họ là gì của nhau, gọi theo quan hệ: “mẹ con tôi”, “hai anh em”, “vợ chồng họ”.",
+   "examples": [
+    {
+     "bad": "Tôi ở với bố. Chúng tôi ít khi nói chuyện.",
+     "good": "Tôi ở với bố. Bố con tôi ít khi nói chuyện."
+    },
+    {
+     "bad": "Anh ấy và vợ rất hợp nhau, họ mở chung một tiệm bánh nhỏ.",
+     "good": "Vợ chồng anh ấy rất hợp nhau, mở chung một tiệm bánh nhỏ."
+    }
+   ],
+   "exceptions": [
+    "Nhóm không có quan hệ thân thuộc, hoặc văn bản học thuật."
+   ],
+   "keywords": [
+    "we",
+    "they",
+    "chúng tôi",
+    "họ",
+    "mẹ con tôi",
+    "hai anh em",
+    "vợ chồng",
+    "đại từ"
+   ],
+   "preset": {
+    "full": "Gọi nhóm người theo quan hệ khi đã rõ: “bố con tôi”, “hai anh em”, “vợ chồng họ”, thay vì lặp “chúng tôi”, “họ”."
+   },
+   "sources": [
+    "ashfall-1"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-17",
+   "pillar": "can-bang",
+   "title": "Đưa điều quan trọng lên đầu câu",
+   "kind": "voice",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Tiếng Anh nhấn bằng ngữ điệu hay bằng chữ “alone”, “only” giữa câu. Tiếng Việt thường đưa hẳn điều cần nhấn lên đầu.",
+   "examples": [
+    {
+     "bad": "Tôi thức một mình trong căn nhà đêm đó.",
+     "good": "Đêm đó, cả nhà chỉ có mình tôi còn thức."
+    },
+    {
+     "bad": "Tôi tin chị ấy nhất trong cả nhóm.",
+     "good": "Cả nhóm, tôi tin chị ấy nhất."
+    }
+   ],
+   "exceptions": [
+    "Câu thứ hai trong mỗi cặp chỉ hơn khi thật sự cần nhấn."
+   ],
+   "keywords": [
+    "nhấn mạnh",
+    "trọng tâm",
+    "chỉ có mình",
+    "alone",
+    "only"
+   ],
+   "preset": {
+    "full": "Cần nhấn điều gì thì đưa lên đầu câu: “Cả nhóm, tôi tin chị ấy nhất.”"
+   },
+   "sources": [
+    "ashfall-1"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-18",
+   "pillar": "can-bang",
+   "title": "Không tự bịa ngày tháng, số liệu",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền.",
+   "examples": [
+    {
+     "bad": "Em xin nghỉ thứ Năm, ngày 24/04.",
+     "good": "Em xin nghỉ thứ Năm, ngày [ngày].",
+     "note": "Đề chỉ cho biết thứ Năm."
+    }
+   ],
+   "exceptions": [
+    "Chi tiết hư cấu trong truyện, hoặc ví dụ minh hoạ tự đặt trong bài giảng."
+   ],
+   "keywords": [
+    "bịa",
+    "ngày tháng",
+    "số liệu",
+    "ngoặc vuông",
+    "placeholder",
+    "hallucination"
+   ],
+   "preset": {
+    "full": "Không tự bịa ngày tháng, số liệu không có trong đề, thiếu thì để ngoặc vuông: [ngày].",
+    "short": "Không bịa ngày tháng, số liệu, thiếu thì để [ngày]."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CB-19",
+   "pillar": "can-bang",
+   "title": "Giữ trọn cụm từ cố định quen tai",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Khi rút gọn câu, đừng bớt chữ trong cụm từ cố định. “Thuở ban đầu” cắt thành “thuở đầu” thì câu cụt và hụt nhịp.",
+   "examples": [
+    {
+     "bad": "Cô nhớ lại những buổi chiều vui đùa thuở đầu.",
+     "good": "Cô nhớ lại những buổi chiều vui đùa thuở ban đầu."
+    }
+   ],
+   "exceptions": [
+    "Thơ có ràng buộc số tiếng, hoặc tiêu đề rất ngắn, miễn đọc lên vẫn thuận tai."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bthuở đầu\\b",
+     "severity": "hint",
+     "message": "“Thuở đầu” hơi cụt, thường viết trọn “thuở ban đầu”."
+    }
+   ],
+   "keywords": [
+    "thuở đầu",
+    "thuở ban đầu",
+    "cụm từ cố định",
+    "nhịp câu"
+   ],
+   "preset": {
+    "full": "Giữ trọn cụm từ cố định: “thuở ban đầu”, không rút thành “thuở đầu”."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-1",
+   "pillar": "hu-tu",
+   "title": "“Có/thôi” ngụ ý ít, “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Đứng trước hoặc sau con số, “có” và “thôi” cho thấy người nói thấy ít hay rẻ; “những” và “cơ / cơ đấy” (miền Nam: “tới” và “lận”) cho thấy họ thấy nhiều hay đắt. Giữ nhất quán một vùng trong cùng câu, không trộn lẫn.",
+   "examples": [
+    {
+     "good": "Vé xem phim có 50 nghìn thôi.",
+     "note": "Miền Bắc: người nói thấy rẻ."
+    },
+    {
+     "good": "Vé xem phim những 200 nghìn cơ.",
+     "note": "Miền Bắc: người nói thấy đắt."
+    },
+    {
+     "good": "Vé xem phim có 50 ngàn thôi.",
+     "note": "Miền Nam: người nói thấy rẻ."
+    },
+    {
+     "good": "Vé xem phim tới 200 ngàn lận.",
+     "note": "Miền Nam: người nói thấy mắc."
+    }
+   ],
+   "exceptions": [
+    "Giữ thống nhất từ vùng miền: Bắc (nghìn, những, cơ, đắt) hoặc Nam (ngàn, tới, lận, mắc), không trộn kiểu “200 nghìn lận”."
+   ],
+   "keywords": [
+    "có",
+    "thôi",
+    "những",
+    "cơ",
+    "tới",
+    "lận",
+    "nghìn",
+    "ngàn",
+    "đắt",
+    "mắc",
+    "số lượng",
+    "vùng miền"
+   ],
+   "preset": {
+    "full": "Chọn hư từ theo thái độ với con số: “có/thôi” ngụ ý ít; “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều. Giữ nhất quán Bắc/Nam trong cùng đoạn.",
+    "short": "Để ý sắc thái: “có/thôi” ít, “những/cơ” (Nam: “tới/lận”) nhiều, “bị” không mong muốn, “được” đáng mừng."
+   },
+   "sources": [
+    "tu-cau-sai",
+    "noi-oan",
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-2",
+   "pillar": "hu-tu",
+   "title": "“Mà” có thể ngầm chê",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“X mà Y” thường ngầm bảo rằng X vốn không được Y. Khi khen hay quảng cáo, chữ “mà” dễ biến lời khen thành lời chê.",
+   "examples": [
+    {
+     "bad": "Hàng Việt mà bền.",
+     "good": "Hàng Việt bền.",
+     "note": "Câu đầu ngầm bảo hàng Việt vốn không bền."
+    }
+   ],
+   "exceptions": [
+    "Khi thật sự muốn nói điều trái với kỳ vọng: “Trời mưa mà nó vẫn đi.”"
+   ],
+   "detect": [
+    {
+     "pattern": "\\b(?:thuốc|hàng|đồ|sản phẩm)\\s+\\w+\\s+mà\\s+(?:lại\\s+)?(?:hiệu quả|tốt|bền|ngon|đẹp|xịn)\\b",
+     "severity": "hint",
+     "message": "“Mà” ở đây ngầm chê, xem có đúng ý không."
+    }
+   ],
+   "keywords": [
+    "mà",
+    "phản quảng cáo",
+    "hàm ý",
+    "ngược kỳ vọng"
+   ],
+   "preset": {
+    "full": "Cẩn thận với “mà” khi khen: “hàng Việt mà bền” ngầm bảo hàng Việt vốn không bền.",
+    "short": "Đừng dùng “mà” khi khen (“hàng Việt mà bền” là ngầm chê)."
+   },
+   "sources": [
+    "tu-cau-sai",
+    "noi-oan"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-3",
+   "pillar": "hu-tu",
+   "title": "“Bị” và “được” cho biết người viết đứng về phía nào",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“Bị” coi sự việc là không mong muốn, “được” coi là đáng mừng. Chọn theo phía mà câu văn đứng về.",
+   "examples": [
+    {
+     "good": "Đội nhà bị gỡ hoà ở phút cuối.",
+     "note": "Tiếc cho đội nhà."
+    },
+    {
+     "good": "Đội khách gỡ hoà được ở phút cuối.",
+     "note": "Mừng cho đội khách."
+    }
+   ],
+   "keywords": [
+    "bị",
+    "được",
+    "thái độ"
+   ],
+   "preset": {
+    "full": "“Bị” coi sự việc là không mong muốn, “được” coi là đáng mừng. Chọn theo phía mà câu văn đứng về."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-4",
+   "pillar": "hu-tu",
+   "title": "“Chỉ còn” nhấn ít, “đã… đến” nhấn nhiều",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Cùng một sự thật, “chỉ còn” hướng người đọc vào phần ít còn lại, “đã… đến” hướng vào phần nhiều đã đạt.",
+   "examples": [
+    {
+     "good": "Chỉ còn hai chương chưa đọc.",
+     "note": "Nhấn phần còn ít."
+    },
+    {
+     "good": "Đã đọc đến mười tám chương.",
+     "note": "Nhấn phần đã nhiều."
+    }
+   ],
+   "keywords": [
+    "chỉ còn",
+    "đã đến",
+    "nhấn mạnh"
+   ],
+   "preset": {
+    "full": "“Chỉ còn” nhấn phần ít còn lại, “đã… đến” nhấn phần nhiều đã đạt."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-5",
+   "pillar": "hu-tu",
+   "title": "Đừng tuỳ tiện cắt “lại, thì, là, mà”",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“Lại” có thể báo việc đã từng xảy ra hoặc trái lẽ thường. “Thì, là, mà” giữ nhịp và quan hệ giữa các vế. Chỉ bỏ khi đọc lên thấy nghĩa và nhịp vẫn nguyên.",
+   "examples": [
+    {
+     "good": "Mùa lũ lại về.",
+     "note": "Ngầm báo năm trước cũng có lũ."
+    },
+    {
+     "good": "Càng khuyên nó lại càng lì.",
+     "note": "Trái với lẽ thường."
+    }
+   ],
+   "keywords": [
+    "lại",
+    "thì",
+    "là",
+    "mà",
+    "tiền giả định",
+    "lặp từ"
+   ],
+   "preset": {
+    "full": "Không cắt “lại, thì, là, mà” chỉ vì sợ lặp, vì bỏ đi có thể mất nhịp hoặc sai nghĩa.",
+    "short": "Không cắt “thì, là, mà, lại” chỉ vì sợ lặp từ."
+   },
+   "sources": [
+    "noi-oan",
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-6",
+   "pillar": "hu-tu",
+   "title": "Hỏi “để làm gì” đáp “để”, hỏi “vì sao” đáp “vì”",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Câu trả lời phải khớp từ hỏi: mục đích thì dùng “để”, nguyên nhân thì dùng “vì”.",
+   "examples": [
+    {
+     "bad": "Ghi nhật ký để làm gì? Vì nhớ lâu hơn.",
+     "good": "Ghi nhật ký để làm gì? Để nhớ lâu hơn."
+    }
+   ],
+   "keywords": [
+    "để làm gì",
+    "vì sao",
+    "tại sao",
+    "để",
+    "vì"
+   ],
+   "preset": {
+    "full": "Hỏi mục đích thì đáp bằng “để”, hỏi nguyên nhân thì đáp bằng “vì”."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-7",
+   "pillar": "hu-tu",
+   "title": "Đừng ý nào cũng chuyển bằng “Tuy nhiên,”",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“However” không phải lúc nào cũng là “Tuy nhiên,”. Văn kể, văn nói thử “Có điều,”, “Nhưng…”, “Chỉ có cái là…” cho mềm.",
+   "examples": [
+    {
+     "bad": "Quán này ngon. Tuy nhiên, chờ hơi lâu. Tuy nhiên, tôi vẫn ghé mỗi tuần.",
+     "good": "Quán này ngon. Có điều, chờ hơi lâu. Nhưng tôi vẫn ghé mỗi tuần."
+    }
+   ],
+   "exceptions": [
+    "Chính luận, học thuật và báo cáo giữ “Tuy nhiên,” hoặc “Nhưng…”, không dùng “Có điều,”, chỉ tránh lặp dày."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bTuy nhiên,[^\\n]{1,300}?\\bTuy nhiên,",
+     "severity": "hint",
+     "message": "“Tuy nhiên,” lặp gần nhau, thử “Có điều,”, “Nhưng…”."
+    }
+   ],
+   "keywords": [
+    "tuy nhiên",
+    "có điều",
+    "nhưng",
+    "however",
+    "chuyển ý"
+   ],
+   "preset": {
+    "full": "Đừng ý nào cũng chuyển bằng “Tuy nhiên,”. “Có điều,” chỉ dùng trong văn kể, văn nói, không đưa vào chính luận, học thuật."
+   },
+   "sources": [
+    "ashfall-1"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-8",
+   "pillar": "hu-tu",
+   "title": "Tiểu từ cuối câu làm lời nói có hồn",
+   "kind": "keep",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Lời thoại, độc thoại nội tâm và lời giảng cần “nào, nhé, đây, quá, mà, chứ” để nghe ra thái độ. Chọn theo người nói và người nghe, đừng câu nào cũng gắn. Văn học thuật, chính luận thì hầu như không dùng.",
+   "examples": [
+    {
+     "bad": "“Đứng yên, con trai!”",
+     "good": "“Đứng yên nào, con!”"
+    },
+    {
+     "bad": "Căn phòng này. Tôi ghét nó.",
+     "good": "Như căn phòng này đây. Giờ tôi ghét nó quá."
+    }
+   ],
+   "keywords": [
+    "nào",
+    "nhé",
+    "đây",
+    "quá",
+    "nữa",
+    "chứ",
+    "tiểu từ",
+    "tình thái",
+    "lời thoại"
+   ],
+   "preset": {
+    "full": "Lời thoại, độc thoại nội tâm và lời giảng nên có tiểu từ cuối câu (“nào, nhé, đây, quá”) hợp người nói, nhưng đừng câu nào cũng gắn. Văn học thuật thì tránh."
+   },
+   "sources": [
+    "girl-moon",
+    "big-picture"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-9",
+   "pillar": "hu-tu",
+   "title": "“Chúng ta” gộp người nghe, “chúng tôi” thì không",
+   "kind": "nuance",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“We” có hai nghĩa. “Chúng ta” tính cả người nghe, “chúng tôi” (hay “bên em”, “tụi mình”) chỉ nói về phía người nói. Trước khi viết, hỏi: người nghe có cùng làm việc này không?",
+   "examples": [
+    {
+     "bad": "Cảm ơn bạn đã góp ý, chúng ta sẽ phản hồi kết quả vào ngày mai.",
+     "good": "Cảm ơn bạn đã góp ý, chúng tôi sẽ phản hồi kết quả vào ngày mai.",
+     "note": "Khách không cùng đi phản hồi."
+    },
+    {
+     "bad": "Chúng tôi cùng xem lại bài hôm trước nhé các bạn.",
+     "good": "Chúng ta cùng xem lại bài hôm trước nhé các bạn.",
+     "note": "Người nghe cùng xem."
+    }
+   ],
+   "keywords": [
+    "we",
+    "us",
+    "our",
+    "chúng ta",
+    "chúng tôi",
+    "bên em",
+    "tụi mình",
+    "đại từ"
+   ],
+   "preset": {
+    "full": "“Chúng ta” gộp cả người nghe, “chúng tôi” thì không: trả lời khách thì viết “chúng tôi sẽ phản hồi”, không viết “chúng ta sẽ phản hồi”."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "HT-10",
+   "pillar": "hu-tu",
+   "title": "Chọn “he/she” theo quan hệ, vùng miền và thái độ người kể",
+   "kind": "nuance",
+   "genres": [
+    "fiction"
+   ],
+   "medium": "any",
+   "statement": "Ngôi thứ ba phải chọn theo vai vế (“dì ấy”, “thím ấy”), tuổi tác, bối cảnh và thái độ người kể. “Ả ta”, “con mụ”, “gã”, “hắn” chỉ dùng khi người kể tỏ rõ thái độ. “Ảnh, chỉ, ổng, bả” dành cho lời thoại hoặc người kể giọng Nam.",
+   "examples": [
+    {
+     "bad": "Chiều nay cả nhà sang thăm dì Sáu. Cô ấy mới ốm dậy.",
+     "good": "Chiều nay cả nhà sang thăm dì Sáu. Dì ấy mới ốm dậy.",
+     "note": "Gọi đúng vai vế trong nhà."
+    },
+    {
+     "good": "Ả ta bước vào phòng khách với nụ cười hiểm độc.",
+     "note": "Người kể ra mặt ghét nhân vật."
+    },
+    {
+     "good": "“Ổng đi từ sáng, bả đâu có hay.”",
+     "note": "Lời thoại miền Nam."
+    }
+   ],
+   "exceptions": [
+    "Truyện giữ điểm nhìn khách quan thì gọi cả nhân vật phản diện bằng “cô ta”, “ông ta” hoặc bằng tên, để người đọc tự phán xét.",
+    "“Nàng” hợp truyện cổ trang, truyện hiện đại dùng “cô”, “cô ấy”."
+   ],
+   "keywords": [
+    "she",
+    "he",
+    "her",
+    "him",
+    "cô ấy",
+    "cô ta",
+    "ả ta",
+    "hắn",
+    "gã",
+    "nàng",
+    "dì ấy",
+    "vai vế",
+    "phản diện",
+    "chính diện",
+    "miền nam",
+    "bả",
+    "chỉ",
+    "ảnh",
+    "ổng"
+   ],
+   "preset": {
+    "full": "Chọn “he/she” theo vai vế (“dì ấy”), bối cảnh và thái độ người kể: “ả ta”, “gã”, “hắn” chỉ khi người kể tỏ thái độ, “ảnh, chỉ, ổng, bả” cho lời thoại hoặc người kể giọng Nam."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-1",
+   "pillar": "cu-phap",
+   "title": "Không thêm liên từ sau trạng ngữ đầu câu",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Sau trạng ngữ mở đầu bằng “qua, trong, với, theo”, vào thẳng câu chính, không thêm “cho nên”.",
+   "examples": [
+    {
+     "bad": "Qua nhiều lần thử cho nên nhóm đã tìm ra công thức.",
+     "good": "Qua nhiều lần thử, nhóm đã tìm ra công thức."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Qua|Trong|Với|Theo)\\b[^,.!?\\n]{3,60},?\\s+cho nên\\b",
+     "severity": "warning",
+     "message": "Bỏ “cho nên” sau trạng ngữ."
+    }
+   ],
+   "keywords": [
+    "cho nên",
+    "trạng ngữ",
+    "liên từ thừa"
+   ],
+   "preset": {
+    "full": "Sau trạng ngữ đầu câu không thêm liên từ: “Qua kinh nghiệm, ta thấy…”, không viết “Qua kinh nghiệm cho nên ta thấy…”.",
+    "short": "Sau trạng ngữ đầu câu không thêm liên từ thừa: “Qua kinh nghiệm, ta thấy…”."
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-2",
+   "pillar": "cu-phap",
+   "title": "Trạng ngữ không làm chủ ngữ",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“Trong/Qua/Với…” mở đầu là trạng ngữ, không thể làm chủ ngữ cho “đòi hỏi”, “cho thấy”. Bỏ giới từ hoặc thêm chủ ngữ.",
+   "examples": [
+    {
+     "bad": "Qua khảo sát cho thấy sinh viên ngủ rất ít.",
+     "good": "Khảo sát cho thấy sinh viên ngủ rất ít."
+    },
+    {
+     "bad": "Trong hoàn cảnh ấy đòi hỏi mọi người phải bình tĩnh.",
+     "good": "Hoàn cảnh ấy đòi hỏi mọi người phải bình tĩnh."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Qua|Trong|Với|Theo)\\b[^,.!?\\n]{3,60}\\s(?:đòi hỏi|cho thấy)\\b",
+     "severity": "warning",
+     "message": "Câu thiếu chủ ngữ: bỏ giới từ đầu câu hoặc thêm chủ ngữ."
+    }
+   ],
+   "keywords": [
+    "qua cho thấy",
+    "trong đòi hỏi",
+    "thiếu chủ ngữ"
+   ],
+   "preset": {
+    "full": "Trạng ngữ không làm chủ ngữ: “Khảo sát cho thấy…”, không viết “Qua khảo sát cho thấy…”.",
+    "short": "Không viết “Qua khảo sát cho thấy…” (thiếu chủ ngữ)."
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-3",
+   "pillar": "cu-phap",
+   "title": "Không nối cụm “Là…” mở đầu bằng “nên/nhưng/và”",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Cụm “Là…” mở đầu nối với câu chính bằng dấu phẩy. Muốn dùng “nên” thì đưa chủ ngữ lên trước.",
+   "examples": [
+    {
+     "bad": "Là chị cả nên Hoa phải lo cho các em.",
+     "good": "Là chị cả, Hoa phải lo cho các em."
+    },
+    {
+     "good": "Hoa là chị cả nên phải lo cho các em."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Là)\\s[^,.!?\\n]{3,60},?\\s(?:nên|nhưng)\\s",
+     "severity": "warning",
+     "message": "Thay “nên/nhưng” bằng dấu phẩy, hoặc đưa chủ ngữ lên trước “là”."
+    }
+   ],
+   "keywords": [
+    "là nên",
+    "động ngữ trạng ngữ"
+   ],
+   "preset": {
+    "full": "Cụm “Là…” mở đầu đi với dấu phẩy: “Là chị cả, Hoa phải lo cho các em” hoặc “Hoa là chị cả nên phải lo…”."
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-4",
+   "pillar": "cu-phap",
+   "title": "Không đặt “Muốn…” trước động từ gây khiến",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Sau “Muốn…” là câu có chủ ngữ của chính người muốn, không dùng “buộc”.",
+   "examples": [
+    {
+     "bad": "Muốn đậu buộc em phải ôn đều.",
+     "good": "Muốn đậu, em phải ôn đều."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Muốn)\\s[^,.!?\\n]{2,60},?\\sbuộc\\s",
+     "severity": "warning",
+     "message": "Bỏ “buộc”: “Muốn…, ta phải…”."
+    }
+   ],
+   "keywords": [
+    "muốn buộc",
+    "gây khiến"
+   ],
+   "preset": {
+    "full": "“Muốn thành công, ta phải…”, không viết “Muốn thành công buộc ta phải…”."
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-5",
+   "pillar": "cu-phap",
+   "title": "Chủ thể ngầm của trạng ngữ phải khớp chủ ngữ",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Người làm hành động trong trạng ngữ phải là chủ ngữ của vế chính. Không khớp thì đưa chủ ngữ lên đầu.",
+   "examples": [
+    {
+     "bad": "Vừa bước vào nhà, điện thoại tôi reo.",
+     "good": "Tôi vừa bước vào nhà thì điện thoại reo."
+    }
+   ],
+   "keywords": [
+    "chủ ngữ",
+    "dangling modifier",
+    "trạng ngữ"
+   ],
+   "preset": {
+    "full": "Chủ thể của trạng ngữ phải khớp chủ ngữ vế chính: “Tôi vừa bước vào nhà thì điện thoại reo”, không viết “Vừa bước vào nhà, điện thoại tôi reo”.",
+    "short": "Chủ thể của trạng ngữ phải khớp chủ ngữ vế chính."
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-6",
+   "pillar": "cu-phap",
+   "title": "Bỏ sở hữu thừa khi tả tư thế",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Tả tư thế của chính chủ ngữ thì không cần nói bộ phận cơ thể là của ai.",
+   "examples": [
+    {
+     "bad": "Tay cô ôm bó hoa, cô bước lên sân khấu.",
+     "good": "Tay ôm bó hoa, cô bước lên sân khấu."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Tay|Chân|Mắt|Miệng|Đầu|Vai|Lưng)\\s+(nó|anh|cô|ông|bà|chị|em|hắn|tôi)\\s[^,.!?\\n]+,\\s*\\1\\b",
+     "severity": "hint",
+     "message": "Bỏ đại từ sau bộ phận cơ thể."
+    }
+   ],
+   "keywords": [
+    "tay nó",
+    "tư thế",
+    "sở hữu",
+    "his hand"
+   ],
+   "preset": {
+    "full": "Tả tư thế thì bỏ sở hữu thừa: “Tay ôm bó hoa, cô bước lên sân khấu.”"
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-7",
+   "pillar": "cu-phap",
+   "title": "Giới từ đúng chỗ: bỏ “về” thừa, giữ “trong trường hợp”",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Bổ ngữ trực tiếp đưa lên đầu câu không cần “về”. Ngược lại, “trường hợp” làm trạng ngữ thì cần “trong”.",
+   "examples": [
+    {
+     "bad": "Về vấn đề này, chúng tôi đã giải quyết xong.",
+     "good": "Vấn đề này chúng tôi đã giải quyết xong."
+    },
+    {
+     "bad": "Trường hợp không có tôi ở nhà, cứ gửi cho hàng xóm.",
+     "good": "Trong trường hợp không có tôi ở nhà, cứ gửi cho hàng xóm."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "\\bVề (?:vấn đề|việc|chuyện) (?:này|đó|ấy),?\\s+(?:\\w+\\s+){1,3}(?:đã )?giải quyết\\b",
+     "severity": "hint",
+     "message": "“Giải quyết” cần bổ ngữ trực tiếp, bỏ “về”."
+    },
+    {
+     "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Trường hợp) (?:không|có|nếu)\\b",
+     "severity": "hint",
+     "message": "Thêm “Trong” trước “trường hợp” khi làm trạng ngữ."
+    }
+   ],
+   "keywords": [
+    "về vấn đề này",
+    "trong trường hợp",
+    "giới từ"
+   ],
+   "preset": {
+    "full": "Không thêm “về” trước bổ ngữ trực tiếp (“Vấn đề này ta đã giải quyết xong”), nhưng giữ “trong” ở “trong trường hợp…”."
+   },
+   "sources": [
+    "so-tay-sua-loi"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "VD-1",
+   "pillar": "cu-phap",
+   "title": "Bỏ giới từ và từ đồng nghĩa đã nằm trong từ Hán-Việt",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "written",
+   "statement": "Nhiều từ Hán-Việt đã chứa sẵn nghĩa của giới từ hay danh từ đi kèm: “đề cập”, “du nhập”, “phát hiện”, “chuyên gia”. Đừng nói hai lần.",
+   "examples": [
+    {
+     "bad": "Bài viết đề cập đến giá nhà.",
+     "good": "Bài viết đề cập giá nhà."
+    },
+    {
+     "bad": "Trào lưu này du nhập vào Việt Nam từ lâu.",
+     "good": "Trào lưu này du nhập Việt Nam từ lâu."
+    },
+    {
+     "bad": "Họ phát hiện ra một lỗi nhỏ.",
+     "good": "Họ phát hiện một lỗi nhỏ."
+    },
+    {
+     "bad": "Các nhà chuyên gia đều đồng ý.",
+     "good": "Các chuyên gia đều đồng ý."
+    },
+    {
+     "bad": "Một nhà khoa học gia lên tiếng.",
+     "good": "Một nhà khoa học lên tiếng."
+    },
+    {
+     "bad": "Chuyện xảy ra cách đây vài hôm trở về trước.",
+     "good": "Chuyện xảy ra cách đây vài hôm."
+    },
+    {
+     "bad": "Sở dĩ anh đến muộn vì kẹt xe.",
+     "good": "Sở dĩ anh đến muộn là vì kẹt xe."
+    }
+   ],
+   "exceptions": [
+    "“Đề cập đến”, “phát hiện ra” rất phổ biến trong lời nói, không cần sửa khi viết lời thoại hay văn nói."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bđề cập (?:đến|tới)\\b",
+     "severity": "hint",
+     "message": "“Đề cập” đã đủ nghĩa, có thể bỏ “đến/tới”."
+    },
+    {
+     "pattern": "\\bdu nhập vào\\b",
+     "severity": "hint",
+     "message": "“Nhập” đã là “vào”, có thể bỏ “vào”."
+    },
+    {
+     "pattern": "\\bphát hiện ra\\b",
+     "severity": "hint",
+     "message": "Có thể bỏ “ra”."
+    },
+    {
+     "pattern": "\\bnhà chuyên gia\\b",
+     "severity": "warning",
+     "message": "“Gia” đã là “nhà”: “chuyên gia”."
+    },
+    {
+     "pattern": "\\bnhà khoa học gia\\b",
+     "severity": "warning",
+     "message": "“Nhà khoa học” hoặc “khoa học gia”."
+    },
+    {
+     "pattern": "\\bcách đây [^,.!?\\n]{2,30} trở về trước\\b",
+     "severity": "warning",
+     "message": "“Cách đây” đã đủ, bỏ “trở về trước”."
+    },
+    {
+     "pattern": "\\bsở dĩ\\b(?![^.!?\\n]*\\blà (?:vì|do|bởi|nhờ)\\b)[^.!?\\n]*\\b(?:vì|do)\\b",
+     "severity": "warning",
+     "message": "Dùng trọn “sở dĩ… là vì…” hoặc bỏ “sở dĩ”."
+    }
+   ],
+   "keywords": [
+    "đề cập",
+    "đề cập đến",
+    "du nhập",
+    "phát hiện ra",
+    "chuyên gia",
+    "khoa học gia",
+    "cách đây",
+    "sở dĩ",
+    "viết dư"
+   ],
+   "preset": {
+    "full": "Trong văn viết, bỏ từ dư quanh từ Hán-Việt: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”), “các chuyên gia” (bỏ “nhà”). Viết trọn “sở dĩ… là vì…”.",
+    "short": "Bỏ từ dư: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”)."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "VD-2",
+   "pillar": "cu-phap",
+   "title": "Bỏ đại từ phản thân kiểu tiếng Anh",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Tiếng Việt không cần “ở mình”, “của mình” khi chủ ngữ đã rõ, và không cần “đó là việc” để nối phần giải thích.",
+   "examples": [
+    {
+     "bad": "Cậu bé không tự tin ở mình.",
+     "good": "Cậu bé không tự tin."
+    },
+    {
+     "bad": "Nhớ giữ mồm giữ miệng của mình.",
+     "good": "Nhớ giữ mồm giữ miệng."
+    },
+    {
+     "bad": "Quy định này chặn một lỗ hổng, đó là việc một người tự ký duyệt cho mình.",
+     "good": "Quy định này không cho phép một người tự ký duyệt cho mình."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "\\btự tin (?:ở|vào|về) (?:chính )?mình\\b",
+     "severity": "hint",
+     "message": "“Tự” đã là “mình”, có thể bỏ."
+    },
+    {
+     "pattern": "\\bgiữ mồm giữ miệng của\\b",
+     "severity": "warning",
+     "message": "Bỏ “của mình”."
+    },
+    {
+     "pattern": ",\\s*đó là việc\\b",
+     "severity": "warning",
+     "message": "Bỏ “đó là việc”, viết lại vế sau."
+    }
+   ],
+   "keywords": [
+    "của mình",
+    "ở mình",
+    "tự tin",
+    "đó là việc",
+    "himself",
+    "his",
+    "her"
+   ],
+   "preset": {
+    "full": "Bỏ đại từ phản thân kiểu tiếng Anh (“không tự tin ở mình” thành “không tự tin”) và cụm nối “, đó là việc…”."
+   },
+   "sources": [
+    "tu-cau-sai",
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CU-1",
+   "pillar": "cu-phap",
+   "title": "Dùng đúng cặp hô ứng, không chập cấu trúc",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Giữ trọn cặp: “không chỉ… mà còn…” (hai vế cùng hướng, ngược hướng thì dùng “nhưng”), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.",
+   "examples": [
+    {
+     "bad": "Bạn nên nghỉ sớm đi.",
+     "good": "Bạn nên nghỉ sớm."
+    },
+    {
+     "bad": "Đó không phải là mất mát mà còn là bài học.",
+     "good": "Đó không chỉ là mất mát mà còn là bài học."
+    },
+    {
+     "bad": "Chạy bộ không chỉ tốt cho tim mà nếu tập sai cách, nó còn hại gối.",
+     "good": "Chạy bộ tốt cho tim, nhưng tập sai cách thì hại gối.",
+     "note": "Một lợi một hại là ngược hướng."
+    },
+    {
+     "bad": "Phải minh bạch thì càng được tin.",
+     "good": "Phải minh bạch mới được tin."
+    },
+    {
+     "bad": "Hai chị Mai lẫn chị Đào đều vắng.",
+     "good": "Cả chị Mai lẫn chị Đào đều vắng."
+    },
+    {
+     "bad": "Ngay cả giáo viên không được báo trước.",
+     "good": "Ngay cả giáo viên cũng không được báo trước."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "\\b(?:anh|chị|em|bạn|cô|chú|bác|con|cậu)\\s+nên\\s+[^.,!?\\n]{2,40}\\sđi\\s*[.!]",
+     "severity": "hint",
+     "message": "Chọn “nên…” hoặc “… đi!”, không dùng cả hai."
+    },
+    {
+     "pattern": "\\bkhông phải(?! chỉ)\\b[^.!?\\n]*\\bmà còn\\b",
+     "severity": "warning",
+     "message": "Cặp đúng là “không chỉ… mà còn…” hoặc “không phải… mà là…”."
+    },
+    {
+     "pattern": "\\bkhông chỉ\\b[^.!?\\n]*\\bmà,? (?:nếu|ở (?:một )?(?:mức độ|góc độ|khía cạnh))\\b",
+     "severity": "hint",
+     "message": "Hai vế có ngược hướng không? Một lợi một hại thì dùng “nhưng”."
+    },
+    {
+     "pattern": "\\bphải\\b[^.,!?\\n]{1,40}\\bthì càng\\b",
+     "severity": "warning",
+     "message": "Dùng “phải… mới…” hoặc “càng… càng…”."
+    },
+    {
+     "pattern": "\\bhai\\b[^.!?\\n]{2,50}\\blẫn\\b[^.!?\\n]{1,40}\\bđều\\b",
+     "severity": "warning",
+     "message": "Dùng “cả A lẫn B đều” hoặc “hai… A và B đều”."
+    },
+    {
+     "pattern": "\\bngay cả\\b(?! khi\\b| nếu\\b| trong\\b| với\\b)(?![^.!?\\n]*\\b(?:cũng|còn|vẫn|đều)\\b)",
+     "severity": "hint",
+     "message": "“Ngay cả…” thường đi với “cũng”."
+    }
+   ],
+   "keywords": [
+    "không chỉ mà còn",
+    "không phải mà còn",
+    "càng càng",
+    "phải mới",
+    "cả lẫn đều",
+    "ngay cả cũng",
+    "hô ứng",
+    "chập cấu trúc"
+   ],
+   "preset": {
+    "full": "Dùng trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai vế ngược hướng thì dùng “nhưng”. Không chập cấu trúc (“nên… đi”).",
+    "short": "Trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TC-1",
+   "pillar": "cu-phap",
+   "title": "Tách câu dài, giữ bổ ngữ gần động từ",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Câu quá dài thì tìm mạch nhân quả hoặc thời gian rồi tách thành hai đến bốn câu. Đừng để bổ ngữ đứng xa động từ chính.",
+   "examples": [
+    {
+     "bad": "Cô tặng người bạn đã giúp mình suốt những ngày nằm viện một cuốn sách.",
+     "good": "Cô tặng một cuốn sách cho người bạn đã giúp mình suốt những ngày nằm viện."
+    }
+   ],
+   "detect": [
+    {
+     "max_sentence_words": 50,
+     "severity": "hint",
+     "message": "Câu dài, thử tách theo mạch nhân quả hoặc thời gian."
+    }
+   ],
+   "keywords": [
+    "tách câu",
+    "câu dài",
+    "bổ ngữ"
+   ],
+   "preset": {
+    "full": "Ý dài nhiều vế thì tách theo mạch nhân quả hoặc thời gian. Giữ bổ ngữ gần động từ: “tặng một cuốn sách cho người bạn đã giúp mình”.",
+    "short": "Ý dài thì tách thành các câu ngắn liền mạch."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "VD-3",
+   "pillar": "cu-phap",
+   "title": "Bớt “của mình”",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Tiếng Anh bắt buộc có “my, his, her”, tiếng Việt thì không. Đã rõ của ai thì bỏ “của mình”.",
+   "examples": [
+    {
+     "bad": "Cô ấy giấu nỗi buồn của mình để chăm lo cho công việc của mình.",
+     "good": "Cô ấy giấu nỗi buồn để chăm lo cho công việc."
+    },
+    {
+     "bad": "Cô gấp cuốn sổ của mình lại rồi nhìn ra khu vườn của mình.",
+     "good": "Cô gấp cuốn sổ lại rồi nhìn ra vườn."
+    },
+    {
+     "bad": "Ông trả lời bằng giọng dịu dàng nhất của mình.",
+     "good": "Ông trả lời bằng giọng dịu dàng nhất."
+    }
+   ],
+   "exceptions": [
+    "Giữ khi cần phân biệt của mình với của người khác: “Nó ăn phần của mình rồi ăn luôn phần của em.”"
+   ],
+   "detect": [
+    {
+     "pattern": "\\bcủa mình\\b[^\\n]{0,120}?\\bcủa mình\\b",
+     "severity": "hint",
+     "message": "“Của mình” lặp gần nhau, bỏ bớt chỗ đã rõ của ai."
+    },
+    {
+     "pattern": "\\bgiọng [^,.!?\\n]{2,30} nhất của mình\\b",
+     "severity": "hint",
+     "message": "Có thể bỏ “của mình”."
+    }
+   ],
+   "keywords": [
+    "của mình",
+    "my",
+    "his",
+    "her",
+    "their",
+    "sở hữu"
+   ],
+   "preset": {
+    "full": "Bỏ “của mình” khi đã rõ của ai: “Cô gấp cuốn sổ lại”, không viết “Cô gấp cuốn sổ của mình lại”.",
+    "short": "Bỏ “của mình” khi đã rõ của ai."
+   },
+   "sources": [
+    "there-there",
+    "ashfall-1",
+    "girl-moon"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CS-8",
+   "pillar": "cu-phap",
+   "title": "Đặt xuôi: từ chính trước, từ bổ nghĩa sau",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Ghép hai từ vốn đứng độc lập được, kể cả từ Hán-Việt, thì từ chính đi trước, từ bổ nghĩa theo sau. Trật tự ngược chỉ có bên trong một từ ghép Hán-Việt cố định như “nhân tâm”, “hải cảng”.",
+   "examples": [
+    {
+     "bad": "Báo cáo đề xuất mới giải pháp cho phòng kinh doanh.",
+     "good": "Báo cáo đề xuất giải pháp mới cho phòng kinh doanh."
+    },
+    {
+     "bad": "Nước này theo cộng hoà chế độ.",
+     "good": "Nước này theo chế độ cộng hoà."
+    }
+   ],
+   "exceptions": [
+    "Đảo ngữ có chủ ý trong thơ văn.",
+    "Từ ghép cố định đã quen tai."
+   ],
+   "keywords": [
+    "đặt xuôi",
+    "trật tự từ",
+    "hán việt",
+    "word order",
+    "tính từ"
+   ],
+   "preset": {
+    "full": "Từ chính trước, từ bổ nghĩa sau, kể cả với từ Hán-Việt: “chế độ cộng hoà”, không viết “cộng hoà chế độ”."
+   },
+   "sources": [
+    "van-pham"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-1",
+   "pillar": "tu-vung",
+   "title": "Không dịch sát thành ngữ, cụm cố định và từ ghép",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Dịch theo nghĩa của cả cụm: “clear with” là thông qua ý kiến, “it is tempting to” là dễ muốn, “in the first place” là ngay từ đầu, “saddle X with Y” là bắt X gánh Y. Từ ghép cũng vậy: “monkey bars” là khung leo ở sân chơi.",
+   "examples": [
+    {
+     "bad": "Kế hoạch phải được làm rõ với trưởng phòng trước.",
+     "good": "Kế hoạch phải thông qua trưởng phòng trước.",
+     "note": "clear with"
+    },
+    {
+     "bad": "Tại sao anh nhận lời đầu tiên?",
+     "good": "Sao ngay từ đầu anh lại nhận lời?",
+     "note": "in the first place"
+    },
+    {
+     "bad": "Bọn trẻ đu trên những thanh khỉ.",
+     "good": "Bọn trẻ đu trên khung leo.",
+     "note": "monkey bars"
+    }
+   ],
+   "keywords": [
+    "monkey bars",
+    "từ ghép",
+    "clear with",
+    "it is tempting to",
+    "in the first place",
+    "saddle with",
+    "idiom",
+    "thành ngữ"
+   ],
+   "preset": {
+    "full": "Không dịch sát thành ngữ: “clear with” là thông qua ý kiến, “it is tempting to” là dễ muốn, “in the first place” là ngay từ đầu.",
+    "short": "Dịch thành ngữ theo nghĩa cả cụm, không dịch từng chữ."
+   },
+   "sources": [
+    "party-politics",
+    "there-there"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-2",
+   "pillar": "tu-vung",
+   "title": "Kiểm tra sắc thái và bối cảnh của từ",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Tránh từ lệch sắc thái: “thâu tóm” khác “quy tụ”, “ngoan cố” khác “dai dẳng”, “đôn đốc” khác “vận động”. Không áp khái niệm hành chính Việt Nam lên bối cảnh nước ngoài.",
+   "examples": [
+    {
+     "bad": "Hội thảo thâu tóm nhiều nhà nghiên cứu trẻ.",
+     "good": "Hội thảo quy tụ nhiều nhà nghiên cứu trẻ."
+    },
+    {
+     "bad": "Hội đồng nhân dân thành phố Chicago họp hôm qua.",
+     "good": "Hội đồng thành phố Chicago họp hôm qua."
+    }
+   ],
+   "keywords": [
+    "thâu tóm",
+    "quy tụ",
+    "ngoan cố",
+    "đôn đốc",
+    "vận động",
+    "hội đồng nhân dân",
+    "công chức",
+    "sắc thái"
+   ],
+   "preset": {
+    "full": "Kiểm tra sắc thái từ (“quy tụ”, không phải “thâu tóm”) và không áp khái niệm hành chính Việt Nam lên bối cảnh nước ngoài."
+   },
+   "sources": [
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-3",
+   "pillar": "tu-vung",
+   "title": "Phân biệt từ gần nghĩa, giữ thuật ngữ nhất quán",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“Elect” (bầu, đưa đắc cử) khác “select” (chọn, đề cử). Đã chọn một cách dịch thuật ngữ thì dùng đến hết bài.",
+   "examples": [
+    {
+     "bad": "Đại hội đảng bầu ứng viên, rồi cử tri chọn tổng thống.",
+     "good": "Đại hội đảng chọn ứng viên, rồi cử tri bầu tổng thống."
+    }
+   ],
+   "keywords": [
+    "elect",
+    "select",
+    "thuật ngữ",
+    "nhất quán"
+   ],
+   "preset": {
+    "full": "Giữ mỗi thuật ngữ một cách dịch suốt bài, phân biệt từ gần nghĩa (“elect” là bầu, “select” là chọn).",
+    "short": "Mỗi thuật ngữ giữ một cách dịch suốt bài."
+   },
+   "sources": [
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-4",
+   "pillar": "tu-vung",
+   "title": "Lược từ đôi và lượng từ dịch thô",
+   "kind": "cut",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“The women and men who…” chỉ cần “những người…”, “a small number of” chỉ cần “một vài”.",
+   "examples": [
+    {
+     "bad": "Những người phụ nữ và đàn ông làm ca đêm.",
+     "good": "Những người làm ca đêm."
+    },
+    {
+     "bad": "Chúng ta có một số lượng nhỏ lựa chọn.",
+     "good": "Chúng ta có một vài lựa chọn."
+    }
+   ],
+   "exceptions": [
+    "Khi giới tính là nội dung cần nói."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bnhững người (?:phụ nữ và (?:những người )?đàn ông|đàn ông và (?:những người )?phụ nữ)\\b",
+     "severity": "hint",
+     "message": "Nếu không bàn về giới thì “những người” là đủ."
+    },
+    {
+     "pattern": "\\bmột số lượng (?:nhỏ|lớn)\\b",
+     "severity": "hint",
+     "message": "Thử “một vài”, “nhiều”."
+    }
+   ],
+   "keywords": [
+    "women and men",
+    "a small number of",
+    "một số lượng nhỏ",
+    "một số lượng lớn",
+    "lượng từ"
+   ],
+   "preset": {
+    "full": "Lược lượng từ dịch thô: “một vài lựa chọn”, không viết “một số lượng nhỏ các lựa chọn”."
+   },
+   "sources": [
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-5",
+   "pillar": "tu-vung",
+   "title": "Tránh khuôn sáo mòn",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Hạn chế “con dao hai lưỡi”, “mặt trái của tấm huy chương”, tựa đề “vài suy nghĩ về…”, “thấy gì qua…”, và chuỗi “đẩy mạnh, tăng cường”. Nói thẳng điều cụ thể.",
+   "examples": [
+    {
+     "bad": "Mạng xã hội là con dao hai lưỡi.",
+     "good": "Mạng xã hội giúp ta giữ liên lạc nhưng cũng dễ làm ta mất tập trung."
+    },
+    {
+     "bad": "Nhưng đó cũng là mặt trái của tấm huy chương.",
+     "good": "Nhưng nổi tiếng rồi thì anh không còn được yên."
+    },
+    {
+     "bad": "Thấy gì qua mùa tuyển sinh năm nay?",
+     "good": "Mùa tuyển sinh năm nay, điểm chuẩn ngành sư phạm tăng mạnh."
+    },
+    {
+     "bad": "Vài suy nghĩ về giờ học văn.",
+     "good": "Giờ học văn cần nhiều thời gian đọc hơn."
+    }
+   ],
+   "detect": [
+    {
+     "pattern": "\\bcon dao hai lưỡi\\b",
+     "severity": "warning",
+     "message": "Khuôn sáo, nói rõ lợi gì và hại gì."
+    },
+    {
+     "pattern": "\\bmặt trái của tấm huy chương\\b",
+     "severity": "warning",
+     "message": "Khuôn sáo, nói rõ mặt trái là gì."
+    },
+    {
+     "pattern": "\\bthấy gì qua\\b",
+     "severity": "hint",
+     "message": "Tựa đề khuôn sáo, nêu thẳng điều thấy được."
+    },
+    {
+     "pattern": "\\bvài suy nghĩ về\\b",
+     "severity": "hint",
+     "message": "Tựa đề khuôn sáo, nêu thẳng ý chính."
+    }
+   ],
+   "keywords": [
+    "con dao hai lưỡi",
+    "mặt trái của tấm huy chương",
+    "thấy gì qua",
+    "vài suy nghĩ về",
+    "đẩy mạnh",
+    "tăng cường",
+    "khuôn sáo",
+    "cliché"
+   ],
+   "preset": {
+    "full": "Tránh khuôn sáo (“con dao hai lưỡi”, “mặt trái của tấm huy chương”, “thấy gì qua…”), nói thẳng điều cụ thể.",
+    "short": "Tránh khuôn sáo như “con dao hai lưỡi”."
+   },
+   "sources": [
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-6",
+   "pillar": "tu-vung",
+   "title": "Chuyển thành ngữ nước ngoài sang hình ảnh Việt",
+   "kind": "lexical",
+   "genres": [
+    "fiction"
+   ],
+   "medium": "any",
+   "statement": "Trong văn kể chuyện, có thể thay thành ngữ nước ngoài bằng hình ảnh tương đương của tiếng Việt nếu hợp nhân vật và bối cảnh.",
+   "examples": [
+    {
+     "bad": "Trời mưa mèo và chó.",
+     "good": "Trời mưa như trút.",
+     "note": "raining cats and dogs"
+    }
+   ],
+   "exceptions": [
+    "Văn bản học thuật thì diễn nghĩa thẳng.",
+    "Đừng gán hình ảnh quá thuần Việt cho nhân vật và bối cảnh nước ngoài."
+   ],
+   "keywords": [
+    "raining cats and dogs",
+    "thành ngữ",
+    "idiom",
+    "hình ảnh"
+   ],
+   "preset": {
+    "full": "Khi kể chuyện, chuyển thành ngữ nước ngoài sang hình ảnh Việt tương đương nếu hợp bối cảnh (“mưa như trút”)."
+   },
+   "sources": [
+    "party-politics"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-7",
+   "pillar": "tu-vung",
+   "title": "Chọn từ cụ thể thay cho từ quá rộng",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Nhiều từ đơn như “bàn”, “trắng”, “đi” nghĩa rất rộng. Khi bối cảnh cho biết rõ hơn thì dùng từ ghép: “bàn ăn”, “trắng nõn”, “đi vào”.",
+   "examples": [
+    {
+     "bad": "Bệnh nhân nằm trên bàn chờ bác sĩ tới.",
+     "good": "Bệnh nhân nằm trên bàn mổ chờ bác sĩ tới."
+    },
+    {
+     "bad": "Tóc bà đã trắng.",
+     "good": "Tóc bà đã bạc trắng."
+    }
+   ],
+   "exceptions": [
+    "Câu trước đã nói rõ loại nào rồi thì dùng lại từ đơn cho gọn.",
+    "Không thêm chi tiết mà bản gốc hoặc người dùng không cho biết."
+   ],
+   "keywords": [
+    "cụ thể",
+    "từ ghép",
+    "bàn",
+    "trắng",
+    "đi",
+    "từ láy"
+   ],
+   "preset": {
+    "full": "Chọn từ cụ thể thay cho từ quá rộng khi bối cảnh cho phép: “bàn mổ”, “bạc trắng”, “đi vào”."
+   },
+   "sources": [
+    "van-pham"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-8",
+   "pillar": "tu-vung",
+   "title": "Khẩu ngữ: dịch thái độ, đừng dịch chữ",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Những chữ đệm như “though”, “basically”, “let them” mang thái độ hơn là nghĩa. Tìm câu người Việt sẽ nói trong tình huống đó: “nhưng”, “coi như”, “kệ”, “để mặc”.",
+   "examples": [
+    {
+     "bad": "Mặc dù vậy, tôi không hút thuốc.",
+     "good": "Nhưng tôi không hút thuốc.",
+     "note": "I don’t smoke, though."
+    },
+    {
+     "bad": "Về cơ bản thì tôi mất việc rồi.",
+     "good": "Coi như tôi mất việc rồi.",
+     "note": "I basically lost my job."
+    },
+    {
+     "bad": "Hãy cứ để họ cười.",
+     "good": "Kệ cho họ cười.",
+     "note": "Let them laugh. Giọng bất cần, không phải lời mời."
+    }
+   ],
+   "exceptions": [
+    "“Về cơ bản” trong báo cáo, khi thật sự muốn nói “phần chính”."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bvề cơ bản thì\\b",
+     "severity": "hint",
+     "message": "Dịch sát “basically”, thử “coi như”, “nói chung” hoặc bỏ."
+    },
+    {
+     "pattern": "(?-i:Mặc dù vậy), \\w+ không\\b",
+     "severity": "hint",
+     "message": "Có thể là “though” dịch sát, thử “Nhưng…”."
+    },
+    {
+     "pattern": "\\bhãy cứ để\\b",
+     "severity": "hint",
+     "message": "Nếu giọng bất cần hay mỉa mai, thử “kệ”, “để mặc”."
+    }
+   ],
+   "keywords": [
+    "though",
+    "basically",
+    "let them",
+    "về cơ bản",
+    "mặc dù vậy",
+    "hãy cứ để",
+    "coi như",
+    "kệ",
+    "khẩu ngữ"
+   ],
+   "preset": {
+    "full": "Khẩu ngữ thì dịch thái độ, không dịch chữ: “basically” là “coi như”, “though” cuối câu là “nhưng” đầu câu, “let them” giọng bất cần là “kệ”."
+   },
+   "sources": [
+    "there-there"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-9",
+   "pillar": "tu-vung",
+   "title": "Dùng từ gợi hình, gợi thanh khi kể chuyện",
+   "kind": "lexical",
+   "genres": [
+    "fiction"
+   ],
+   "medium": "any",
+   "statement": "Tiếng Việt có kho từ láy và động từ gợi hình, gợi thanh rất giàu. Một từ đúng chỗ thay được cả cụm trạng từ dịch từ tiếng Anh.",
+   "examples": [
+    {
+     "bad": "Ông tìm kính trong bóng tối một cách vụng về.",
+     "good": "Ông quờ quạng tìm kính trong bóng tối."
+    },
+    {
+     "bad": "Mưa rơi nhẹ và đều trên mái tôn.",
+     "good": "Mưa rả rích trên mái tôn."
+    }
+   ],
+   "exceptions": [
+    "Mỗi đoạn vài từ là đủ, dồn nhiều quá thành làm dáng.",
+    "Đừng ghép hai hình ảnh không đi với nhau cho kêu: “nỗi nhớ mục nghẽn” không gợi ra được gì, “nỗi nhớ nghẹn lại” thì có."
+   ],
+   "detect": [
+    {
+     "pattern": "\\bmột cách (?:vụng về|chậm chạp|nhẹ nhàng|lặng lẽ|vội vã|giận dữ|buồn bã)\\b",
+     "severity": "hint",
+     "message": "“Một cách + tính từ” dịch từ “-ly”, thử một động từ hay từ láy gợi hình."
+    }
+   ],
+   "keywords": [
+    "từ láy",
+    "tượng hình",
+    "tượng thanh",
+    "gợi hình",
+    "một cách",
+    "adverb",
+    "quờ quạng"
+   ],
+   "preset": {
+    "full": "Dùng từ láy và động từ gợi hình, gợi thanh thay cho “một cách + tính từ”: “quờ quạng tìm kính”, “mưa rả rích”. Hình ảnh phải có nghĩa, đừng ghép gượng."
+   },
+   "sources": [
+    "big-picture"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-10",
+   "pillar": "tu-vung",
+   "title": "Cảm xúc nằm ở lòng, ở ruột",
+   "kind": "lexical",
+   "genres": [
+    "fiction"
+   ],
+   "medium": "any",
+   "statement": "Người Việt đặt tâm tư ở “lòng”, “bụng”, “ruột”, “gan”. Ẩn dụ nội tâm của tiếng Anh thường chuyển về đó được.",
+   "examples": [
+    {
+     "bad": "Trái tim cô vỡ thành từng mảnh khi nghe tin.",
+     "good": "Nghe tin, cô đau như đứt từng khúc ruột."
+    },
+    {
+     "bad": "Trong tâm trí mình, anh biết chị nói đúng.",
+     "good": "Trong bụng, anh biết chị nói đúng."
+    }
+   ],
+   "exceptions": [
+    "Đứt ruột là nỗi đau rất nặng, thường là mất người thân. Nỗi buồn nhẹ thì “se lòng”, “nao lòng”.",
+    "“Trái tim” vẫn dùng được, không cần thay hết.",
+    "Chỉ dùng lối nói có thật, đừng chế ẩn dụ mới mà đọc lên không hiểu."
+   ],
+   "keywords": [
+    "lòng",
+    "ruột",
+    "bụng",
+    "gan",
+    "trái tim",
+    "heart",
+    "ẩn dụ"
+   ],
+   "preset": {
+    "full": "Chuyển ẩn dụ nội tâm về “lòng”, “bụng”, “ruột” khi hợp mức độ cảm xúc: “nao lòng”, “trong bụng biết là…”."
+   },
+   "sources": [
+    "big-picture",
+    "tu-cau-sai"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-11",
+   "pillar": "tu-vung",
+   "title": "Không gắn động từ máy móc vào cảm xúc, ký ức",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“Vận hành”, “kích hoạt”, “tối ưu” là chữ của máy móc, hệ thống. Nói về cảm xúc hay ký ức thì dùng “nhớ lại”, “gợi lại”, “khơi dậy”.",
+   "examples": [
+    {
+     "bad": "Cảnh phim cho thấy cách trí nhớ của người thất tình vận hành.",
+     "good": "Cảnh phim cho thấy người thất tình nhớ lại chuyện cũ ra sao."
+    },
+    {
+     "bad": "Bản nhạc đó kích hoạt nỗi buồn trong cô ấy.",
+     "good": "Bản nhạc đó gợi lại nỗi buồn trong cô ấy."
+    }
+   ],
+   "exceptions": [
+    "Khoa học thần kinh, kỹ thuật và quản trị hệ thống vẫn dùng “vận hành”, “kích hoạt” bình thường."
+   ],
+   "detect": [
+    {
+     "pattern": "\\b(?:trí nhớ|ký ức|tâm lý|cảm xúc|tình cảm)\\b[^.\\n]{0,30}\\bvận hành\\b",
+     "severity": "hint",
+     "message": "“Vận hành” nghe máy móc, thử nói cụ thể người ta nhớ hay cảm thấy ra sao."
+    },
+    {
+     "pattern": "\\bkích hoạt (?:nỗi |niềm |sự )?(?:buồn|vui|nhớ|giận|sợ|yêu|đau|ký ức|cảm xúc)\\b",
+     "severity": "hint",
+     "message": "Thử “gợi lại”, “khơi dậy”."
+    }
+   ],
+   "keywords": [
+    "vận hành",
+    "kích hoạt",
+    "tối ưu",
+    "trí nhớ",
+    "ký ức",
+    "cảm xúc"
+   ],
+   "preset": {
+    "full": "Không gắn động từ máy móc (“vận hành”, “kích hoạt”) vào cảm xúc, ký ức: dùng “nhớ lại”, “gợi lại”, “khơi dậy”."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CT-1",
+   "pillar": "chinh-ta",
+   "title": "Không viết hoa mỗi chữ kiểu tiếng Anh",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "written",
+   "statement": "Câu và tiêu đề tiếng Việt chỉ viết hoa chữ đầu và danh từ riêng, không viết hoa từng chữ như tiêu đề tiếng Anh.",
+   "examples": [
+    {
+     "bad": "Năm Cách Để Ngủ Ngon Hơn",
+     "good": "Năm cách để ngủ ngon hơn"
+    }
+   ],
+   "exceptions": [
+    "Tên tác phẩm, tên thương hiệu thì giữ như chủ nhân viết."
+   ],
+   "detect": [
+    {
+     "pattern": "(?-i:\\b[^\\W\\d_a-zà-ỹđ]\\w* (?:Của|Và|Cho|Là|Để|Những|Các|Trong|Với|Được|Sẽ|Khi|Từ) [^\\W\\d_a-zà-ỹđ])",
+     "severity": "hint",
+     "message": "Có vẻ viết hoa từng chữ kiểu tiếng Anh. Nếu không phải tên riêng thì viết thường."
+    }
+   ],
+   "keywords": [
+    "viết hoa",
+    "title case",
+    "tiêu đề",
+    "capitalization"
+   ],
+   "preset": {
+    "full": "Câu và tiêu đề chỉ viết hoa chữ đầu và danh từ riêng: “Năm cách để ngủ ngon hơn”.",
+    "short": "Tiêu đề chỉ viết hoa chữ đầu và danh từ riêng."
+   },
+   "sources": [
+    "big-picture"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "CT-2",
+   "pillar": "chinh-ta",
+   "title": "Không ghép cụm bằng gạch nối kiểu tiếng Anh",
+   "kind": "syntax",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "“Pre-X”, “post-X” và những chuỗi nối bằng gạch ngang ngắn nên diễn ra thành “trước…”, “sau…”, “kiểu…”.",
+   "examples": [
+    {
+     "bad": "Đó là thế giới trước-trận-động-đất.",
+     "good": "Đó là thế giới trước trận động đất."
+    },
+    {
+     "bad": "Anh nhìn tôi bằng ánh mắt tôi-biết-ngay-mà.",
+     "good": "Anh nhìn tôi như muốn nói: “Biết ngay mà.”"
+    }
+   ],
+   "exceptions": [
+    "Tên riêng và phiên âm: “Lê-nin”, “Hà Nội - Huế”.",
+    "Từ đã quen dùng như “hậu COVID-19”, viết không gạch sau “hậu”."
+   ],
+   "detect": [
+    {
+     "pattern": "\\b[^\\W\\d_]+(?:-[^\\W\\d_]+){3,}\\b",
+     "severity": "hint",
+     "message": "Chuỗi gạch nối kiểu tiếng Anh, diễn ra thành cụm bình thường."
+    },
+    {
+     "pattern": "\\b(?:trước|sau|hậu|tiền)-[^\\W\\d_]+",
+     "severity": "hint",
+     "message": "Dịch sát “pre-/post-”, viết “trước…”, “sau…”."
+    }
+   ],
+   "keywords": [
+    "gạch nối",
+    "pre-",
+    "post-",
+    "hyphen",
+    "trước",
+    "sau",
+    "hậu"
+   ],
+   "preset": {
+    "full": "Không ghép cụm bằng gạch nối kiểu “pre-X”, “post-X”: viết “thế giới trước trận động đất”."
+   },
+   "sources": [
+    "ashfall-1"
+   ],
+   "status": "approved"
+  }
+ ]
+}

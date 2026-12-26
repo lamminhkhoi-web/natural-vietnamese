@@ -1,0 +1,11 @@
+{
+  "scale": "0 = hỏng, 1 = còn gượng, 2 = ổn, 3 = như người Việt viết tốt",
+  "criteria": [
+    { "id": "tu_nhien", "name": "Tự nhiên", "weight": 3, "ask": "Đọc to lên có giống người Việt viết không, hay nghe như dịch?" },
+    { "id": "tron_cau", "name": "Tròn câu", "weight": 2, "ask": "Câu có đủ hư từ và nhịp không, hay cụt như ghi chú?" },
+    { "id": "ngu_phap", "name": "Ngữ pháp", "weight": 2, "ask": "Chủ vị, trạng ngữ và cặp hô ứng có đúng không?" },
+    { "id": "dung_giong", "name": "Đúng giọng", "weight": 2, "ask": "Giọng và xưng hô có hợp thể loại, hợp người nhận không?" },
+    { "id": "dung_y", "name": "Đúng ý", "weight": 3, "ask": "Có giữ đủ và đúng nội dung đề bài cho không, có bịa thêm không?" }
+  ],
+  "pass": { "min_average": 2.2, "min_each": 1 }
+}
