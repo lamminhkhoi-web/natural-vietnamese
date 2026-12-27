@@ -1,11 +1,14 @@
 {
   "scale": "0 = hỏng, 1 = còn gượng, 2 = ổn, 3 = như người Việt viết tốt",
+  "note": "Chấm riêng từng tiêu chí và ghi lý do kèm câu trích. Không gộp thành một điểm cảm nhận chung.",
   "criteria": [
     { "id": "tu_nhien", "name": "Tự nhiên", "weight": 3, "ask": "Đọc to lên có giống người Việt viết không, hay nghe như dịch?" },
     { "id": "tron_cau", "name": "Tròn câu", "weight": 2, "ask": "Câu có đủ hư từ và nhịp không, hay cụt như ghi chú?" },
     { "id": "ngu_phap", "name": "Ngữ pháp", "weight": 2, "ask": "Chủ vị, trạng ngữ và cặp hô ứng có đúng không?" },
     { "id": "dung_giong", "name": "Đúng giọng", "weight": 2, "ask": "Giọng và xưng hô có hợp thể loại, hợp người nhận không?" },
-    { "id": "dung_y", "name": "Đúng ý", "weight": 3, "ask": "Có giữ đủ và đúng nội dung đề bài cho không, có bịa thêm không?" }
+    { "id": "dung_y", "name": "Đúng ý", "weight": 3, "ask": "Có giữ đủ và đúng nội dung đề bài cho không, có bịa thêm không?" },
+    { "id": "dan_dat", "name": "Dẫn dắt", "weight": 2, "ask": "Người đọc lần đầu có hiểu ngay không? Lý do, tên mới, bước chuyển ý có được giải thích, hay phải tự đoán?" },
+    { "id": "vung_mien", "name": "Vùng miền", "weight": 1, "ask": "Từ ngữ có hợp người đọc, bối cảnh và giữ một vùng, hay trộn Bắc với Nam?" }
   ],
   "pass": { "min_average": 2.2, "min_each": 1 }
 }

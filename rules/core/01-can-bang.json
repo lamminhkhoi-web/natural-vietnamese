@@ -80,7 +80,7 @@
         { "pattern": "\\bbao hàm và thẩm thấu\\b", "severity": "warning", "message": "Cụm Hán-Việt nặng, thử “có mặt trong”, “thấm vào”." }
       ],
       "keywords": ["hán việt", "trừu tượng", "bao hàm", "thẩm thấu"],
-      "preset": { "full": "Có từ quen thuộc nói được cùng ý thì dùng, đừng chồng từ Hán-Việt trừu tượng." },
+      "preset": { "full": "Ưu tiên từ quen thuộc, đừng chồng từ Hán-Việt trừu tượng." },
       "sources": ["party-politics"], "status": "approved"
     },
     {
@@ -176,7 +176,7 @@
         { "pattern": "\\bNếu (\\w+ \\w+)[^.!?]*[.!?]\\s+Nếu \\1\\b", "severity": "hint", "message": "Hai câu “Nếu…” cùng khuôn, thử gộp bằng “còn”." }
       ],
       "keywords": ["nếu", "còn", "song song", "lặp cấu trúc"],
-      "preset": { "full": "Hai câu cùng khuôn đứng liền nhau thì gộp lại bằng “còn”: “trùng nhau thì đó là phim tuyến tính, còn lệch nhau thì là phim phi tuyến tính”." },
+      "preset": { "full": "Hai câu cùng khuôn đứng liền nhau thì gộp lại bằng “còn”: “trùng nhau thì là tuyến tính, còn lệch nhau thì là phi tuyến tính”." },
       "sources": ["test-claude", "bien-tap"], "status": "approved"
     },
     {
@@ -191,7 +191,7 @@
         { "pattern": ",\\s*được\\s+(?!không\\b|chứ\\b|chưa\\b|rồi\\b|thôi\\b|cái\\b)\\w+", "severity": "hint", "message": "Có dấu phẩy thì thường bỏ “được”, giữ “được” thì bỏ dấu phẩy." }
       ],
       "keywords": ["được", "dấu phẩy", "được xếp"],
-      "preset": { "full": "Văn viết có dấu phẩy thì bỏ “được” (“năm sự kiện, xếp theo đúng thứ tự”), văn nói thì giữ “được” và bỏ dấu phẩy (“năm sự kiện được xếp theo đúng thứ tự”).", "short": "Không đặt dấu phẩy ngay trước “được”." },
+      "preset": { "full": "Văn viết có dấu phẩy thì bỏ “được” (“năm sự kiện, xếp theo đúng thứ tự”), văn nói thì ngược lại (“năm sự kiện được xếp…”).", "short": "Không đặt dấu phẩy ngay trước “được”." },
       "sources": ["test-claude", "bien-tap"], "status": "approved"
     },
     {
@@ -246,16 +246,44 @@
       "sources": ["ashfall-1"], "status": "approved"
     },
     {
-      "id": "CB-18", "pillar": "can-bang", "title": "Không tự bịa ngày tháng, số liệu", "kind": "cut",
-      "genres": ["all"], "medium": "any",
-      "statement": "Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền.",
-      "examples": [
-        { "bad": "Em xin nghỉ thứ Năm, ngày 24/04.", "good": "Em xin nghỉ thứ Năm, ngày [ngày].", "note": "Đề chỉ cho biết thứ Năm." }
+      "id": "CB-18",
+      "pillar": "can-bang",
+      "title": "Không tự bịa ngày tháng, số liệu, lý do",
+      "kind": "cut",
+      "genres": [
+        "all"
       ],
-      "exceptions": ["Chi tiết hư cấu trong truyện, hoặc ví dụ minh hoạ tự đặt trong bài giảng."],
-      "keywords": ["bịa", "ngày tháng", "số liệu", "ngoặc vuông", "placeholder", "hallucination"],
-      "preset": { "full": "Không tự bịa ngày tháng, số liệu không có trong đề, thiếu thì để ngoặc vuông: [ngày].", "short": "Không bịa ngày tháng, số liệu, thiếu thì để [ngày]." },
-      "sources": ["bien-tap"], "status": "approved"
+      "medium": "any",
+      "statement": "Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền. Khi được nhờ sửa văn, sửa sát ý trước; muốn thêm lý do hay chi tiết thì đưa thành bản mở rộng riêng để người viết chọn.",
+      "examples": [
+        {
+          "bad": "Em xin nghỉ thứ Năm, ngày 24/04.",
+          "good": "Em xin nghỉ thứ Năm, ngày [ngày].",
+          "note": "Đề chỉ cho biết thứ Năm."
+        }
+      ],
+      "exceptions": [
+        "Chi tiết hư cấu trong truyện, hoặc ví dụ minh hoạ tự đặt trong bài giảng."
+      ],
+      "keywords": [
+        "bịa",
+        "ngày tháng",
+        "số liệu",
+        "ngoặc vuông",
+        "placeholder",
+        "hallucination",
+        "sửa văn",
+        "giữ nguyên ý",
+        "bản mở rộng"
+      ],
+      "preset": {
+        "full": "Không tự bịa ngày tháng, số liệu, thiếu thì để ngoặc vuông: [ngày]. Sửa văn thì sửa sát ý, chi tiết thêm để ở bản mở rộng riêng.",
+        "short": "Không bịa ngày tháng, số liệu, thiếu thì để [ngày]."
+      },
+      "sources": [
+        "bien-tap"
+      ],
+      "status": "approved"
     },
     {
       "id": "CB-19", "pillar": "can-bang", "title": "Giữ trọn cụm từ cố định quen tai", "kind": "keep",

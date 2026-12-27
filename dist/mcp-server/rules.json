@@ -1,6 +1,6 @@
 {
  "name": "natural-vietnamese",
- "version": "1.1.0",
+ "version": "1.0.0",
  "license": "CC-BY-NC-SA-4.0",
  "copyright": "Copyright (c) 2026 natural-vietnamese contributors",
  "pillars": [
@@ -388,7 +388,7 @@
     "thẩm thấu"
    ],
    "preset": {
-    "full": "Có từ quen thuộc nói được cùng ý thì dùng, đừng chồng từ Hán-Việt trừu tượng."
+    "full": "Ưu tiên từ quen thuộc, đừng chồng từ Hán-Việt trừu tượng."
    },
    "sources": [
     "party-politics"
@@ -663,7 +663,7 @@
     "lặp cấu trúc"
    ],
    "preset": {
-    "full": "Hai câu cùng khuôn đứng liền nhau thì gộp lại bằng “còn”: “trùng nhau thì đó là phim tuyến tính, còn lệch nhau thì là phim phi tuyến tính”."
+    "full": "Hai câu cùng khuôn đứng liền nhau thì gộp lại bằng “còn”: “trùng nhau thì là tuyến tính, còn lệch nhau thì là phi tuyến tính”."
    },
    "sources": [
     "test-claude",
@@ -705,7 +705,7 @@
     "được xếp"
    ],
    "preset": {
-    "full": "Văn viết có dấu phẩy thì bỏ “được” (“năm sự kiện, xếp theo đúng thứ tự”), văn nói thì giữ “được” và bỏ dấu phẩy (“năm sự kiện được xếp theo đúng thứ tự”).",
+    "full": "Văn viết có dấu phẩy thì bỏ “được” (“năm sự kiện, xếp theo đúng thứ tự”), văn nói thì ngược lại (“năm sự kiện được xếp…”).",
     "short": "Không đặt dấu phẩy ngay trước “được”."
    },
    "sources": [
@@ -870,13 +870,13 @@
   {
    "id": "CB-18",
    "pillar": "can-bang",
-   "title": "Không tự bịa ngày tháng, số liệu",
+   "title": "Không tự bịa ngày tháng, số liệu, lý do",
    "kind": "cut",
    "genres": [
     "all"
    ],
    "medium": "any",
-   "statement": "Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền.",
+   "statement": "Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền. Khi được nhờ sửa văn, sửa sát ý trước; muốn thêm lý do hay chi tiết thì đưa thành bản mở rộng riêng để người viết chọn.",
    "examples": [
     {
      "bad": "Em xin nghỉ thứ Năm, ngày 24/04.",
@@ -893,10 +893,13 @@
     "số liệu",
     "ngoặc vuông",
     "placeholder",
-    "hallucination"
+    "hallucination",
+    "sửa văn",
+    "giữ nguyên ý",
+    "bản mở rộng"
    ],
    "preset": {
-    "full": "Không tự bịa ngày tháng, số liệu không có trong đề, thiếu thì để ngoặc vuông: [ngày].",
+    "full": "Không tự bịa ngày tháng, số liệu, thiếu thì để ngoặc vuông: [ngày]. Sửa văn thì sửa sát ý, chi tiết thêm để ở bản mở rộng riêng.",
     "short": "Không bịa ngày tháng, số liệu, thiếu thì để [ngày]."
    },
    "sources": [
@@ -990,7 +993,7 @@
     "vùng miền"
    ],
    "preset": {
-    "full": "Chọn hư từ theo thái độ với con số: “có/thôi” ngụ ý ít; “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều. Giữ nhất quán Bắc/Nam trong cùng đoạn.",
+    "full": "Chọn hư từ theo thái độ với con số: “có/thôi” ngụ ý ít; “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều.",
     "short": "Để ý sắc thái: “có/thôi” ít, “những/cơ” (Nam: “tới/lận”) nhiều, “bị” không mong muốn, “được” đáng mừng."
    },
    "sources": [
@@ -1292,7 +1295,7 @@
     "đại từ"
    ],
    "preset": {
-    "full": "“Chúng ta” gộp cả người nghe, “chúng tôi” thì không: trả lời khách thì viết “chúng tôi sẽ phản hồi”, không viết “chúng ta sẽ phản hồi”."
+    "full": "“Chúng ta” gộp cả người nghe, “chúng tôi” thì không: trả lời khách thì viết “chúng tôi sẽ phản hồi”."
    },
    "sources": [
     "bien-tap"
@@ -1386,7 +1389,7 @@
     "liên từ thừa"
    ],
    "preset": {
-    "full": "Sau trạng ngữ đầu câu không thêm liên từ: “Qua kinh nghiệm, ta thấy…”, không viết “Qua kinh nghiệm cho nên ta thấy…”.",
+    "full": "Sau trạng ngữ đầu câu không thêm liên từ: “Qua kinh nghiệm, ta thấy…”.",
     "short": "Sau trạng ngữ đầu câu không thêm liên từ thừa: “Qua kinh nghiệm, ta thấy…”."
    },
    "sources": [
@@ -1466,7 +1469,7 @@
     "động ngữ trạng ngữ"
    ],
    "preset": {
-    "full": "Cụm “Là…” mở đầu đi với dấu phẩy: “Là chị cả, Hoa phải lo cho các em” hoặc “Hoa là chị cả nên phải lo…”."
+    "full": "Cụm “Là…” mở đầu đi với dấu phẩy: “Là chị cả, Hoa phải lo cho các em”."
    },
    "sources": [
     "so-tay-sua-loi"
@@ -1712,7 +1715,7 @@
     "viết dư"
    ],
    "preset": {
-    "full": "Trong văn viết, bỏ từ dư quanh từ Hán-Việt: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”), “các chuyên gia” (bỏ “nhà”). Viết trọn “sở dĩ… là vì…”.",
+    "full": "Trong văn viết, bỏ từ dư quanh từ Hán-Việt: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”), “các chuyên gia” (bỏ “nhà”).",
     "short": "Bỏ từ dư: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”)."
    },
    "sources": [
@@ -1788,7 +1791,7 @@
     "all"
    ],
    "medium": "any",
-   "statement": "Giữ trọn cặp: “không chỉ… mà còn…” (hai vế cùng hướng, ngược hướng thì dùng “nhưng”), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.",
+   "statement": "Giữ trọn cặp: “không chỉ… mà còn…” (chỉ khi hai vế cùng hướng), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai ý ngược nhau thì nói trọn ý đầu rồi mở câu mới bằng “Tuy nhiên,” hoặc “Nhưng”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.",
    "examples": [
     {
      "bad": "Bạn nên nghỉ sớm đi.",
@@ -1814,6 +1817,11 @@
     {
      "bad": "Ngay cả giáo viên không được báo trước.",
      "good": "Ngay cả giáo viên cũng không được báo trước."
+    },
+    {
+     "bad": "Cà phê không chỉ dừng ở việc giúp tỉnh táo, nhưng uống nhiều cũng gây mất ngủ.",
+     "good": "Cà phê giúp người uống tỉnh táo. Tuy nhiên, uống nhiều có thể gây mất ngủ.",
+     "note": "Hai ý ngược nhau, tách thành hai câu."
     }
    ],
    "detect": [
@@ -1846,6 +1854,11 @@
      "pattern": "\\bngay cả\\b(?! khi\\b| nếu\\b| trong\\b| với\\b)(?![^.!?\\n]*\\b(?:cũng|còn|vẫn|đều)\\b)",
      "severity": "hint",
      "message": "“Ngay cả…” thường đi với “cũng”."
+    },
+    {
+     "pattern": "\\bkhông chỉ\\b(?![^.!?\\n]*\\bmà\\b)[^.!?\\n]*,? nhưng\\b",
+     "severity": "warning",
+     "message": "“Không chỉ…” chờ “mà còn…”. Hai ý ngược nhau thì tách câu, mở bằng “Tuy nhiên,”."
     }
    ],
    "keywords": [
@@ -1859,7 +1872,7 @@
     "chập cấu trúc"
    ],
    "preset": {
-    "full": "Dùng trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai vế ngược hướng thì dùng “nhưng”. Không chập cấu trúc (“nên… đi”).",
+    "full": "Dùng trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”, không chập cấu trúc (“nên… đi”). Hai ý ngược nhau thì nói trọn ý đầu, rồi mở câu mới bằng “Tuy nhiên,”.",
     "short": "Trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”."
    },
    "sources": [
@@ -1998,6 +2011,104 @@
    },
    "sources": [
     "van-pham"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TC-2",
+   "pillar": "cu-phap",
+   "title": "Email báo tin đi theo mạch: việc, lý do, lịch mới, xin lỗi",
+   "kind": "syntax",
+   "genres": [
+    "work"
+   ],
+   "medium": "any",
+   "statement": "Báo thay đổi thì mở bằng mục đích của email và việc đang thay đổi, rồi đến lý do, thời gian mới, lời xin lỗi và cách hỗ trợ. Đừng vào thẳng “Em xin phép báo…” khi người đọc chưa biết đang nói đến việc gì.",
+   "examples": [
+    {
+     "bad": "Em xin phép báo là bên em trễ ba ngày.",
+     "good": "Em gửi email này để báo với anh/chị lịch giao bản thiết kế sẽ lùi lại ba ngày so với lịch đã hẹn. Lý do là bên em cần in thử lại trước khi bàn giao."
+    }
+   ],
+   "exceptions": [
+    "Tin nhắn ngắn trong cuộc trò chuyện đang nói dở thì vào việc luôn."
+   ],
+   "keywords": [
+    "email",
+    "xin phép báo",
+    "trễ hẹn",
+    "lùi lịch",
+    "lý do"
+   ],
+   "preset": {
+    "full": "Email báo thay đổi: “Em gửi email này để báo với anh/chị…”, rồi lý do, lịch mới, xin lỗi."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TC-3",
+   "pillar": "cu-phap",
+   "title": "Nhân vật, tên riêng mới phải có lời dẫn",
+   "kind": "nuance",
+   "genres": [
+    "fiction"
+   ],
+   "medium": "any",
+   "statement": "Khi một cái tên xuất hiện lần đầu, cho người đọc biết đó là ai và liên quan gì đến chuyện vừa kể. Đừng thả tên trơ trọi rồi để người đọc tự đoán.",
+   "examples": [
+    {
+     "bad": "Phong bì ghi “Gửi anh Thành”. Bố cô tên Hoà.",
+     "good": "Phong bì ghi “Gửi anh Thành”. Người nhận không phải bố cô, vì ông tên Hoà."
+    }
+   ],
+   "exceptions": [
+    "Cố ý giấu thân phận để gây tò mò, miễn là đoạn sau có giải đáp."
+   ],
+   "keywords": [
+    "tên riêng",
+    "nhân vật",
+    "giới thiệu",
+    "lời dẫn"
+   ],
+   "preset": {
+    "full": "Tên mới phải có lời dẫn: “Ông Lâm, chủ nhà cũ, gọi điện đến”, không thả trơ “Ông Lâm gọi.”"
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TC-4",
+   "pillar": "cu-phap",
+   "title": "Bài giảng phải diễn giải, không chỉ liệt kê",
+   "kind": "keep",
+   "genres": [
+    "lecture"
+   ],
+   "medium": "any",
+   "statement": "Sau mỗi ý chính, nói thêm vì sao hoặc người nghe sẽ thấy gì. Gạch đầu dòng chỉ để tóm lại điều đã giảng, không thay cho lời giảng.",
+   "examples": [
+    {
+     "bad": "Kể ngược: 5, 4, 3, 2, 1. Gây tò mò.",
+     "good": "Kể ngược là đi từ sự kiện thứ năm về sự kiện thứ nhất. Khán giả đã biết kết cục nên không còn hỏi chuyện gì sẽ xảy ra, mà muốn biết vì sao lại ra như vậy."
+    }
+   ],
+   "keywords": [
+    "diễn giải",
+    "dẫn dắt",
+    "gạch đầu dòng",
+    "cụt ý",
+    "liệt kê"
+   ],
+   "preset": {
+    "full": "Sau mỗi ý, diễn giải vì sao hoặc người nghe thấy gì, đừng chỉ gạch đầu dòng."
+   },
+   "sources": [
+    "bien-tap"
    ],
    "status": "approved"
   },
@@ -2228,7 +2339,7 @@
     "cliché"
    ],
    "preset": {
-    "full": "Tránh khuôn sáo (“con dao hai lưỡi”, “mặt trái của tấm huy chương”, “thấy gì qua…”), nói thẳng điều cụ thể.",
+    "full": "Tránh khuôn sáo (“con dao hai lưỡi”, “thấy gì qua…”), nói thẳng điều cụ thể.",
     "short": "Tránh khuôn sáo như “con dao hai lưỡi”."
    },
    "sources": [
@@ -2513,6 +2624,51 @@
    ],
    "preset": {
     "full": "Không gắn động từ máy móc (“vận hành”, “kích hoạt”) vào cảm xúc, ký ức: dùng “nhớ lại”, “gợi lại”, “khơi dậy”."
+   },
+   "sources": [
+    "bien-tap"
+   ],
+   "status": "approved"
+  },
+  {
+   "id": "TV-12",
+   "pillar": "tu-vung",
+   "title": "Phổ thông không phải là giọng Bắc, và đừng trộn vùng",
+   "kind": "lexical",
+   "genres": [
+    "all"
+   ],
+   "medium": "any",
+   "statement": "Từ phổ thông là từ người ở miền nào đọc cũng thấy bình thường. Có từ chung thì dùng từ chung. Gặp từ chia theo vùng (bố/ba, ngõ/hẻm, bát/chén, nghìn/ngàn) thì theo chữ của người dùng, người nhận hoặc bối cảnh câu chuyện, rồi giữ một vùng cho cả bài.",
+   "examples": [
+    {
+     "bad": "Bố cho em 20 nghìn, em chạy ra đầu hẻm mua tập vở.",
+     "good": "Ba cho em 20 ngàn, em chạy ra đầu hẻm mua tập vở.",
+     "note": "Bối cảnh miền Nam thì giữ Nam cả câu."
+    },
+    {
+     "bad": "Đắt thế cơ à, khó mua nhỉ.",
+     "good": "Giá cao như vậy thì khó mua thật.",
+     "note": "Văn viết cho người đọc cả nước."
+    }
+   ],
+   "exceptions": [
+    "Lời thoại và người kể có gốc gác rõ thì dùng đậm chất vùng đó."
+   ],
+   "keywords": [
+    "phổ thông",
+    "vùng miền",
+    "miền bắc",
+    "miền nam",
+    "bố",
+    "ba",
+    "ngõ",
+    "hẻm",
+    "nghìn",
+    "ngàn"
+   ],
+   "preset": {
+    "full": "“Phổ thông” là từ miền nào đọc cũng thấy bình thường, không phải giọng Bắc: văn viết chung bớt “đấy”, “cơ”, “nhỉ”. Từ chia vùng (“bố/ba”, “ngõ/hẻm”) thì theo người dùng hoặc bối cảnh, không trộn."
    },
    "sources": [
     "bien-tap"

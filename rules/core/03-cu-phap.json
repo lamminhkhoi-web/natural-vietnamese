@@ -11,7 +11,7 @@
         { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Qua|Trong|Với|Theo)\\b[^,.!?\\n]{3,60},?\\s+cho nên\\b", "severity": "warning", "message": "Bỏ “cho nên” sau trạng ngữ." }
       ],
       "keywords": ["cho nên", "trạng ngữ", "liên từ thừa"],
-      "preset": { "full": "Sau trạng ngữ đầu câu không thêm liên từ: “Qua kinh nghiệm, ta thấy…”, không viết “Qua kinh nghiệm cho nên ta thấy…”.", "short": "Sau trạng ngữ đầu câu không thêm liên từ thừa: “Qua kinh nghiệm, ta thấy…”." },
+      "preset": { "full": "Sau trạng ngữ đầu câu không thêm liên từ: “Qua kinh nghiệm, ta thấy…”.", "short": "Sau trạng ngữ đầu câu không thêm liên từ thừa: “Qua kinh nghiệm, ta thấy…”." },
       "sources": ["so-tay-sua-loi"], "status": "approved"
     },
     {
@@ -41,7 +41,7 @@
         { "pattern": "(?:^|(?<=[.!?…]\\s))(?-i:Là)\\s[^,.!?\\n]{3,60},?\\s(?:nên|nhưng)\\s", "severity": "warning", "message": "Thay “nên/nhưng” bằng dấu phẩy, hoặc đưa chủ ngữ lên trước “là”." }
       ],
       "keywords": ["là nên", "động ngữ trạng ngữ"],
-      "preset": { "full": "Cụm “Là…” mở đầu đi với dấu phẩy: “Là chị cả, Hoa phải lo cho các em” hoặc “Hoa là chị cả nên phải lo…”." },
+      "preset": { "full": "Cụm “Là…” mở đầu đi với dấu phẩy: “Là chị cả, Hoa phải lo cho các em”." },
       "sources": ["so-tay-sua-loi"], "status": "approved"
     },
     {
@@ -123,7 +123,7 @@
         { "pattern": "\\bsở dĩ\\b(?![^.!?\\n]*\\blà (?:vì|do|bởi|nhờ)\\b)[^.!?\\n]*\\b(?:vì|do)\\b", "severity": "warning", "message": "Dùng trọn “sở dĩ… là vì…” hoặc bỏ “sở dĩ”." }
       ],
       "keywords": ["đề cập", "đề cập đến", "du nhập", "phát hiện ra", "chuyên gia", "khoa học gia", "cách đây", "sở dĩ", "viết dư"],
-      "preset": { "full": "Trong văn viết, bỏ từ dư quanh từ Hán-Việt: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”), “các chuyên gia” (bỏ “nhà”). Viết trọn “sở dĩ… là vì…”.", "short": "Bỏ từ dư: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”)." },
+      "preset": { "full": "Trong văn viết, bỏ từ dư quanh từ Hán-Việt: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”), “các chuyên gia” (bỏ “nhà”).", "short": "Bỏ từ dư: “đề cập” (bỏ “đến”), “phát hiện” (bỏ “ra”), “du nhập” (bỏ “vào”)." },
       "sources": ["tu-cau-sai"], "status": "approved"
     },
     {
@@ -145,28 +145,102 @@
       "sources": ["tu-cau-sai", "party-politics"], "status": "approved"
     },
     {
-      "id": "CU-1", "pillar": "cu-phap", "title": "Dùng đúng cặp hô ứng, không chập cấu trúc", "kind": "syntax",
-      "genres": ["all"], "medium": "any",
-      "statement": "Giữ trọn cặp: “không chỉ… mà còn…” (hai vế cùng hướng, ngược hướng thì dùng “nhưng”), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.",
+      "id": "CU-1",
+      "pillar": "cu-phap",
+      "title": "Dùng đúng cặp hô ứng, không chập cấu trúc",
+      "kind": "syntax",
+      "genres": [
+        "all"
+      ],
+      "medium": "any",
+      "statement": "Giữ trọn cặp: “không chỉ… mà còn…” (chỉ khi hai vế cùng hướng), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai ý ngược nhau thì nói trọn ý đầu rồi mở câu mới bằng “Tuy nhiên,” hoặc “Nhưng”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.",
       "examples": [
-        { "bad": "Bạn nên nghỉ sớm đi.", "good": "Bạn nên nghỉ sớm." },
-        { "bad": "Đó không phải là mất mát mà còn là bài học.", "good": "Đó không chỉ là mất mát mà còn là bài học." },
-        { "bad": "Chạy bộ không chỉ tốt cho tim mà nếu tập sai cách, nó còn hại gối.", "good": "Chạy bộ tốt cho tim, nhưng tập sai cách thì hại gối.", "note": "Một lợi một hại là ngược hướng." },
-        { "bad": "Phải minh bạch thì càng được tin.", "good": "Phải minh bạch mới được tin." },
-        { "bad": "Hai chị Mai lẫn chị Đào đều vắng.", "good": "Cả chị Mai lẫn chị Đào đều vắng." },
-        { "bad": "Ngay cả giáo viên không được báo trước.", "good": "Ngay cả giáo viên cũng không được báo trước." }
+        {
+          "bad": "Bạn nên nghỉ sớm đi.",
+          "good": "Bạn nên nghỉ sớm."
+        },
+        {
+          "bad": "Đó không phải là mất mát mà còn là bài học.",
+          "good": "Đó không chỉ là mất mát mà còn là bài học."
+        },
+        {
+          "bad": "Chạy bộ không chỉ tốt cho tim mà nếu tập sai cách, nó còn hại gối.",
+          "good": "Chạy bộ tốt cho tim, nhưng tập sai cách thì hại gối.",
+          "note": "Một lợi một hại là ngược hướng."
+        },
+        {
+          "bad": "Phải minh bạch thì càng được tin.",
+          "good": "Phải minh bạch mới được tin."
+        },
+        {
+          "bad": "Hai chị Mai lẫn chị Đào đều vắng.",
+          "good": "Cả chị Mai lẫn chị Đào đều vắng."
+        },
+        {
+          "bad": "Ngay cả giáo viên không được báo trước.",
+          "good": "Ngay cả giáo viên cũng không được báo trước."
+        },
+        {
+          "bad": "Cà phê không chỉ dừng ở việc giúp tỉnh táo, nhưng uống nhiều cũng gây mất ngủ.",
+          "good": "Cà phê giúp người uống tỉnh táo. Tuy nhiên, uống nhiều có thể gây mất ngủ.",
+          "note": "Hai ý ngược nhau, tách thành hai câu."
+        }
       ],
       "detect": [
-        { "pattern": "\\b(?:anh|chị|em|bạn|cô|chú|bác|con|cậu)\\s+nên\\s+[^.,!?\\n]{2,40}\\sđi\\s*[.!]", "severity": "hint", "message": "Chọn “nên…” hoặc “… đi!”, không dùng cả hai." },
-        { "pattern": "\\bkhông phải(?! chỉ)\\b[^.!?\\n]*\\bmà còn\\b", "severity": "warning", "message": "Cặp đúng là “không chỉ… mà còn…” hoặc “không phải… mà là…”." },
-        { "pattern": "\\bkhông chỉ\\b[^.!?\\n]*\\bmà,? (?:nếu|ở (?:một )?(?:mức độ|góc độ|khía cạnh))\\b", "severity": "hint", "message": "Hai vế có ngược hướng không? Một lợi một hại thì dùng “nhưng”." },
-        { "pattern": "\\bphải\\b[^.,!?\\n]{1,40}\\bthì càng\\b", "severity": "warning", "message": "Dùng “phải… mới…” hoặc “càng… càng…”." },
-        { "pattern": "\\bhai\\b[^.!?\\n]{2,50}\\blẫn\\b[^.!?\\n]{1,40}\\bđều\\b", "severity": "warning", "message": "Dùng “cả A lẫn B đều” hoặc “hai… A và B đều”." },
-        { "pattern": "\\bngay cả\\b(?! khi\\b| nếu\\b| trong\\b| với\\b)(?![^.!?\\n]*\\b(?:cũng|còn|vẫn|đều)\\b)", "severity": "hint", "message": "“Ngay cả…” thường đi với “cũng”." }
+        {
+          "pattern": "\\b(?:anh|chị|em|bạn|cô|chú|bác|con|cậu)\\s+nên\\s+[^.,!?\\n]{2,40}\\sđi\\s*[.!]",
+          "severity": "hint",
+          "message": "Chọn “nên…” hoặc “… đi!”, không dùng cả hai."
+        },
+        {
+          "pattern": "\\bkhông phải(?! chỉ)\\b[^.!?\\n]*\\bmà còn\\b",
+          "severity": "warning",
+          "message": "Cặp đúng là “không chỉ… mà còn…” hoặc “không phải… mà là…”."
+        },
+        {
+          "pattern": "\\bkhông chỉ\\b[^.!?\\n]*\\bmà,? (?:nếu|ở (?:một )?(?:mức độ|góc độ|khía cạnh))\\b",
+          "severity": "hint",
+          "message": "Hai vế có ngược hướng không? Một lợi một hại thì dùng “nhưng”."
+        },
+        {
+          "pattern": "\\bphải\\b[^.,!?\\n]{1,40}\\bthì càng\\b",
+          "severity": "warning",
+          "message": "Dùng “phải… mới…” hoặc “càng… càng…”."
+        },
+        {
+          "pattern": "\\bhai\\b[^.!?\\n]{2,50}\\blẫn\\b[^.!?\\n]{1,40}\\bđều\\b",
+          "severity": "warning",
+          "message": "Dùng “cả A lẫn B đều” hoặc “hai… A và B đều”."
+        },
+        {
+          "pattern": "\\bngay cả\\b(?! khi\\b| nếu\\b| trong\\b| với\\b)(?![^.!?\\n]*\\b(?:cũng|còn|vẫn|đều)\\b)",
+          "severity": "hint",
+          "message": "“Ngay cả…” thường đi với “cũng”."
+        },
+        {
+          "pattern": "\\bkhông chỉ\\b(?![^.!?\\n]*\\bmà\\b)[^.!?\\n]*,? nhưng\\b",
+          "severity": "warning",
+          "message": "“Không chỉ…” chờ “mà còn…”. Hai ý ngược nhau thì tách câu, mở bằng “Tuy nhiên,”."
+        }
       ],
-      "keywords": ["không chỉ mà còn", "không phải mà còn", "càng càng", "phải mới", "cả lẫn đều", "ngay cả cũng", "hô ứng", "chập cấu trúc"],
-      "preset": { "full": "Dùng trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai vế ngược hướng thì dùng “nhưng”. Không chập cấu trúc (“nên… đi”).", "short": "Trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”." },
-      "sources": ["tu-cau-sai"], "status": "approved"
+      "keywords": [
+        "không chỉ mà còn",
+        "không phải mà còn",
+        "càng càng",
+        "phải mới",
+        "cả lẫn đều",
+        "ngay cả cũng",
+        "hô ứng",
+        "chập cấu trúc"
+      ],
+      "preset": {
+        "full": "Dùng trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”, không chập cấu trúc (“nên… đi”). Hai ý ngược nhau thì nói trọn ý đầu, rồi mở câu mới bằng “Tuy nhiên,”.",
+        "short": "Trọn cặp hô ứng: “không chỉ… mà còn…”, “phải… mới…”, “cả… lẫn… đều…”, “ngay cả… cũng…”."
+      },
+      "sources": [
+        "tu-cau-sai"
+      ],
+      "status": "approved"
     },
     {
       "id": "TC-1", "pillar": "cu-phap", "title": "Tách câu dài, giữ bổ ngữ gần động từ", "kind": "syntax",
@@ -212,6 +286,104 @@
       "keywords": ["đặt xuôi", "trật tự từ", "hán việt", "word order", "tính từ"],
       "preset": { "full": "Từ chính trước, từ bổ nghĩa sau, kể cả với từ Hán-Việt: “chế độ cộng hoà”, không viết “cộng hoà chế độ”." },
       "sources": ["van-pham"], "status": "approved"
+    },
+    {
+      "id": "TC-2",
+      "pillar": "cu-phap",
+      "title": "Email báo tin đi theo mạch: việc, lý do, lịch mới, xin lỗi",
+      "kind": "syntax",
+      "genres": [
+        "work"
+      ],
+      "medium": "any",
+      "statement": "Báo thay đổi thì mở bằng mục đích của email và việc đang thay đổi, rồi đến lý do, thời gian mới, lời xin lỗi và cách hỗ trợ. Đừng vào thẳng “Em xin phép báo…” khi người đọc chưa biết đang nói đến việc gì.",
+      "examples": [
+        {
+          "bad": "Em xin phép báo là bên em trễ ba ngày.",
+          "good": "Em gửi email này để báo với anh/chị lịch giao bản thiết kế sẽ lùi lại ba ngày so với lịch đã hẹn. Lý do là bên em cần in thử lại trước khi bàn giao."
+        }
+      ],
+      "exceptions": [
+        "Tin nhắn ngắn trong cuộc trò chuyện đang nói dở thì vào việc luôn."
+      ],
+      "keywords": [
+        "email",
+        "xin phép báo",
+        "trễ hẹn",
+        "lùi lịch",
+        "lý do"
+      ],
+      "preset": {
+        "full": "Email báo thay đổi: “Em gửi email này để báo với anh/chị…”, rồi lý do, lịch mới, xin lỗi."
+      },
+      "sources": [
+        "bien-tap"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "TC-3",
+      "pillar": "cu-phap",
+      "title": "Nhân vật, tên riêng mới phải có lời dẫn",
+      "kind": "nuance",
+      "genres": [
+        "fiction"
+      ],
+      "medium": "any",
+      "statement": "Khi một cái tên xuất hiện lần đầu, cho người đọc biết đó là ai và liên quan gì đến chuyện vừa kể. Đừng thả tên trơ trọi rồi để người đọc tự đoán.",
+      "examples": [
+        {
+          "bad": "Phong bì ghi “Gửi anh Thành”. Bố cô tên Hoà.",
+          "good": "Phong bì ghi “Gửi anh Thành”. Người nhận không phải bố cô, vì ông tên Hoà."
+        }
+      ],
+      "exceptions": [
+        "Cố ý giấu thân phận để gây tò mò, miễn là đoạn sau có giải đáp."
+      ],
+      "keywords": [
+        "tên riêng",
+        "nhân vật",
+        "giới thiệu",
+        "lời dẫn"
+      ],
+      "preset": {
+        "full": "Tên mới phải có lời dẫn: “Ông Lâm, chủ nhà cũ, gọi điện đến”, không thả trơ “Ông Lâm gọi.”"
+      },
+      "sources": [
+        "bien-tap"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "TC-4",
+      "pillar": "cu-phap",
+      "title": "Bài giảng phải diễn giải, không chỉ liệt kê",
+      "kind": "keep",
+      "genres": [
+        "lecture"
+      ],
+      "medium": "any",
+      "statement": "Sau mỗi ý chính, nói thêm vì sao hoặc người nghe sẽ thấy gì. Gạch đầu dòng chỉ để tóm lại điều đã giảng, không thay cho lời giảng.",
+      "examples": [
+        {
+          "bad": "Kể ngược: 5, 4, 3, 2, 1. Gây tò mò.",
+          "good": "Kể ngược là đi từ sự kiện thứ năm về sự kiện thứ nhất. Khán giả đã biết kết cục nên không còn hỏi chuyện gì sẽ xảy ra, mà muốn biết vì sao lại ra như vậy."
+        }
+      ],
+      "keywords": [
+        "diễn giải",
+        "dẫn dắt",
+        "gạch đầu dòng",
+        "cụt ý",
+        "liệt kê"
+      ],
+      "preset": {
+        "full": "Sau mỗi ý, diễn giải vì sao hoặc người nghe thấy gì, đừng chỉ gạch đầu dòng."
+      },
+      "sources": [
+        "bien-tap"
+      ],
+      "status": "approved"
     }
   ]
 }

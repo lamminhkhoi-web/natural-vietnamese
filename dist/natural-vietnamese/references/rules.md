@@ -1,4 +1,4 @@
-# Quy tắc chi tiết (natural-vietnamese 1.1.0)
+# Quy tắc chi tiết (natural-vietnamese 1.0.0)
 
 ## Cân bằng hai chiều
 
@@ -157,9 +157,9 @@ Tiếng Anh nhấn bằng ngữ điệu hay bằng chữ “alone”, “only”
   ✅ Cả nhóm, tôi tin chị ấy nhất.
 - Ngoại lệ: Câu thứ hai trong mỗi cặp chỉ hơn khi thật sự cần nhấn.
 
-### CB-18. Không tự bịa ngày tháng, số liệu
+### CB-18. Không tự bịa ngày tháng, số liệu, lý do
 
-Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền.
+Đề bài không cho ngày tháng, số liệu thì đừng tự điền. Chỗ nào thiếu thì để ngoặc vuông cho người dùng điền. Khi được nhờ sửa văn, sửa sát ý trước; muốn thêm lý do hay chi tiết thì đưa thành bản mở rộng riêng để người viết chọn.
 
 - ❌ Em xin nghỉ thứ Năm, ngày 24/04.
   ✅ Em xin nghỉ thứ Năm, ngày [ngày]. (Đề chỉ cho biết thứ Năm)
@@ -351,7 +351,7 @@ Tiếng Việt không cần “ở mình”, “của mình” khi chủ ngữ �
 
 ### CU-1. Dùng đúng cặp hô ứng, không chập cấu trúc
 
-Giữ trọn cặp: “không chỉ… mà còn…” (hai vế cùng hướng, ngược hướng thì dùng “nhưng”), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.
+Giữ trọn cặp: “không chỉ… mà còn…” (chỉ khi hai vế cùng hướng), “phải… mới…”, “càng… càng…”, “cả… lẫn… đều…”, “ngay cả… cũng…”. Hai ý ngược nhau thì nói trọn ý đầu rồi mở câu mới bằng “Tuy nhiên,” hoặc “Nhưng”. Không ghép nửa cặp này với nửa cặp kia, không ghép “nên” với “đi”.
 
 - ❌ Bạn nên nghỉ sớm đi.
   ✅ Bạn nên nghỉ sớm.
@@ -365,6 +365,8 @@ Giữ trọn cặp: “không chỉ… mà còn…” (hai vế cùng hướng, 
   ✅ Cả chị Mai lẫn chị Đào đều vắng.
 - ❌ Ngay cả giáo viên không được báo trước.
   ✅ Ngay cả giáo viên cũng không được báo trước.
+- ❌ Cà phê không chỉ dừng ở việc giúp tỉnh táo, nhưng uống nhiều cũng gây mất ngủ.
+  ✅ Cà phê giúp người uống tỉnh táo. Tuy nhiên, uống nhiều có thể gây mất ngủ. (Hai ý ngược nhau, tách thành hai câu)
 
 ### TC-1. Tách câu dài, giữ bổ ngữ gần động từ
 
@@ -395,6 +397,29 @@ Ghép hai từ vốn đứng độc lập được, kể cả từ Hán-Việt, 
   ✅ Nước này theo chế độ cộng hoà.
 - Ngoại lệ: Đảo ngữ có chủ ý trong thơ văn.
 - Ngoại lệ: Từ ghép cố định đã quen tai.
+
+### TC-2. Email báo tin đi theo mạch: việc, lý do, lịch mới, xin lỗi
+
+Báo thay đổi thì mở bằng mục đích của email và việc đang thay đổi, rồi đến lý do, thời gian mới, lời xin lỗi và cách hỗ trợ. Đừng vào thẳng “Em xin phép báo…” khi người đọc chưa biết đang nói đến việc gì.
+
+- ❌ Em xin phép báo là bên em trễ ba ngày.
+  ✅ Em gửi email này để báo với anh/chị lịch giao bản thiết kế sẽ lùi lại ba ngày so với lịch đã hẹn. Lý do là bên em cần in thử lại trước khi bàn giao.
+- Ngoại lệ: Tin nhắn ngắn trong cuộc trò chuyện đang nói dở thì vào việc luôn.
+
+### TC-3. Nhân vật, tên riêng mới phải có lời dẫn
+
+Khi một cái tên xuất hiện lần đầu, cho người đọc biết đó là ai và liên quan gì đến chuyện vừa kể. Đừng thả tên trơ trọi rồi để người đọc tự đoán.
+
+- ❌ Phong bì ghi “Gửi anh Thành”. Bố cô tên Hoà.
+  ✅ Phong bì ghi “Gửi anh Thành”. Người nhận không phải bố cô, vì ông tên Hoà.
+- Ngoại lệ: Cố ý giấu thân phận để gây tò mò, miễn là đoạn sau có giải đáp.
+
+### TC-4. Bài giảng phải diễn giải, không chỉ liệt kê
+
+Sau mỗi ý chính, nói thêm vì sao hoặc người nghe sẽ thấy gì. Gạch đầu dòng chỉ để tóm lại điều đã giảng, không thay cho lời giảng.
+
+- ❌ Kể ngược: 5, 4, 3, 2, 1. Gây tò mò.
+  ✅ Kể ngược là đi từ sự kiện thứ năm về sự kiện thứ nhất. Khán giả đã biết kết cục nên không còn hỏi chuyện gì sẽ xảy ra, mà muốn biết vì sao lại ra như vậy.
 
 ## Từ vựng và thành ngữ
 
@@ -514,6 +539,16 @@ Người Việt đặt tâm tư ở “lòng”, “bụng”, “ruột”, “
 - ❌ Bản nhạc đó kích hoạt nỗi buồn trong cô ấy.
   ✅ Bản nhạc đó gợi lại nỗi buồn trong cô ấy.
 - Ngoại lệ: Khoa học thần kinh, kỹ thuật và quản trị hệ thống vẫn dùng “vận hành”, “kích hoạt” bình thường.
+
+### TV-12. Phổ thông không phải là giọng Bắc, và đừng trộn vùng
+
+Từ phổ thông là từ người ở miền nào đọc cũng thấy bình thường. Có từ chung thì dùng từ chung. Gặp từ chia theo vùng (bố/ba, ngõ/hẻm, bát/chén, nghìn/ngàn) thì theo chữ của người dùng, người nhận hoặc bối cảnh câu chuyện, rồi giữ một vùng cho cả bài.
+
+- ❌ Bố cho em 20 nghìn, em chạy ra đầu hẻm mua tập vở.
+  ✅ Ba cho em 20 ngàn, em chạy ra đầu hẻm mua tập vở. (Bối cảnh miền Nam thì giữ Nam cả câu)
+- ❌ Đắt thế cơ à, khó mua nhỉ.
+  ✅ Giá cao như vậy thì khó mua thật. (Văn viết cho người đọc cả nước)
+- Ngoại lệ: Lời thoại và người kể có gốc gác rõ thì dùng đậm chất vùng đó.
 
 ## Chính tả và trình bày
 

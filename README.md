@@ -46,7 +46,7 @@ Hầu hết các AI hiện nay vẫn tư duy bằng tiếng Anh rồi dịch san
 ### Kỳ vọng thực tế theo từng AI
 Mỗi mô hình vẫn giữ một phần "tính nết gốc" của riêng mình:
 - **Gemini & NotebookLM** vốn thiên về văn dài và học thuật nên bản preset tập trung gỡ độ nặng, cắt dịch thô và giúp dễ tiếp thu hơn rõ rệt.
-- **Claude** vốn thiên về văn cô đọng, nên bản `claude.txt` từ `v1.1` đặt thêm phần dẫn nhập về nhịp văn tròn đầy kèm một cặp đoạn mẫu đối chiếu để tránh câu cụt kiểu ghi chú.
+- **Claude** vốn thiên về văn cô đọng, nên bản `claude.txt` có thêm phần dẫn nhập về nhịp văn tròn đầy kèm một cặp đoạn mẫu đối chiếu để tránh câu cụt kiểu ghi chú.
 
 ### 2. Dành cho AI Agent (`SKILL.md`)
 Sao chép cả thư mục `dist/natural-vietnamese/` vào thư mục `skills/` của công cụ bạn đang dùng. File `SKILL.md` bên trong sẽ được agent tự nhận diện.

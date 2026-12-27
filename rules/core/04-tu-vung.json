@@ -70,7 +70,7 @@
         { "pattern": "\\bvài suy nghĩ về\\b", "severity": "hint", "message": "Tựa đề khuôn sáo, nêu thẳng ý chính." }
       ],
       "keywords": ["con dao hai lưỡi", "mặt trái của tấm huy chương", "thấy gì qua", "vài suy nghĩ về", "đẩy mạnh", "tăng cường", "khuôn sáo", "cliché"],
-      "preset": { "full": "Tránh khuôn sáo (“con dao hai lưỡi”, “mặt trái của tấm huy chương”, “thấy gì qua…”), nói thẳng điều cụ thể.", "short": "Tránh khuôn sáo như “con dao hai lưỡi”." },
+      "preset": { "full": "Tránh khuôn sáo (“con dao hai lưỡi”, “thấy gì qua…”), nói thẳng điều cụ thể.", "short": "Tránh khuôn sáo như “con dao hai lưỡi”." },
       "sources": ["tu-cau-sai"], "status": "approved"
     },
     {
@@ -162,6 +162,51 @@
       "keywords": ["vận hành", "kích hoạt", "tối ưu", "trí nhớ", "ký ức", "cảm xúc"],
       "preset": { "full": "Không gắn động từ máy móc (“vận hành”, “kích hoạt”) vào cảm xúc, ký ức: dùng “nhớ lại”, “gợi lại”, “khơi dậy”." },
       "sources": ["bien-tap"], "status": "approved"
+    },
+    {
+      "id": "TV-12",
+      "pillar": "tu-vung",
+      "title": "Phổ thông không phải là giọng Bắc, và đừng trộn vùng",
+      "kind": "lexical",
+      "genres": [
+        "all"
+      ],
+      "medium": "any",
+      "statement": "Từ phổ thông là từ người ở miền nào đọc cũng thấy bình thường. Có từ chung thì dùng từ chung. Gặp từ chia theo vùng (bố/ba, ngõ/hẻm, bát/chén, nghìn/ngàn) thì theo chữ của người dùng, người nhận hoặc bối cảnh câu chuyện, rồi giữ một vùng cho cả bài.",
+      "examples": [
+        {
+          "bad": "Bố cho em 20 nghìn, em chạy ra đầu hẻm mua tập vở.",
+          "good": "Ba cho em 20 ngàn, em chạy ra đầu hẻm mua tập vở.",
+          "note": "Bối cảnh miền Nam thì giữ Nam cả câu."
+        },
+        {
+          "bad": "Đắt thế cơ à, khó mua nhỉ.",
+          "good": "Giá cao như vậy thì khó mua thật.",
+          "note": "Văn viết cho người đọc cả nước."
+        }
+      ],
+      "exceptions": [
+        "Lời thoại và người kể có gốc gác rõ thì dùng đậm chất vùng đó."
+      ],
+      "keywords": [
+        "phổ thông",
+        "vùng miền",
+        "miền bắc",
+        "miền nam",
+        "bố",
+        "ba",
+        "ngõ",
+        "hẻm",
+        "nghìn",
+        "ngàn"
+      ],
+      "preset": {
+        "full": "“Phổ thông” là từ miền nào đọc cũng thấy bình thường, không phải giọng Bắc: văn viết chung bớt “đấy”, “cơ”, “nhỉ”. Từ chia vùng (“bố/ba”, “ngõ/hẻm”) thì theo người dùng hoặc bối cảnh, không trộn."
+      },
+      "sources": [
+        "bien-tap"
+      ],
+      "status": "approved"
     }
   ]
 }

@@ -14,7 +14,7 @@
         "Giữ thống nhất từ vùng miền: Bắc (nghìn, những, cơ, đắt) hoặc Nam (ngàn, tới, lận, mắc), không trộn kiểu “200 nghìn lận”."
       ],
       "keywords": ["có", "thôi", "những", "cơ", "tới", "lận", "nghìn", "ngàn", "đắt", "mắc", "số lượng", "vùng miền"],
-      "preset": { "full": "Chọn hư từ theo thái độ với con số: “có/thôi” ngụ ý ít; “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều. Giữ nhất quán Bắc/Nam trong cùng đoạn.", "short": "Để ý sắc thái: “có/thôi” ít, “những/cơ” (Nam: “tới/lận”) nhiều, “bị” không mong muốn, “được” đáng mừng." },
+      "preset": { "full": "Chọn hư từ theo thái độ với con số: “có/thôi” ngụ ý ít; “những/cơ” (Nam: “tới/lận”) ngụ ý nhiều.", "short": "Để ý sắc thái: “có/thôi” ít, “những/cơ” (Nam: “tới/lận”) nhiều, “bị” không mong muốn, “được” đáng mừng." },
       "sources": ["tu-cau-sai", "noi-oan", "bien-tap"], "status": "approved"
     },
     {
@@ -115,7 +115,7 @@
         { "bad": "Chúng tôi cùng xem lại bài hôm trước nhé các bạn.", "good": "Chúng ta cùng xem lại bài hôm trước nhé các bạn.", "note": "Người nghe cùng xem." }
       ],
       "keywords": ["we", "us", "our", "chúng ta", "chúng tôi", "bên em", "tụi mình", "đại từ"],
-      "preset": { "full": "“Chúng ta” gộp cả người nghe, “chúng tôi” thì không: trả lời khách thì viết “chúng tôi sẽ phản hồi”, không viết “chúng ta sẽ phản hồi”." },
+      "preset": { "full": "“Chúng ta” gộp cả người nghe, “chúng tôi” thì không: trả lời khách thì viết “chúng tôi sẽ phản hồi”." },
       "sources": ["bien-tap"], "status": "approved"
     },
     {
