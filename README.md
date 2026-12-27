@@ -36,9 +36,17 @@ Hầu hết các AI hiện nay vẫn tư duy bằng tiếng Anh rồi dịch san
 
 ### 1. Người dùng phổ thông (copy và dán một lần)
 - **NotebookLM:** mở notebook → bấm biểu tượng **Cấu hình** (góc trên bên phải khung Chat) → chọn **Custom** → dán nội dung `dist/presets/notebooklm.txt` → **Save**.
-- **Claude:** mở **Projects** → **Set project instructions** (hoặc **Settings → Profile** để áp dụng toàn tài khoản) → dán `dist/presets/claude.txt`.
+- **Claude:** vào **Settings → Your Claude → Instructions** để áp dụng toàn tài khoản (hoặc **Projects → Set project instructions** / **Styles** nếu chỉ muốn bật khi cần) → dán `dist/presets/claude.txt`.
 - **Gemini:** tạo một **Gem** mới → dán `dist/presets/gemini.txt` vào ô **Instructions**.
 - **ChatGPT:** vào **Settings → Personalization → Custom Instructions** → dán `dist/presets/chatgpt.txt`.
+- **Calibre (plugin Ebook Translator):** dùng một prompt dịch ngắn gọn có giữ thẻ `<tlang>` (không dán nguyên file chat dài để tiết kiệm token API), và nên kèm 2–3 dòng quy ước xưng hô cố định cho nhân vật chính của cuốn sách.
+
+> **Lưu ý quan trọng:** Sau khi dán preset hoặc cài Skill, **hãy mở một cuộc trò chuyện MỚI** để AI áp dụng trọn vẹn. Các cuộc trò chuyện cũ có sẵn nhiều câu trả lời trước đó nên AI vẫn dễ giữ quán tính giọng văn cũ.
+
+### Kỳ vọng thực tế theo từng AI
+Mỗi mô hình vẫn giữ một phần "tính nết gốc" của riêng mình:
+- **Gemini & NotebookLM** vốn thiên về văn dài và học thuật nên bản preset tập trung gỡ độ nặng, cắt dịch thô và giúp dễ tiếp thu hơn rõ rệt.
+- **Claude** vốn thiên về văn cô đọng, nên bản `claude.txt` từ `v1.1` đặt thêm phần dẫn nhập về nhịp văn tròn đầy kèm một cặp đoạn mẫu đối chiếu để tránh câu cụt kiểu ghi chú.
 
 ### 2. Dành cho AI Agent (`SKILL.md`)
 Sao chép cả thư mục `dist/natural-vietnamese/` vào thư mục `skills/` của công cụ bạn đang dùng. File `SKILL.md` bên trong sẽ được agent tự nhận diện.

@@ -1,4 +1,4 @@
-# Quy tắc chi tiết (natural-vietnamese 1.0.0)
+# Quy tắc chi tiết (natural-vietnamese 1.1.0)
 
 ## Cân bằng hai chiều
 
